@@ -86,9 +86,7 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 .media-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:8px}
 .empty{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 .order-status{border:1px solid var(--line);background:white;padding:7px;font-size:11px}
-@media(max-width:950px){
-.sidebar{width:200px}.main{margin-right:200px;padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:950px){.sidebar{width:200px}.main{margin-right:200px;padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
 .sidebar{position:sticky;top:0;width:100%;padding:10px 12px}
 .sidebar .logo{font-size:21px;padding:0 7px 10px}
@@ -117,7 +115,6 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
   <div id="loginMsg" class="message">يتم تحميل النظام...</div>
  </div>
 </section>
-
 <div id="app" class="app">
  <aside class="sidebar">
   <div class="logo">DeYalo<small>ADMIN STUDIO</small></div>
@@ -126,11 +123,11 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
    <button class="active" data-view="dashboard"><span>◫</span>الرئيسية</button>
    <button data-view="products"><span>◇</span>المنتجات</button>
    <button data-view="orders"><span>▤</span>الطلبات</button>
-   <button data-view="settings"><span>⚙</span>الشحن والإعدادات</button>
+   <button data-view="shipping"><span>▣</span>الشحن</button>
+   <button data-view="settings"><span>⚙</span>الإعدادات</button>
   </nav>
   <div class="side-bottom"><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
  </aside>
-
  <main class="main">
   <header class="topbar">
    <div><div class="eyebrow">DEYALO / CONTROL CENTER</div><h1 id="pageTitle">الرئيسية</h1></div>
@@ -139,7 +136,6 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
     <button class="btn light" id="refreshBtn">تحديث ↻</button>
    </div>
   </header>
-
   <section class="view active" id="view-dashboard">
    <div class="stats">
     <div class="stat"><div class="label">إجمالي المنتجات</div><div class="value" id="statProducts">—</div><div class="hint">منتج مسجل</div></div>
@@ -156,7 +152,6 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
     <div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
    </div>
   </section>
-
   <section class="view" id="view-products">
    <div class="panel">
     <div class="panel-head"><h2 id="formTitle">إضافة منتج جديد</h2><span class="eyebrow">PRODUCT EDITOR</span></div>
@@ -193,36 +188,34 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
     <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
    </div>
   </section>
-
   <section class="view" id="view-orders">
    <div class="panel">
     <div class="panel-head"><h2>إدارة الطلبات</h2><div class="toolbar"><input id="orderSearch" placeholder="بحث بالاسم أو الهاتف"><select id="orderFilter"><option value="">كل الحالات</option><option value="new">جديد</option><option value="confirmed">تم التأكيد</option><option value="processing">قيد التجهيز</option><option value="shipped">تم الشحن</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select></div></div>
     <div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>حفظ</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
    </div>
   </section>
-
-  <section class="view" id="view-settings">
+  <section class="view" id="view-shipping">
    <div class="panel">
-    <div class="panel-head"><h2>إدارة مناطق الشحن</h2><span class="muted">أضف وعدّل وأوقف مناطق التوصيل وأسعارها</span></div>
+    <div class="panel-head"><h2>إدارة الشحن حسب المحافظة</h2><span class="muted">حدد سعر التوصيل لكل محافظة</span></div>
     <div class="panel-body">
      <form id="shippingAreaForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end">
       <input type="hidden" id="shippingAreaId">
       <div class="field"><label>المحافظة</label><input id="shippingGovernorate" required placeholder="القاهرة"></div>
-      <div class="field"><label>المنطقة</label><input id="shippingAreaName" required placeholder="مدينة نصر"></div>
       <div class="field"><label>سعر الشحن بالجنيه</label><input id="shippingPrice" type="number" min="0" step="1" value="100" required></div>
-      <button class="btn" type="submit" id="shippingSaveBtn">إضافة المنطقة</button>
+      <button class="btn" type="submit" id="shippingSaveBtn">إضافة المحافظة</button>
       <button class="btn light" type="button" id="shippingCancelBtn" style="display:none">إلغاء التعديل</button>
      </form>
      <div id="shippingMsg" class="message" style="display:none"></div>
-     <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>المحافظة</th><th>المنطقة</th><th>الشحن</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="shippingAreasTable"><tr><td colspan="5">افتح الصفحة لتحميل المناطق</td></tr></tbody></table></div>
+     <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>المحافظة</th><th>سعر الشحن</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="shippingAreasTable"><tr><td colspan="4">افتح الصفحة لتحميل المحافظات</td></tr></tbody></table></div>
     </div>
    </div>
+  </section>
+  <section class="view" id="view-settings">
    <div class="panel"><div class="panel-head"><h2>إعدادات المتجر</h2></div><div class="panel-body"><p>مشروع DeYalo Store المستقل</p><p class="muted">Supabase Storage / deyalo-media</p><p class="muted">طريقة الدفع الحالية: الدفع عند الاستلام.</p></div></div>
   </section>
   <div id="globalMsg" class="message" style="display:none"></div>
  </main>
 </div>
-
 <script>
 const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
@@ -234,7 +227,6 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function msg(id,text,type=''){const e=$(id);e.textContent=text;e.className='message '+type;e.style.display='block';}
 function hideMsg(id){$(id).style.display='none';}
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(Error('تعذر تحميل مكتبة الاتصال'));document.head.appendChild(s);});}
-
 async function boot(){
  try{
   if(!window.supabase?.createClient){
@@ -266,18 +258,16 @@ $('loginBtn').onclick=async()=>{
 };
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
-
 function switchView(v){
- if(v==='settings')loadShippingAreas();
+ if(v==='shipping')loadShippingAreas();
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  $('view-'+v).classList.add('active');
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
- $('pageTitle').textContent=({dashboard:'الرئيسية',products:'إدارة المنتجات',orders:'إدارة الطلبات',settings:'الشحن والإعدادات'})[v];
+ $('pageTitle').textContent=({dashboard:'الرئيسية',products:'إدارة المنتجات',orders:'إدارة الطلبات',shipping:'الشحن',settings:'الإعدادات'})[v];
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
-
 async function refreshAll(){await Promise.all([loadProducts(),loadOrders()]);renderDashboard();}
 async function loadProducts(){
  const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
@@ -289,45 +279,42 @@ async function loadOrders(){
  if(error){orders=[];renderOrders();return;}
  orders=data||[];renderOrders();
 }
-
 let shippingAreas=[];
 async function loadShippingAreas(){
  const root=$('shippingAreasTable');if(!root)return;
- root.innerHTML='<tr><td colspan="5">جارٍ التحميل...</td></tr>';
- const {data,error}=await db.from('shipping_areas').select('*').order('governorate').order('area_name');
- if(error){root.innerHTML='<tr><td colspan="5">خطأ: '+esc(error.message)+'</td></tr>';return;}
+ root.innerHTML='<tr><td colspan="4">جارٍ التحميل...</td></tr>';
+ const {data,error}=await db.from('shipping_areas').select('*').order('governorate');
+ if(error){root.innerHTML='<tr><td colspan="4">خطأ: '+esc(error.message)+'</td></tr>';return;}
  shippingAreas=data||[];
- root.innerHTML=shippingAreas.map(x=>'<tr><td>'+esc(x.governorate)+'</td><td>'+esc(x.area_name)+'</td><td>'+money(x.shipping_price)+'</td><td>'+(x.is_active?'<span class="badge green">مفعّلة</span>':'<span class="badge">متوقفة</span>')+'</td><td><div class="actions"><button onclick="editShippingArea(\''+x.id+'\')">تعديل</button><button onclick="toggleShippingArea(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'إيقاف':'تفعيل')+'</button><button onclick="deleteShippingArea(\''+x.id+'\')">حذف</button></div></td></tr>').join('')||'<tr><td colspan="5" class="empty">لا توجد مناطق شحن بعد.</td></tr>';
+ root.innerHTML=shippingAreas.map(x=>'<tr><td>'+esc(x.governorate)+'</td><td>'+money(x.shipping_price)+'</td><td>'+(x.is_active?'<span class="badge green">مفعّلة</span>':'<span class="badge">متوقفة</span>')+'</td><td><div class="actions"><button onclick="editShippingArea(\''+x.id+'\')">تعديل</button><button onclick="toggleShippingArea(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'إيقاف':'تفعيل')+'</button><button onclick="deleteShippingArea(\''+x.id+'\')">حذف</button></div></td></tr>').join('')||'<tr><td colspan="4" class="empty">لا توجد محافظات شحن بعد.</td></tr>';
 }
 window.editShippingArea=id=>{
  const x=shippingAreas.find(a=>a.id===id);if(!x)return;
- $('shippingAreaId').value=x.id;$('shippingGovernorate').value=x.governorate;$('shippingAreaName').value=x.area_name;$('shippingPrice').value=x.shipping_price;
+ $('shippingAreaId').value=x.id;$('shippingGovernorate').value=x.governorate;$('shippingPrice').value=x.shipping_price;
  $('shippingSaveBtn').textContent='حفظ التعديلات';$('shippingCancelBtn').style.display='inline-block';
 };
-function resetShippingForm(){$('shippingAreaForm').reset();$('shippingAreaId').value='';$('shippingPrice').value=100;$('shippingSaveBtn').textContent='إضافة المنطقة';$('shippingCancelBtn').style.display='none';}
+function resetShippingForm(){$('shippingAreaForm').reset();$('shippingAreaId').value='';$('shippingPrice').value=100;$('shippingSaveBtn').textContent='إضافة المحافظة';$('shippingCancelBtn').style.display='none';}
 $('shippingAreaForm').addEventListener('submit',async e=>{
  e.preventDefault();const id=$('shippingAreaId').value;
- const row={governorate:$('shippingGovernorate').value.trim(),area_name:$('shippingAreaName').value.trim(),shipping_price:Number($('shippingPrice').value),is_active:true};
+ const row={governorate:$('shippingGovernorate').value.trim(),shipping_price:Number($('shippingPrice').value),is_active:true};
  const result=id?await db.from('shipping_areas').update(row).eq('id',id):await db.from('shipping_areas').insert(row);
  if(result.error){msg('shippingMsg','تعذر الحفظ: '+result.error.message,'error');return;}
- resetShippingForm();msg('shippingMsg',id?'تم تحديث المنطقة.':'تمت إضافة المنطقة.','success');loadShippingAreas();
+ resetShippingForm();msg('shippingMsg',id?'تم تحديث سعر الشحن.':'تمت إضافة المحافظة.','success');loadShippingAreas();
 });
 $('shippingCancelBtn').onclick=resetShippingForm;
 window.toggleShippingArea=async(id,active)=>{
  const {error}=await db.from('shipping_areas').update({is_active:active}).eq('id',id);
  if(error){msg('shippingMsg','تعذر تغيير الحالة: '+error.message,'error');return;}
- msg('shippingMsg',active?'تم تفعيل المنطقة.':'تم إيقاف المنطقة.','success');loadShippingAreas();
+ msg('shippingMsg',active?'تم تفعيل المحافظة.':'تم إيقاف المحافظة.','success');loadShippingAreas();
 };
 window.deleteShippingArea=async id=>{
- if(!confirm('تأكيد حذف منطقة الشحن؟'))return;
+ if(!confirm('تأكيد حذف المحافظة من الشحن؟'))return;
  const {error}=await db.from('shipping_areas').delete().eq('id',id);
  if(error){msg('shippingMsg','تعذر الحذف: '+error.message,'error');return;}
- msg('shippingMsg','تم حذف المنطقة.','success');loadShippingAreas();
+ msg('shippingMsg','تم حذف المحافظة.','success');loadShippingAreas();
 };
-
 function statusLabel(s){return ({new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'})[s]||s||'غير محدد';}
 function statusBadge(s){return `<span class="badge ${s==='delivered'?'green':s==='cancelled'?'red':''}">${esc(statusLabel(s))}</span>`;}
-
 function renderDashboard(){
  $('statProducts').textContent=products.length;
  $('statActive').textContent=products.filter(p=>p.is_active).length;
@@ -346,7 +333,6 @@ function renderProducts(){
  <td><div class="actions"><button onclick="editProduct('${esc(p.id)}')">تعديل</button><button onclick="deleteProduct('${esc(p.id)}')">حذف</button></div></td>
  </tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات مطابقة.</td></tr>';
 }
-
 function parseArray(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{return JSON.parse(v)||[]}catch(e){return []}}return [];}
 function renderMediaPreview(){
  const root=$('mediaPreview');
@@ -388,7 +374,6 @@ function clearProduct(){
  hideMsg('productMsg');renderMediaPreview();
 }
 $('clearProduct').onclick=clearProduct;
-
 window.editProduct=id=>{
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  $('productId').value=p.id;$('nameEn').value=p.name_en||'';$('nameAr').value=p.name_ar||'';
@@ -403,7 +388,6 @@ window.editProduct=id=>{
  $('formTitle').textContent='تعديل المنتج';$('saveProduct').textContent='حفظ التعديلات';
  switchView('products');window.scrollTo({top:0,behavior:'smooth'});
 };
-
 function safeFileName(name){return name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'-').replace(/-+/g,'-').slice(-90);}
 async function uploadFile(file,folder){
  const ext=(file.name.split('.').pop()||'bin').toLowerCase();
@@ -459,7 +443,6 @@ window.deleteProduct=async id=>{
  catch(e){alert('تعذر الحذف: '+e.message);}
 };
 $('productSearch').oninput=renderProducts;
-
 function renderOrders(){
  const q=$('orderSearch').value.trim().toLowerCase(),f=$('orderFilter').value;
  const list=orders.filter(o=>(!f||o.status===f)&&(`${o.customer_name||''} ${o.phone||''}`).toLowerCase().includes(q));
@@ -474,7 +457,6 @@ window.saveOrder=async id=>{
  catch(e){alert('تعذر تحديث الطلب: '+e.message);}
 };
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;
-
 boot();
 </script>
 </body>
