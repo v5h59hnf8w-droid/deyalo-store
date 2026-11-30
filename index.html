@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -123,7 +124,7 @@ body[dir="rtl"] .announcement{letter-spacing:0}
 </style>
 </head>
 <body>
-<div class="announcement">Delivery across Egypt — shipping calculated by area</div>
+<div class="announcement">Delivery across Egypt — Cash on Delivery available</div>
 <header>
  <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
  <nav><a href="#collection">Collection</a><a href="#story">Our Philosophy</a><a href="#footer">Contact</a></nav>
@@ -162,13 +163,13 @@ body[dir="rtl"] .announcement{letter-spacing:0}
     <div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
    </div>
    <div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-   <div class="checkout-grid">
-    <div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div>
-    <div class="checkout-field"><label>AREA / المنطقة</label><select id="shippingArea" required disabled><option value="">Choose area</option></select></div>
-   </div>
+   <div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div>
    <div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div>
    <div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div>
-   <div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام</span></div></div>
+   <div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label>
+    <div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div>
+    <div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div>
+   </div>
    <div class="checkout-summary" id="checkoutSummary"></div>
    <div class="checkout-error" id="checkoutError" role="alert"></div>
    <button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button>
@@ -183,7 +184,7 @@ const storeDB=window.supabase.createClient(STORE_URL,STORE_KEY);
 let products=[],bag=[],currentLang='en',selectedSize='',activeShippingAreas=[];
 const $=id=>document.getElementById(id);
 const money=n=>'EGP '+Number(n||0).toLocaleString('en-US');
-const arLabels={announcement:'توصيل لجميع محافظات مصر — الشحن حسب المنطقة',nav:['المجموعة','فلسفتنا','تواصل معنا'],heroEyebrow:'ديالو — المجموعة ٠١',heroTitle:'فنّ البساطة.',heroText:'قطع أساسية مدروسة. قصّات راقية. أناقة هادئة تعبّر عن الثقة.',heroButton:'اكتشف المجموعة',collectionEyebrow:'قطع مختارة',collectionTitle:'المجموعة',collectionSub:'دراسة في التصميم والخامة وأناقة الحياة اليومية.',storyEyebrow:'فلسفتنا',storyTitle:'الفخامة ليست فيما تستعرضه، بل فيما تختاره.',storyText:'تصميم مقصود. قطع تصبح جزءاً من يومك.',bag:'حقيبة التسوق',add:'أضف إلى الحقيبة',empty:'حقيبتك بانتظار اختيارك.',total:'الإجمالي',checkout:'إتمام الطلب'};
+const arLabels={announcement:'توصيل لجميع محافظات مصر — الدفع عند الاستلام',nav:['المجموعة','فلسفتنا','تواصل معنا'],heroEyebrow:'ديالو — المجموعة ٠١',heroTitle:'فنّ البساطة.',heroText:'قطع أساسية مدروسة. قصّات راقية. أناقة هادئة تعبّر عن الثقة.',heroButton:'اكتشف المجموعة',collectionEyebrow:'قطع مختارة',collectionTitle:'المجموعة',collectionSub:'دراسة في التصميم والخامة وأناقة الحياة اليومية.',storyEyebrow:'فلسفتنا',storyTitle:'الفخامة ليست فيما تستعرضه، بل فيما تختاره.',storyText:'تصميم مقصود. قطع تصبح جزءاً من يومك.',bag:'حقيبة التسوق',add:'أضف إلى الحقيبة',empty:'حقيبتك بانتظار اختيارك.',total:'الإجمالي',checkout:'إتمام الطلب'};
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderProducts(){
  const root=$('products');
@@ -226,52 +227,52 @@ function renderCart(){
 function changeQty(id,amount){const item=bag.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=amount;if(item.qty<=0)bag=bag.filter(x=>String(x.id)!==String(id));renderCart();}
 function openCart(){$('cart').classList.add('open')}
 function closeCart(){$('cart').classList.remove('open')}
-function selectedShipping(){return activeShippingAreas.find(x=>x.id===$('shippingArea').value)||null;}
+function selectedShipping(){return activeShippingAreas.find(x=>x.governorate===$('governorate').value)||null;}
 function renderCheckoutSummary(){
  const subtotal=bag.reduce((sum,p)=>sum+Number(p.price)*p.qty,0),area=selectedShipping(),shipping=area?Number(area.shipping_price):0,ar=currentLang==='ar';
  $('checkoutSummary').innerHTML=bag.map(p=>'<div class="checkout-summary-row"><span>'+escapeHTML((ar?(p.name_ar||p.name_en):p.name_en)+' × '+p.qty)+'</span><strong>'+money(Number(p.price)*p.qty)+'</strong></div>').join('')+
- '<div class="checkout-summary-row"><span>'+(ar?'قيمة المنتجات':'Subtotal')+'</span><strong>'+money(subtotal)+'</strong></div><div class="checkout-summary-row"><span>'+(ar?'الشحن':'Delivery')+'</span><strong>'+(area?money(shipping):(ar?'اختر المنطقة':'Choose area'))+'</strong></div><div class="checkout-summary-row final"><span>'+(ar?'الإجمالي النهائي':'Total to pay')+'</span><strong>'+money(subtotal+shipping)+'</strong></div>';
+ '<div class="checkout-summary-row"><span>'+(ar?'قيمة المنتجات':'Subtotal')+'</span><strong>'+money(subtotal)+'</strong></div><div class="checkout-summary-row"><span>'+(ar?'الشحن':'Delivery')+'</span><strong>'+(area?money(shipping):(ar?'اختر المحافظة':'Choose governorate'))+'</strong></div><div class="checkout-summary-row final"><span>'+(ar?'الإجمالي النهائي':'Total to pay')+'</span><strong>'+money(subtotal+shipping)+'</strong></div>';
  $('checkoutSubmit').disabled=!area;
 }
 async function loadCheckoutAreas(){
- const gov=$('governorate'),sel=$('shippingArea');
- gov.innerHTML='<option value="">Choose governorate</option>';sel.innerHTML='<option value="">Choose area</option>';sel.disabled=true;
- const {data,error}=await storeDB.from('shipping_areas').select('id,governorate,area_name,shipping_price').eq('is_active',true).order('governorate').order('area_name');
- if(error)throw error;activeShippingAreas=data||[];
- [...new Set(activeShippingAreas.map(x=>x.governorate))].forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;gov.appendChild(o);});
- gov.onchange=()=>{
-  const choices=activeShippingAreas.filter(x=>x.governorate===gov.value);sel.innerHTML='<option value="">Choose area</option>';
-  choices.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.area_name+' — '+money(x.shipping_price);sel.appendChild(o);});
-  sel.disabled=!choices.length;renderCheckoutSummary();
- };
- sel.onchange=renderCheckoutSummary;
+ const gov=$('governorate');
+ gov.innerHTML='<option value="">Choose governorate</option>';
+ const {data,error}=await storeDB.from('shipping_areas').select('governorate,shipping_price').eq('is_active',true).order('governorate');
+ if(error)throw error;
+ const byGovernorate=new Map();
+ (data||[]).forEach(row=>{if(row.governorate&&!byGovernorate.has(row.governorate))byGovernorate.set(row.governorate,{governorate:row.governorate,shipping_price:Number(row.shipping_price)||0});});
+ activeShippingAreas=[...byGovernorate.values()];
+ activeShippingAreas.forEach(row=>{const o=document.createElement('option');o.value=row.governorate;o.textContent=row.governorate;gov.appendChild(o);});
+ gov.onchange=renderCheckoutSummary;
 }
 async function openCheckout(){
  if(!bag.length)return;closeCart();$('checkoutModal').classList.add('open');$('checkoutError').textContent='';$('checkoutSubmit').disabled=true;
  try{await loadCheckoutAreas();renderCheckoutSummary();}
- catch(e){$('checkoutError').textContent='تعذر تحميل مناطق الشحن. حاول مرة أخرى.';console.error(e);}
+ catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات وأسعار الشحن: '+(e.message||e);console.error('Shipping load error:',e);}
 }
 function closeCheckout(){$('checkoutModal').classList.remove('open')}
 async function submitOrder(event){
  event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;
- const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار منطقة التوصيل أولاً.';return;}
+ const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة أولاً.';return;}
  const phone=$('customerPhone').value.trim().replace(/[\s-]/g,'');
  if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(phone)){$('checkoutError').textContent='من فضلك أدخل رقم موبايل مصري صحيح.';return;}
  const subtotal=bag.reduce((sum,p)=>sum+Number(p.price)*p.qty,0),shipping=Number(area.shipping_price),total=subtotal+shipping;
  const details=bag.map(p=>(p.name_en||'Product')+' × '+p.qty+' | '+money(Number(p.price)*p.qty)).join(' ; ');
- const address='المحافظة: '+area.governorate+'\nالمنطقة: '+area.area_name+'\nالعنوان: '+$('streetAddress').value.trim()+'\nرقم بديل: '+$('customerPhoneAlt').value.trim()+'\nملاحظات: '+$('deliveryNotes').value.trim()+'\nالشحن: '+money(shipping)+'\nطريقة الدفع: الدفع عند الاستلام\nتفاصيل المنتجات: '+details;
+ const address='المحافظة: '+area.governorate+'\nالعنوان: '+$('streetAddress').value.trim()+'\nرقم بديل: '+$('customerPhoneAlt').value.trim()+'\nملاحظات: '+$('deliveryNotes').value.trim()+'\nالشحن: '+money(shipping)+'\nطريقة الدفع: الدفع عند الاستلام\nتفاصيل المنتجات: '+details;
  const button=$('checkoutSubmit');button.disabled=true;button.textContent='جارٍ إرسال الطلب...';$('checkoutError').textContent='';
  try{
-  const {data:order,error}=await storeDB.from('orders').insert({customer_name:$('customerName').value.trim(),phone:phone,address:address,subtotal:total,status:'new'}).select('id').single();
+  const {data:order,error}=await storeDB.from('orders').insert({customer_name:$('customerName').value.trim(),phone:phone,address:address,subtotal:total,status:'new',payment_method:'cash_on_delivery'}).select('id').single();
   if(error)throw error;
   bag=[];renderCart();form.reset();closeCheckout();alert('تم استلام طلبك بنجاح. رقم الطلب: '+order.id+' — سنتواصل معك لتأكيده.');
- }catch(e){console.error(e);$('checkoutError').textContent='تعذر تسجيل الطلب. لم يتم خصم أي مبلغ. حاول مرة أخرى أو تواصل معنا.';}
- finally{button.disabled=!selectedShipping();button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';}
+ }catch(e){
+  console.error('Order submission error:',e);
+  $('checkoutError').textContent='تعذر تسجيل الطلب: '+(e.message||e.details||e.hint||'خطأ غير معروف')+' — لم يتم خصم أي مبلغ.';
+ }finally{button.disabled=!selectedShipping();button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';}
 }
 function setLang(){
  currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';
  document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';
- $('.announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — shipping calculated by area';
+ $('.announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';
  const nav=document.querySelectorAll('nav a'),navText=ar?arLabels.nav:['Collection','Our Philosophy','Contact'];nav.forEach((a,i)=>a.textContent=navText[i]);
  $('.actions button').textContent=ar?'AR / EN':'EN / AR';
  $('.hero-copy .eyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';
