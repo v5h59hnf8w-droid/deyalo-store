@@ -133,6 +133,25 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 #view-orders tbody td:nth-child(5)::before{content:"الحالة";font-weight:600;color:var(--muted);flex:0 0 75px}
 #view-orders tbody td:nth-child(6)::before{content:"إجراء";font-weight:600;color:var(--muted);flex:0 0 75px}
 #view-orders .order-status{max-width:170px}
+ /* كتالوج المنتجات: بطاقة رأسية بدل جدول عريض على الموبايل */
+ #view-products .table-wrap{overflow:visible;padding:10px}
+ #view-products table{min-width:0;width:100%;display:block}
+ #view-products thead{display:none}
+ #view-products tbody{display:block;width:100%}
+ #view-products tbody tr{display:block;background:#fffefa;border:1px solid var(--line);margin:0 0 12px;padding:8px 12px}
+ #view-products tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 2px;white-space:normal;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid var(--line);font-size:13px}
+ #view-products tbody td:last-child{border-bottom:0}
+ #view-products tbody td::before{font-weight:600;color:var(--muted);flex:0 0 75px}
+ #view-products tbody td:nth-child(1)::before{content:"المنتج"}
+ #view-products tbody td:nth-child(2)::before{content:"التصنيف"}
+ #view-products tbody td:nth-child(3)::before{content:"السعر"}
+ #view-products tbody td:nth-child(4)::before{content:"المخزون"}
+ #view-products tbody td:nth-child(5)::before{content:"الحالة"}
+ #view-products tbody td:nth-child(6)::before{content:"إجراءات"}
+ #view-products .product-cell{min-width:0;flex:1}
+ #view-products .product-cell strong{overflow-wrap:anywhere}
+ #view-products .actions{flex-wrap:wrap;justify-content:flex-start}
+ #view-products .actions button{padding:9px 12px}
 }
 </style>
 </head>
@@ -205,7 +224,7 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
      </div>
      <div class="variant-stock-wrap wide">
       <h3 class="variant-stock-title">مخزون كل لون ومقاس</h3>
-      <div class="variant-stock-note">اختار الألوان والمقاسات أولاً، ثم اكتب الكمية المتاحة لكل تركيبة. الكميات هنا هي مصدر المخزون الفعلي للمتجر.</div>
+      <div class="variant-stock-note">اختار الألوان والمقاسات أولاً، ثم اكتب الكمية المتاحة لكل تركيبة. الكميات هنا هي مصدر المخزون الفعلي للمتجر. إجماليها يُحدّث خانة كمية المخزون تلقائيًا عند الحفظ.</div>
       <div class="table-wrap" id="variantStockMatrix"><div class="empty">اختار لونًا ومقاسًا لعرض جدول المخزون.</div></div>
      </div>
      <div class="media-drop">
@@ -427,10 +446,10 @@ function renderProducts(){
  const q=$('productSearch').value.trim().toLowerCase();
  const list=products.filter(p=>(p.name_en||'').toLowerCase().includes(q)||(p.name_ar||'').toLowerCase().includes(q));
  $('productsTable').innerHTML=list.map(p=>`<tr>
- <td><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="muted">${esc(p.name_ar||'')}</div></div></div></td>
- <td>${esc(p.category||'—')}</td><td>${money(p.price)}</td><td>${esc(p.stock)}</td>
- <td>${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td>
- <td><div class="actions"><button onclick="editProduct('${esc(p.id)}')">تعديل</button><button onclick="deleteProduct('${esc(p.id)}')">حذف</button></div></td>
+ <td data-label="المنتج"><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="muted">${esc(p.name_ar||'')}</div></div></div></td>
+ <td data-label="التصنيف">${esc(p.category||'—')}</td><td data-label="السعر">${money(p.price)}</td><td data-label="المخزون">${esc(p.stock??0)}</td>
+ <td data-label="الحالة">${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td>
+ <td data-label="إجراءات"><div class="actions"><button onclick="editProduct('${esc(p.id)}')">تعديل</button><button onclick="deleteProduct('${esc(p.id)}')">حذف</button></div></td>
  </tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات مطابقة.</td></tr>';
 }
 function parseArray(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{return JSON.parse(v)||[]}catch(e){return []}}return [];}
