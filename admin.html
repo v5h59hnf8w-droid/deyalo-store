@@ -80,6 +80,15 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 .color-option span:last-child{overflow-wrap:anywhere}
 @media(max-width:420px){.color-palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.color-option{padding:6px 4px;gap:4px;font-size:10px}}
 .color-help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:-5px}
+.variant-stock-wrap{margin:14px 0;padding:14px;background:#faf8f3;border:1px solid var(--line)}
+.variant-stock-title{font-size:13px;margin:0 0 6px}
+.variant-stock-note{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.variant-stock-table{width:100%;min-width:520px;border-collapse:collapse}
+.variant-stock-table th,.variant-stock-table td{padding:9px 7px;font-size:11px;border-bottom:1px solid var(--line);text-align:center}
+.variant-stock-table th:first-child,.variant-stock-table td:first-child{text-align:right}
+.variant-stock-table input{width:72px;max-width:100%;padding:9px 5px;border:1px solid var(--line);text-align:center;background:white}
+.variant-color-name{display:flex;align-items:center;gap:7px}
+.variant-color-dot{width:15px;height:15px;border-radius:50%;border:1px solid #bbb;display:inline-block;flex-shrink:0}
 .media-drop{border:1px dashed #bdb5a6;background:#faf8f3;padding:20px;text-align:center;margin:12px 0}
 .media-drop strong{font-size:13px}
 .media-drop p{font-size:11px;color:var(--muted);line-height:1.7}
@@ -194,6 +203,11 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
       <div id="colorPalette" class="color-palette"></div>
       <div class="color-help">الألوان المحددة فقط هي التي ستظهر للعميل في صفحة المنتج.</div>
      </div>
+     <div class="variant-stock-wrap wide">
+      <h3 class="variant-stock-title">مخزون كل لون ومقاس</h3>
+      <div class="variant-stock-note">اختار الألوان والمقاسات أولاً، ثم اكتب الكمية المتاحة لكل تركيبة. الكميات هنا هي مصدر المخزون الفعلي للمتجر.</div>
+      <div class="table-wrap" id="variantStockMatrix"><div class="empty">اختار لونًا ومقاسًا لعرض جدول المخزون.</div></div>
+     </div>
      <div class="media-drop">
       <strong>استوديو صور وفيديو المنتج</strong>
       <p>اختار صور المنتج وفيديوهاته من ألبوم الموبايل. تقدر تراجع الملفات وتحذف أي ملف قبل الحفظ.</p>
@@ -250,14 +264,63 @@ const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 const BUCKET='deyalo-media';
 let db=null,products=[],orders=[],selectedImages=[],selectedVideos=[],savedGallery=[],savedVideos=[];
+let variantStock={},loadedVariantRows=[];
 const $=id=>document.getElementById(id);
 const DEYALO_COLORS=[{"name": "Black", "hex": "#111111"}, {"name": "White", "hex": "#F7F6F2"}, {"name": "Charcoal", "hex": "#444444"}, {"name": "Grey", "hex": "#8B8B87"}, {"name": "Navy", "hex": "#18243A"}, {"name": "Blue", "hex": "#315B9A"}, {"name": "Light Blue", "hex": "#A9C7DC"}, {"name": "Beige", "hex": "#D8C7A5"}, {"name": "Off White", "hex": "#E9E3D8"}, {"name": "Cream", "hex": "#F1E7D0"}, {"name": "Brown", "hex": "#76513B"}, {"name": "Camel", "hex": "#B58A61"}, {"name": "Olive", "hex": "#626B45"}, {"name": "Khaki", "hex": "#A49A73"}, {"name": "Green", "hex": "#355B48"}, {"name": "Burgundy", "hex": "#6E2638"}, {"name": "Red", "hex": "#A63D40"}, {"name": "Pink", "hex": "#D8A6A8"}, {"name": "Mauve", "hex": "#8B789A"}, {"name": "Yellow", "hex": "#D5B84B"}];
 function renderColorPalette(selected=[]){
  const root=$('colorPalette');if(!root)return;
  const chosen=new Set(Array.isArray(selected)?selected:[]);
  root.innerHTML=DEYALO_COLORS.map((c,i)=>`<label class="color-option"><input type="checkbox" value="${c.name}" ${chosen.has(c.name)?'checked':''}><span class="color-number">${String(i+1).padStart(2,'0')}</span><span class="color-dot" style="background:${c.hex}"></span><span>${c.name}</span></label>`).join('');
+ root.querySelectorAll('input[type="checkbox"]').forEach(input=>input.addEventListener('change',renderVariantStockMatrix));
+ renderVariantStockMatrix();
 }
 function getSelectedColors(){const root=$('colorPalette');return root?[...root.querySelectorAll('input:checked')].map(input=>input.value):[];}
+function getProductSizes(){return $('sizes').value.split(',').map(x=>x.trim()).filter(Boolean);}
+function variantKey(color,size){return color+'||'+size;}
+function renderVariantStockMatrix(){
+ const root=$('variantStockMatrix');if(!root)return;
+ const colors=getSelectedColors(),sizes=getProductSizes();
+ if(!colors.length||!sizes.length){root.innerHTML='<div class="empty">اختار لونًا واحدًا على الأقل واكتب المقاسات مفصولة بفاصلة، مثل S, M, L, XL.</div>';return;}
+ const rows=colors.map(color=>{
+  const c=DEYALO_COLORS.find(x=>x.name===color);
+  return `<tr><td><span class="variant-color-name"><span class="variant-color-dot" style="background:${c?.hex||'#ddd'}"></span>${esc(color)}</span></td>${sizes.map(size=>`<td><input type="number" min="0" step="1" inputmode="numeric" data-color="${esc(color)}" data-size="${esc(size)}" value="${Number(variantStock[variantKey(color,size)]||0)}" aria-label="${esc(color)} ${esc(size)}"></td>`).join('')}</tr>`;
+ }).join('');
+ root.innerHTML=`<table class="variant-stock-table"><thead><tr><th>اللون / المقاس</th>${sizes.map(size=>`<th>${esc(size)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+ root.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{
+  const n=Number(input.value);variantStock[variantKey(input.dataset.color,input.dataset.size)]=Number.isInteger(n)&&n>=0?n:0;
+ }));
+}
+$('sizes').addEventListener('input',renderVariantStockMatrix);
+async function loadVariantInventory(productId){
+ const {data,error}=await db.from('product_variant_inventory').select('color,size,quantity').eq('product_id',productId);
+ if(error)throw error;
+ loadedVariantRows=data||[];variantStock={};
+ loadedVariantRows.forEach(row=>variantStock[variantKey(row.color,row.size)]=Number(row.quantity)||0);
+ renderVariantStockMatrix();
+}
+async function saveVariantInventory(productId){
+ const colors=getSelectedColors(),sizes=getProductSizes(),rows=[];
+ colors.forEach(color=>sizes.forEach(size=>{
+  const quantity=Number(variantStock[variantKey(color,size)]||0);
+  if(!Number.isInteger(quantity)||quantity<0)throw new Error('راجع كميات المخزون؛ يجب أن تكون أرقامًا صحيحة غير سالبة.');
+  rows.push({product_id:productId,color,size,quantity,updated_at:new Date().toISOString()});
+ }));
+ if(rows.length){
+  const {error}=await db.from('product_variant_inventory').upsert(rows,{onConflict:'product_id,color,size'});
+  if(error)throw error;
+ }
+ const keep=new Set(rows.map(r=>variantKey(r.color,r.size)));
+ for(const old of loadedVariantRows.filter(r=>!keep.has(variantKey(r.color,r.size)))){
+  const {error}=await db.from('product_variant_inventory').delete().eq('product_id',productId).eq('color',old.color).eq('size',old.size);
+  if(error)throw error;
+ }
+ const total=rows.reduce((sum,r)=>sum+r.quantity,0);
+ const {error:stockError}=await db.from('products').update({stock:total}).eq('id',productId);
+ if(stockError)throw stockError;
+ loadedVariantRows=rows;variantStock={};
+ rows.forEach(r=>variantStock[variantKey(r.color,r.size)]=r.quantity);
+ return total;
+}
 const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(id,text,type=''){const e=$(id);e.textContent=text;e.className='message '+type;e.style.display='block';}
@@ -405,12 +468,12 @@ $('videoFiles').onchange=e=>{
 };
 function clearProduct(){
  ['productId','nameEn','nameAr','price','stock','category','sizes'].forEach(id=>$(id).value='');
- $('isActive').value='true';renderColorPalette([]);selectedImages=[];selectedVideos=[];savedGallery=[];savedVideos=[];
+ $('isActive').value='true';variantStock={};loadedVariantRows=[];renderColorPalette([]);selectedImages=[];selectedVideos=[];savedGallery=[];savedVideos=[];
  $('formTitle').textContent='إضافة منتج جديد';$('saveProduct').textContent='حفظ المنتج والوسائط';
  hideMsg('productMsg');renderMediaPreview();
 }
 $('clearProduct').onclick=clearProduct;
-window.editProduct=id=>{
+window.editProduct=async id=>{
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  $('productId').value=p.id;$('nameEn').value=p.name_en||'';$('nameAr').value=p.name_ar||'';
  $('price').value=p.price??'';$('stock').value=p.stock??'';$('category').value=p.category||'';
@@ -468,9 +531,17 @@ $('saveProduct').onclick=async()=>{
    updated_at:new Date().toISOString()
   };
   const id=$('productId').value;
-  const result=id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row);
-  if(result.error)throw result.error;
-  msg('productMsg',id?'تم تحديث المنتج والوسائط بنجاح.':'تمت إضافة المنتج ورفع الوسائط بنجاح.','success');
+  let productId=id;
+  if(id){
+   const result=await db.from('products').update(row).eq('id',id);
+   if(result.error)throw result.error;
+  }else{
+   const result=await db.from('products').insert(row).select('id').single();
+   if(result.error)throw result.error;
+   productId=result.data.id;
+  }
+  await saveVariantInventory(productId);
+  msg('productMsg',id?'تم تحديث المنتج ومخزون كل لون ومقاس.':'تمت إضافة المنتج ومخزون كل لون ومقاس بنجاح.','success');
   clearProduct();await loadProducts();renderDashboard();
  }catch(e){msg('productMsg','تعذر الحفظ: '+e.message,'error');}
  finally{$('saveProduct').disabled=false;}
