@@ -203,7 +203,25 @@ function renderProducts(){
  if(!products.length){root.innerHTML='<p class="store-message">No products available yet.</p>';return;}
  root.innerHTML=products.map(p=>`<article class="product" onclick="openProduct('${String(p.id)}')"><div class="photo"><img src="${escapeHTML(p.image_url||'')}" alt="${escapeHTML(p.name_en||'DeYalo product')}" onerror="this.style.display='none'"><button class="quick" onclick="event.stopPropagation();openProduct('${String(p.id)}')">${currentLang==='ar'?'اختار اللون والمقاس':'Choose options'}</button></div><div class="details"><div><h3>${escapeHTML(currentLang==='ar'?(p.name_ar||p.name_en):p.name_en)}</h3><div class="tag">${escapeHTML(p.category||'DeYalo')}</div></div><div class="price">${money(p.price)}</div></div></article>`).join('');
 }
-const COLOR_HEX={Black:'#ffffff',White:'#F7F6F2',Charcoal:'#444444',Grey:'#8B8B87',Navy:'#18243A',Blue:'#315B9A','Light Blue':'#A9C7DC',Beige:'#D8C7A5','Off White':'#E9E3D8',Cream:'#F1E7D0',Brown:'#76513B',Camel:'#B58A61',Olive:'#626B45',Khaki:'#A49A73',Green:'#355B48',Burgundy:'#6E2638',Red:'#A63D40',Pink:'#D8A6A8',Mauve:'#8B789A',Yellow:'#D5B84B'};
+const COLOR_HEX={Black:'#111111',White:'#FFFFFF',Charcoal:'#444444',Grey:'#8B8B87',Navy:'#18243A',Blue:'#315B9A','Light Blue':'#A9C7DC',Beige:'#D8C7A5','Off White':'#F5F5F2',Cream:'#F1E7D0',Brown:'#76513B',Camel:'#B58A61',Olive:'#626B45',Khaki:'#A49A73',Green:'#355B48',Burgundy:'#6E2638',Red:'#A63D40',Pink:'#D8A6A8',Mauve:'#8B789A',Yellow:'#D5B84B'};
+function colorHexFor(value){
+ const raw=String(value||'').trim();
+ const key=raw.toLowerCase();
+ const aliases={
+  black:'Black', 'أسود':'Black','اسود':'Black',
+  white:'White','أبيض':'White','ابيض':'White',
+  charcoal:'Charcoal',grey:'Grey',gray:'Grey','رمادي':'Grey',
+  navy:'Navy','كحلي':'Navy',blue:'Blue','أزرق':'Blue','ازرق':'Blue',
+  'light blue':'Light Blue','أزرق فاتح':'Light Blue','ازرق فاتح':'Light Blue',
+  beige:'Beige','بيج':'Beige','off white':'Off White',cream:'Cream','كريمي':'Cream',
+  brown:'Brown','بني':'Brown',camel:'Camel',olive:'Olive','زيتي':'Olive',
+  khaki:'Khaki',green:'Green','أخضر':'Green','اخضر':'Green',
+  burgundy:'Burgundy',red:'Red','أحمر':'Red','احمر':'Red',pink:'Pink','وردي':'Pink',
+  mauve:'Mauve',yellow:'Yellow','أصفر':'Yellow','اصفر':'Yellow'
+ };
+ const canonical=aliases[key]||raw;
+ return COLOR_HEX[canonical]||'#D8D8D8';
+}
 function variantRows(productId){return variantInventory[String(productId)]||[];}
 function availableFor(productId,color,size){const row=variantRows(productId).find(x=>x.color===color&&x.size===size);return Number(row?.quantity||0);}
 function openProduct(id){
@@ -218,7 +236,7 @@ function openProduct(id){
  if(firstAvailable){selectedColor=firstAvailable.color;selectedSize=firstAvailable.size;}
  $('colorLabel').innerHTML=(currentLang==='ar'?'اللون':'COLOUR')+' <span class="selected-value" id="selectedColorName">'+(currentLang==='ar'?'اختر اللون':'Select colour')+'</span>';
  $('sizeLabel').innerHTML=(currentLang==='ar'?'المقاس':'SIZE')+' <span class="selected-value" id="selectedSizeName">'+(currentLang==='ar'?'اختر المقاس':'Select size')+'</span>';
- $('detailColors').innerHTML=colors.length?colors.map(color=>`<button type="button" class="detail-color" data-color="${escapeHTML(color)}" aria-label="${escapeHTML(color)}" title="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${COLOR_HEX[color]||'#ddd'}"></span></button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';
+ $('detailColors').innerHTML=colors.length?colors.map(color=>`<button type="button" class="detail-color" data-color="${escapeHTML(color)}" aria-label="${escapeHTML(color)}" title="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${colorHexFor(color)}"></span></button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';
  $('detailSizes').innerHTML=sizes.length?sizes.map(size=>`<button type="button" class="detail-size" data-size="${escapeHTML(size)}" onclick="selectProductSize(this,'${escapeHTML(size)}','${String(id)}')">${escapeHTML(size)}</button>`).join(''):'<span class="tag">Size information coming soon</span>';
  const gallery=Array.isArray(p.gallery_urls)?p.gallery_urls:[];
  $('detailGallery').innerHTML=gallery.map(url=>`<img src="${escapeHTML(url)}" onclick="$('detailImage').src=this.src">`).join('');
