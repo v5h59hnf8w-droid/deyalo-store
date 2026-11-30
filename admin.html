@@ -72,11 +72,13 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .wide{grid-column:1/-1}
 .form-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
-.color-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin:10px 0 18px}
-.color-option{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;min-width:0}
-.color-option input{accent-color:#171714;flex-shrink:0}
-.color-dot{width:21px;height:21px;border:1px solid #c9c4ba;border-radius:50%;flex-shrink:0}
+.color-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:9px 0 15px}
+.color-option{display:flex;align-items:center;gap:5px;padding:6px 5px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:10px;min-width:0;border-radius:3px}
+.color-option input{accent-color:#171714;flex-shrink:0;width:12px;height:12px;margin:0}
+.color-dot{width:17px;height:17px;border:1px solid #c9c4ba;border-radius:50%;flex-shrink:0}
+.color-number{font-size:9px;font-weight:700;color:#8a8377;min-width:14px;text-align:center}
 .color-option span:last-child{overflow-wrap:anywhere}
+@media(max-width:420px){.color-palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.color-option{padding:6px 4px;gap:4px;font-size:10px}}
 .color-help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:-5px}
 .media-drop{border:1px dashed #bdb5a6;background:#faf8f3;padding:20px;text-align:center;margin:12px 0}
 .media-drop strong{font-size:13px}
@@ -253,7 +255,7 @@ const DEYALO_COLORS=[{"name": "Black", "hex": "#111111"}, {"name": "White", "hex
 function renderColorPalette(selected=[]){
  const root=$('colorPalette');if(!root)return;
  const chosen=new Set(Array.isArray(selected)?selected:[]);
- root.innerHTML=DEYALO_COLORS.map(c=>`<label class="color-option"><input type="checkbox" value="${c.name}" ${chosen.has(c.name)?'checked':''}><span class="color-dot" style="background:${c.hex}"></span><span>${c.name}</span></label>`).join('');
+ root.innerHTML=DEYALO_COLORS.map((c,i)=>`<label class="color-option"><input type="checkbox" value="${c.name}" ${chosen.has(c.name)?'checked':''}><span class="color-number">${String(i+1).padStart(2,'0')}</span><span class="color-dot" style="background:${c.hex}"></span><span>${c.name}</span></label>`).join('');
 }
 function getSelectedColors(){const root=$('colorPalette');return root?[...root.querySelectorAll('input:checked')].map(input=>input.value):[];}
 const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
