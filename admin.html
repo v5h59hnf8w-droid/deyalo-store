@@ -339,7 +339,8 @@ async function boot(){
  }catch(e){msg('loginMsg','خطأ في تشغيل النظام: '+e.message,'error');}
 }
 async function checkSession(){
- const {data:{user},error}=await db.auth.getUser();if(error)throw error;
+ const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+ const user=session?.user||null;
  if(!user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}
  const {data:admin,error:ae}=await db.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(ae)throw ae;
@@ -479,6 +480,7 @@ window.editProduct=async id=>{
  $('price').value=p.price??'';$('stock').value=p.stock??'';$('category').value=p.category||'';
  $('sizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):'';
  renderColorPalette(Array.isArray(p.colors)?p.colors:[]);
+ try{await loadVariantInventory(id);}catch(e){msg('productMsg','تعذر تحميل مخزون الألوان والمقاسات: '+e.message,'error');}
  $('isActive').value=String(p.is_active!==false);
  savedGallery=parseArray(p.gallery_urls);
  if(!savedGallery.length&&p.image_url)savedGallery=[p.image_url];
