@@ -48,7 +48,7 @@ nav{display:flex;gap:30px;font-size:10px;letter-spacing:.18em}
 .product-detail.open{display:block}
 .detail-top{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--line)}
 .detail-back{border:0;background:none;font-size:13px}
-.detail-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;padding:45px 7vw;max-width:1400px;margin:auto}
+.detail-layout{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:22px;padding:38px 7vw 60px;max-width:1000px;margin:auto}.detail-image{max-height:900px}.detail-info{padding-top:4px}
 .detail-image{width:100%;background:#e8e3da;display:block;aspect-ratio:4/5;object-fit:cover}
 .detail-info{padding-top:25px}
 .detail-info h2{font:clamp(30px,5vw,48px) Georgia,serif;font-weight:400}
@@ -119,7 +119,7 @@ body[dir="rtl"] .announcement{letter-spacing:0}
  .section-head{align-items:start;gap:15px;flex-direction:column}
  .footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}
  .copyright{gap:10px;flex-direction:column}
- .detail-layout{grid-template-columns:1fr;padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}
+ .detail-layout{grid-template-columns:minmax(0,1fr);padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}
 }
 @media(max-width:520px){.modalbox{padding:20px 16px}.checkout-grid{grid-template-columns:1fr}}
 </style>
@@ -194,16 +194,16 @@ function renderProducts(){
 }
 const COLOR_HEX={Black:'#111111',White:'#F7F6F2',Charcoal:'#444444',Grey:'#8B8B87',Navy:'#18243A',Blue:'#315B9A','Light Blue':'#A9C7DC',Beige:'#D8C7A5','Off White':'#E9E3D8',Cream:'#F1E7D0',Brown:'#76513B',Camel:'#B58A61',Olive:'#626B45',Khaki:'#A49A73',Green:'#355B48',Burgundy:'#6E2638',Red:'#A63D40',Pink:'#D8A6A8',Mauve:'#8B789A',Yellow:'#D5B84B'};
 function variantRows(productId){return variantInventory[String(productId)]||[];}
-function availableFor(productId,color,size){const row=variantRows(productId).find(x=>x.color===color&&x.size===size);return Number(row?.quantity||0);}
+function availableFor(productId,color,size){const row=variantRows(productId).find(x=>String(x.color).trim()===String(color).trim()&&String(x.size).trim()===String(size).trim());return Number(row?.quantity||0);}
 function openProduct(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;selectedSize='';selectedColor='';
  $('detailName').textContent=currentLang==='ar'?(p.name_ar||p.name_en):p.name_en;
  $('detailPrice').textContent=money(p.price);$('detailImage').src=p.image_url||'';
  $('detailDescription').textContent=currentLang==='ar'?'قطعة مختارة من مجموعة DeYalo.':'A considered piece from the DeYalo collection.';
  const sizes=Array.isArray(p.sizes)?p.sizes:(typeof p.sizes==='string'?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[]);
- const rows=variantRows(id),colors=(Array.isArray(p.colors)?p.colors:[]).filter(c=>rows.some(r=>r.color===c&&Number(r.quantity)>0));
+ const rows=variantRows(id),colors=(Array.isArray(p.colors)?p.colors:[]).filter(c=>rows.some(r=>String(r.color).trim()===String(c).trim()&&Number(r.quantity)>0));
  $('colorLabel').textContent=currentLang==='ar'?'اختار اللون':'SELECT COLOR';$('sizeLabel').textContent=currentLang==='ar'?'اختار المقاس':'SELECT SIZE';
- $('detailColors').innerHTML=colors.length?colors.map(color=>`<button class="detail-color" data-color="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${COLOR_HEX[color]||'#ddd'}"></span>${escapeHTML(color)}</button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';
+ $('detailColors').innerHTML=colors.length?colors.map(color=>`<button class="detail-color" data-color="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${COLOR_HEX[color]||'#ddd'}"></span>${escapeHTML(color)}</button>`).join(''):'<span class="variant-note">'+(rows.length?'لا توجد ألوان بها مخزون متاح حاليًا':'المخزون التفصيلي غير مسجل لهذا المنتج. راجع مخزون اللون والمقاس من لوحة الإدارة.')+'</span>';
  $('detailSizes').innerHTML=sizes.length?sizes.map(size=>`<button class="detail-size" data-size="${escapeHTML(size)}" onclick="selectProductSize(this,'${escapeHTML(size)}','${String(id)}')">${escapeHTML(size)}</button>`).join(''):'<span class="tag">Size information coming soon</span>';
  const gallery=Array.isArray(p.gallery_urls)?p.gallery_urls:[];
  $('detailGallery').innerHTML=gallery.map(url=>`<img src="${escapeHTML(url)}" onclick="$('detailImage').src=this.src">`).join('');
