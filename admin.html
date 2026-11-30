@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171714">
-<title>DeYalo | Admin Studio</title>
+<title>DeYalo | Commerce Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f4f1eb;--card:#fffefa;--ink:#191916;--muted:#858176;--line:#e8e3d9;--dark:#171714;--gold:#b39a69;--green:#54745b;--red:#a84e43}
+:root{--bg:#f6f6f7;--card:#fff;--ink:#202223;--muted:#6d7175;--line:#e1e3e5;--dark:#202223;--gold:#202223;--green:#18794e;--red:#b42318}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
 button,input,select,textarea{font:inherit}
@@ -133,26 +133,61 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 #view-orders tbody td:nth-child(5)::before{content:"الحالة";font-weight:600;color:var(--muted);flex:0 0 75px}
 #view-orders tbody td:nth-child(6)::before{content:"إجراء";font-weight:600;color:var(--muted);flex:0 0 75px}
 #view-orders .order-status{max-width:170px}
- /* كتالوج المنتجات: بطاقة رأسية بدل جدول عريض على الموبايل */
- #view-products .table-wrap{overflow:visible;padding:10px}
- #view-products table{min-width:0;width:100%;display:block}
- #view-products thead{display:none}
- #view-products tbody{display:block;width:100%}
- #view-products tbody tr{display:block;background:#fffefa;border:1px solid var(--line);margin:0 0 12px;padding:8px 12px}
- #view-products tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 2px;white-space:normal;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid var(--line);font-size:13px}
- #view-products tbody td:last-child{border-bottom:0}
- #view-products tbody td::before{font-weight:600;color:var(--muted);flex:0 0 75px}
- #view-products tbody td:nth-child(1)::before{content:"المنتج"}
- #view-products tbody td:nth-child(2)::before{content:"التصنيف"}
- #view-products tbody td:nth-child(3)::before{content:"السعر"}
- #view-products tbody td:nth-child(4)::before{content:"المخزون"}
- #view-products tbody td:nth-child(5)::before{content:"الحالة"}
- #view-products tbody td:nth-child(6)::before{content:"إجراءات"}
- #view-products .product-cell{min-width:0;flex:1}
- #view-products .product-cell strong{overflow-wrap:anywhere}
- #view-products .actions{flex-wrap:wrap;justify-content:flex-start}
- #view-products .actions button{padding:9px 12px}
 }
+
+/* DeYalo Commerce Admin — Shopify-inspired interface */
+body{background:#f6f6f7;color:#202223;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Tahoma,sans-serif}
+.sidebar{background:#fff;color:#202223;border-left:1px solid #e1e3e5;box-shadow:0 1px 3px #00000008;padding:22px 14px}
+.sidebar .logo{color:#202223;border-bottom:1px solid #e1e3e5}
+.sidebar .logo small{color:#6d7175}
+.nav-label{color:#8c9196;font-weight:700;letter-spacing:.12em}
+.nav button{color:#42474b;border-radius:8px;margin:2px 0;padding:12px 13px;font-weight:500;transition:.15s}
+.nav button span{color:#6d7175;width:28px}
+.nav button.active,.nav button:hover{background:#f1f2f3;color:#202223}
+.nav button.active{font-weight:700}
+.side-bottom{border-color:#e1e3e5}
+.btn{background:#202223;border-radius:8px;font-weight:650;padding:11px 16px}
+.btn.light{background:#fff;border:1px solid #c9cccf;color:#202223}
+.btn.danger{background:#fff1f0;color:#b42318;border:1px solid #f3c6c2}
+.main{padding:30px 34px 60px;max-width:1700px}
+.topbar{background:#fff;border:1px solid #e1e3e5;border-radius:12px;padding:18px 22px;margin-bottom:22px;box-shadow:0 1px 2px #00000005}
+.eyebrow{color:#6d7175;font-weight:700;letter-spacing:.12em}
+.topbar h1{font-size:23px;font-weight:700;margin:5px 0 0}
+.user-pill{border-radius:20px;background:#f6f6f7;color:#42474b}
+.stats{gap:14px}
+.stat,.panel{background:#fff;border:1px solid #e1e3e5;border-radius:12px;box-shadow:0 1px 2px #00000005}
+.stat{padding:20px}
+.stat .label{color:#6d7175;font-weight:600}
+.stat .value{font-size:29px;font-weight:700;letter-spacing:-.03em}
+.panel{overflow:hidden;margin-bottom:18px}
+.panel-head{padding:17px 20px;border-bottom:1px solid #e1e3e5}
+.panel-head h2{font-weight:700;font-size:15px}
+.panel-body{padding:20px}
+th{background:#f6f6f7;color:#6d7175;font-weight:650}
+th,td{border-color:#e1e3e5;padding:14px 15px}
+tbody tr:hover{background:#fafbfb}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid #c9cccf;border-radius:8px;background:#fff}
+.field label{color:#42474b;font-weight:650}
+.badge{border-radius:20px;background:#f1f2f3;color:#42474b;font-weight:650}
+.badge.green{background:#e8f5ee;color:#18794e}.badge.red{background:#fff1f0;color:#b42318}
+.actions button{border-radius:7px}
+.thumb{border-radius:7px;background:#f1f2f3}
+.variant-stock-wrap,.media-drop{background:#fafbfb;border:1px solid #e1e3e5;border-radius:10px}
+.color-option{border-radius:8px}
+.login-card{border-radius:14px;background:#fff;box-shadow:0 8px 32px #0000000b}
+.login-card .logo{color:#202223}
+.view-intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}
+.view-intro h2{font-size:19px;margin:0 0 5px}.view-intro p{font-size:12px;color:#6d7175;margin:0}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.quick-card{background:#fff;border:1px solid #e1e3e5;border-radius:10px;padding:16px}
+.quick-card b{display:block;font-size:22px;margin-top:9px}.quick-card span{font-size:11px;color:#6d7175}
+.stock-low{color:#b42318;font-weight:700}.stock-ok{color:#18794e;font-weight:700}
+.analytics-bars{display:grid;gap:12px}.analytics-row{display:grid;grid-template-columns:110px 1fr 100px;gap:12px;align-items:center;font-size:12px}
+.analytics-track{height:10px;background:#f1f2f3;border-radius:20px;overflow:hidden}.analytics-fill{height:100%;background:#202223;border-radius:20px;min-width:2px}
+.customer-name{font-weight:700}.subline{font-size:11px;color:#6d7175;margin-top:4px}
+@media(max-width:950px){.sidebar{width:210px}.main{margin-right:210px;padding:20px 16px}}
+@media(max-width:650px){.sidebar{position:sticky;top:0;width:100%;padding:9px 10px;border-left:0;border-bottom:1px solid #e1e3e5}.sidebar .logo{font-size:20px;padding:0 6px 8px}.nav button{border-radius:7px}.main{margin:0;padding:14px 10px 35px}.topbar{padding:14px;border-radius:10px}.topbar h1{font-size:19px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-radius:10px}.quick-grid{grid-template-columns:1fr 1fr}.view-intro{align-items:start;flex-direction:column}.analytics-row{grid-template-columns:75px 1fr 80px;gap:7px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -170,19 +205,22 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 <div id="app" class="app">
  <aside class="sidebar">
   <div class="logo">DeYalo<small>ADMIN STUDIO</small></div>
-  <div class="nav-label">WORKSPACE</div>
+  <div class="nav-label">إدارة المتجر</div>
   <nav class="nav">
-   <button class="active" data-view="dashboard"><span>◫</span>الرئيسية</button>
-   <button data-view="products"><span>◇</span>المنتجات</button>
+   <button class="active" data-view="dashboard"><span>⌂</span>نظرة عامة</button>
    <button data-view="orders"><span>▤</span>الطلبات</button>
-   <button data-view="shipping"><span>▣</span>الشحن</button>
+   <button data-view="products"><span>◇</span>المنتجات</button>
+   <button data-view="inventory"><span>▦</span>المخزون</button>
+   <button data-view="customers"><span>♙</span>العملاء</button>
+   <button data-view="analytics"><span>▥</span>التحليلات</button>
+   <button data-view="shipping"><span>⇢</span>الشحن</button>
    <button data-view="settings"><span>⚙</span>الإعدادات</button>
   </nav>
   <div class="side-bottom"><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
  </aside>
  <main class="main">
   <header class="topbar">
-   <div><div class="eyebrow">DEYALO / CONTROL CENTER</div><h1 id="pageTitle">الرئيسية</h1></div>
+   <div><div class="eyebrow">DEYALO COMMERCE</div><h1 id="pageTitle">نظرة عامة</h1></div>
    <div style="display:flex;gap:8px;align-items:center">
     <span class="user-pill" id="userEmail">OWNER ACCESS</span>
     <button class="btn light" id="refreshBtn">تحديث ↻</button>
@@ -224,7 +262,7 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
      </div>
      <div class="variant-stock-wrap wide">
       <h3 class="variant-stock-title">مخزون كل لون ومقاس</h3>
-      <div class="variant-stock-note">اختار الألوان والمقاسات أولاً، ثم اكتب الكمية المتاحة لكل تركيبة. الكميات هنا هي مصدر المخزون الفعلي للمتجر. إجماليها يُحدّث خانة كمية المخزون تلقائيًا عند الحفظ.</div>
+      <div class="variant-stock-note">اختار الألوان والمقاسات أولاً، ثم اكتب الكمية المتاحة لكل تركيبة. الكميات هنا هي مصدر المخزون الفعلي للمتجر.</div>
       <div class="table-wrap" id="variantStockMatrix"><div class="empty">اختار لونًا ومقاسًا لعرض جدول المخزون.</div></div>
      </div>
      <div class="media-drop">
@@ -255,6 +293,21 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
     <div class="panel-head"><h2>إدارة الطلبات</h2><div class="toolbar"><input id="orderSearch" placeholder="بحث بالاسم أو الهاتف"><select id="orderFilter"><option value="">كل الحالات</option><option value="new">جديد</option><option value="confirmed">تم التأكيد</option><option value="processing">قيد التجهيز</option><option value="shipped">تم الشحن</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select></div></div>
     <div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>حفظ</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
    </div>
+  </section>
+  <section class="view" id="view-inventory">
+   <div class="view-intro"><div><h2>المخزون</h2><p>متابعة الكميات المتاحة وحالة كل منتج.</p></div><button class="btn light" data-goto="products">تعديل المنتجات</button></div>
+   <div class="quick-grid" id="inventorySummary"></div>
+   <div class="panel"><div class="panel-head"><h2>مستويات المخزون</h2><div class="toolbar"><input id="inventorySearch" placeholder="ابحث عن منتج أو تصنيف"></div></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>المخزون المتاح</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div>
+  </section>
+  <section class="view" id="view-customers">
+   <div class="view-intro"><div><h2>العملاء</h2><p>ملفات العملاء المستخرجة من الطلبات المسجلة.</p></div></div>
+   <div class="quick-grid" id="customerSummary"></div>
+   <div class="panel"><div class="panel-head"><h2>قائمة العملاء</h2><div class="toolbar"><input id="customerSearch" placeholder="ابحث بالاسم أو الهاتف"></div></div><div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>البريد</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th><th>آخر طلب</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+  </section>
+  <section class="view" id="view-analytics">
+   <div class="view-intro"><div><h2>التحليلات</h2><p>ملخص مبني على آخر 200 طلب تم تحميلها من المتجر.</p></div></div>
+   <div class="stats" id="analyticsStats"></div>
+   <div class="panel"><div class="panel-head"><h2>توزيع الطلبات حسب الحالة</h2></div><div class="panel-body"><div class="analytics-bars" id="analyticsBars"></div></div></div>
   </section>
   <section class="view" id="view-shipping">
    <div class="panel">
@@ -382,12 +435,13 @@ function switchView(v){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  $('view-'+v).classList.add('active');
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
- $('pageTitle').textContent=({dashboard:'الرئيسية',products:'إدارة المنتجات',orders:'إدارة الطلبات',shipping:'الشحن',settings:'الإعدادات'})[v];
+ $('pageTitle').textContent=({dashboard:'نظرة عامة',products:'المنتجات',orders:'الطلبات',inventory:'المخزون',customers:'العملاء',analytics:'التحليلات',shipping:'الشحن',settings:'الإعدادات'})[v];
+ if(v==='inventory')renderInventory();if(v==='customers')renderCustomers();if(v==='analytics')renderAnalytics();
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
-async function refreshAll(){await Promise.all([loadProducts(),loadOrders()]);renderDashboard();}
+async function refreshAll(){await Promise.all([loadProducts(),loadOrders()]);renderDashboard();renderInventory();renderCustomers();renderAnalytics();}
 async function loadProducts(){
  const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
  if(error){msg('globalMsg','خطأ تحميل المنتجات: '+error.message,'error');return;}
@@ -446,10 +500,10 @@ function renderProducts(){
  const q=$('productSearch').value.trim().toLowerCase();
  const list=products.filter(p=>(p.name_en||'').toLowerCase().includes(q)||(p.name_ar||'').toLowerCase().includes(q));
  $('productsTable').innerHTML=list.map(p=>`<tr>
- <td data-label="المنتج"><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="muted">${esc(p.name_ar||'')}</div></div></div></td>
- <td data-label="التصنيف">${esc(p.category||'—')}</td><td data-label="السعر">${money(p.price)}</td><td data-label="المخزون">${esc(p.stock??0)}</td>
- <td data-label="الحالة">${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td>
- <td data-label="إجراءات"><div class="actions"><button onclick="editProduct('${esc(p.id)}')">تعديل</button><button onclick="deleteProduct('${esc(p.id)}')">حذف</button></div></td>
+ <td><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="muted">${esc(p.name_ar||'')}</div></div></div></td>
+ <td>${esc(p.category||'—')}</td><td>${money(p.price)}</td><td>${esc(p.stock)}</td>
+ <td>${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td>
+ <td><div class="actions"><button onclick="editProduct('${esc(p.id)}')">تعديل</button><button onclick="deleteProduct('${esc(p.id)}')">حذف</button></div></td>
  </tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات مطابقة.</td></tr>';
 }
 function parseArray(v){if(Array.isArray(v))return v;if(typeof v==='string'){try{return JSON.parse(v)||[]}catch(e){return []}}return [];}
@@ -587,6 +641,19 @@ window.saveOrder=async id=>{
  catch(e){alert('تعذر تحديث الطلب: '+e.message);}
 };
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;
+
+function renderInventory(){
+ const q=($('inventorySearch')?.value||'').trim().toLowerCase();
+ const total=products.reduce((n,p)=>n+Number(p.stock||0),0),low=products.filter(p=>Number(p.stock||0)>0&&Number(p.stock||0)<=5).length,out=products.filter(p=>Number(p.stock||0)<=0).length;
+ if($('inventorySummary'))$('inventorySummary').innerHTML=`<div class="quick-card"><span>إجمالي الوحدات</span><b>${total.toLocaleString('en-US')}</b></div><div class="quick-card"><span>مخزون منخفض (5 أو أقل)</span><b>${low}</b></div><div class="quick-card"><span>نفد المخزون</span><b>${out}</b></div>`;
+ const list=products.filter(p=>`${p.name_en||''} ${p.name_ar||''} ${p.category||''}`.toLowerCase().includes(q));
+ if($('inventoryTable'))$('inventoryTable').innerHTML=list.map(p=>{const n=Number(p.stock||0);return `<tr><td><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="muted">${esc(p.name_ar||'')}</div></div></div></td><td>${esc(p.category||'—')}</td><td>${n}</td><td>${n<=0?'<span class="badge red">نفد المخزون</span>':n<=5?'<span class="badge">مخزون منخفض</span>':'<span class="badge green">متاح</span>'}</td><td><button class="btn light" onclick="editProduct('${esc(p.id)}')">تعديل</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">لا توجد منتجات.</td></tr>';
+}
+function customerRows(){const map=new Map();orders.forEach(o=>{const key=(o.phone||o.email||o.customer_name||'').toString();if(!key)return;const c=map.get(key)||{name:o.customer_name||'—',phone:o.phone||'—',email:o.email||'—',count:0,total:0,last:o.created_at||null};c.count++;c.total+=Number(o.subtotal||0);if(o.created_at&&(!c.last||new Date(o.created_at)>new Date(c.last)))c.last=o.created_at;map.set(key,c)});return [...map.values()].sort((a,b)=>b.count-a.count)}
+function renderCustomers(){const all=customerRows(),q=($('customerSearch')?.value||'').trim().toLowerCase();if($('customerSummary'))$('customerSummary').innerHTML=`<div class="quick-card"><span>عدد العملاء</span><b>${all.length}</b></div><div class="quick-card"><span>الطلبات المسجلة</span><b>${orders.length}</b></div><div class="quick-card"><span>قيمة الطلبات</span><b>${money(orders.reduce((n,o)=>n+Number(o.subtotal||0),0))}</b></div>`;const rows=all.filter(c=>`${c.name} ${c.phone} ${c.email}`.toLowerCase().includes(q));if($('customersTable'))$('customersTable').innerHTML=rows.map(c=>`<tr><td><span class="customer-name">${esc(c.name)}</span></td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${c.count}</td><td>${money(c.total)}</td><td>${c.last?new Date(c.last).toLocaleDateString('ar-EG'):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد بيانات عملاء في الطلبات الحالية.</td></tr>'}
+function renderAnalytics(){const total=orders.length,revenue=orders.reduce((n,o)=>n+Number(o.subtotal||0),0),average=total?revenue/total:0,delivered=orders.filter(o=>o.status==='delivered').length;if($('analyticsStats'))$('analyticsStats').innerHTML=`<div class="stat"><div class="label">إجمالي الطلبات المحمّلة</div><div class="value">${total}</div></div><div class="stat"><div class="label">قيمة الطلبات</div><div class="value">${money(revenue)}</div></div><div class="stat"><div class="label">متوسط قيمة الطلب</div><div class="value">${money(average)}</div></div><div class="stat"><div class="label">طلبات تم تسليمها</div><div class="value">${delivered}</div></div>`;const statuses=['new','confirmed','processing','shipped','delivered','cancelled'],labels={new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'};if($('analyticsBars'))$('analyticsBars').innerHTML=statuses.map(st=>{const n=orders.filter(o=>o.status===st).length,w=total?n/total*100:0;return `<div class="analytics-row"><span>${labels[st]}</span><div class="analytics-track"><div class="analytics-fill" style="width:${w}%"></div></div><strong>${n} (${Math.round(w)}%)</strong></div>`}).join('')}
+$('inventorySearch')?.addEventListener('input',renderInventory);$('customerSearch')?.addEventListener('input',renderCustomers);
+
 renderColorPalette([]);
 boot();
 </script>
