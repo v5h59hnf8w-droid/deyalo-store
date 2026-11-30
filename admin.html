@@ -72,6 +72,12 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .wide{grid-column:1/-1}
 .form-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.color-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin:10px 0 18px}
+.color-option{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;min-width:0}
+.color-option input{accent-color:#171714;flex-shrink:0}
+.color-dot{width:21px;height:21px;border:1px solid #c9c4ba;border-radius:50%;flex-shrink:0}
+.color-option span:last-child{overflow-wrap:anywhere}
+.color-help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:-5px}
 .media-drop{border:1px dashed #bdb5a6;background:#faf8f3;padding:20px;text-align:center;margin:12px 0}
 .media-drop strong{font-size:13px}
 .media-drop p{font-size:11px;color:var(--muted);line-height:1.7}
@@ -181,6 +187,11 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
       <div class="field"><label>التصنيف</label><input id="category" placeholder="Jackets"></div>
       <div class="field"><label>المقاسات</label><input id="sizes" placeholder="S, M, L, XL"></div>
      </div>
+     <div class="field wide">
+      <label>ألوان المنتج — اختار لون أو أكثر</label>
+      <div id="colorPalette" class="color-palette"></div>
+      <div class="color-help">الألوان المحددة فقط هي التي ستظهر للعميل في صفحة المنتج.</div>
+     </div>
      <div class="media-drop">
       <strong>استوديو صور وفيديو المنتج</strong>
       <p>اختار صور المنتج وفيديوهاته من ألبوم الموبايل. تقدر تراجع الملفات وتحذف أي ملف قبل الحفظ.</p>
@@ -238,6 +249,13 @@ const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 const BUCKET='deyalo-media';
 let db=null,products=[],orders=[],selectedImages=[],selectedVideos=[],savedGallery=[],savedVideos=[];
 const $=id=>document.getElementById(id);
+const DEYALO_COLORS=[{"name": "Black", "hex": "#111111"}, {"name": "White", "hex": "#F7F6F2"}, {"name": "Charcoal", "hex": "#444444"}, {"name": "Grey", "hex": "#8B8B87"}, {"name": "Navy", "hex": "#18243A"}, {"name": "Blue", "hex": "#315B9A"}, {"name": "Light Blue", "hex": "#A9C7DC"}, {"name": "Beige", "hex": "#D8C7A5"}, {"name": "Off White", "hex": "#E9E3D8"}, {"name": "Cream", "hex": "#F1E7D0"}, {"name": "Brown", "hex": "#76513B"}, {"name": "Camel", "hex": "#B58A61"}, {"name": "Olive", "hex": "#626B45"}, {"name": "Khaki", "hex": "#A49A73"}, {"name": "Green", "hex": "#355B48"}, {"name": "Burgundy", "hex": "#6E2638"}, {"name": "Red", "hex": "#A63D40"}, {"name": "Pink", "hex": "#D8A6A8"}, {"name": "Mauve", "hex": "#8B789A"}, {"name": "Yellow", "hex": "#D5B84B"}];
+function renderColorPalette(selected=[]){
+ const root=$('colorPalette');if(!root)return;
+ const chosen=new Set(Array.isArray(selected)?selected:[]);
+ root.innerHTML=DEYALO_COLORS.map(c=>`<label class="color-option"><input type="checkbox" value="${c.name}" ${chosen.has(c.name)?'checked':''}><span class="color-dot" style="background:${c.hex}"></span><span>${c.name}</span></label>`).join('');
+}
+function getSelectedColors(){const root=$('colorPalette');return root?[...root.querySelectorAll('input:checked')].map(input=>input.value):[];}
 const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function msg(id,text,type=''){const e=$(id);e.textContent=text;e.className='message '+type;e.style.display='block';}
@@ -385,7 +403,7 @@ $('videoFiles').onchange=e=>{
 };
 function clearProduct(){
  ['productId','nameEn','nameAr','price','stock','category','sizes'].forEach(id=>$(id).value='');
- $('isActive').value='true';selectedImages=[];selectedVideos=[];savedGallery=[];savedVideos=[];
+ $('isActive').value='true';renderColorPalette([]);selectedImages=[];selectedVideos=[];savedGallery=[];savedVideos=[];
  $('formTitle').textContent='إضافة منتج جديد';$('saveProduct').textContent='حفظ المنتج والوسائط';
  hideMsg('productMsg');renderMediaPreview();
 }
@@ -395,6 +413,7 @@ window.editProduct=id=>{
  $('productId').value=p.id;$('nameEn').value=p.name_en||'';$('nameAr').value=p.name_ar||'';
  $('price').value=p.price??'';$('stock').value=p.stock??'';$('category').value=p.category||'';
  $('sizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):'';
+ renderColorPalette(Array.isArray(p.colors)?p.colors:[]);
  $('isActive').value=String(p.is_active!==false);
  savedGallery=parseArray(p.gallery_urls);
  if(!savedGallery.length&&p.image_url)savedGallery=[p.image_url];
@@ -438,6 +457,7 @@ $('saveProduct').onclick=async()=>{
    name_en:name,name_ar:$('nameAr').value.trim()||null,price,stock,
    category:$('category').value.trim()||null,
    sizes:$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean),
+   colors:getSelectedColors(),
    image_url:media.images[0]||null,
    gallery_urls:media.images,
    video_url:media.videos[0]||null,
@@ -473,6 +493,7 @@ window.saveOrder=async id=>{
  catch(e){alert('تعذر تحديث الطلب: '+e.message);}
 };
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;
+renderColorPalette([]);
 boot();
 </script>
 </body>
