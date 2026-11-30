@@ -1,24 +1,48 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeYalo Admin</title>
+<title>DeYalo | لوحة المالك</title>
 <style>
-body{margin:0;background:#f4f1eb;color:#171715;font-family:Arial,Tahoma;padding:20px}
-main{max-width:900px;margin:auto}
-.card{background:white;padding:20px;margin:16px 0;border:1px solid #ddd}
-input,select,button{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;font:inherit}
-button{background:#171715;color:white;border:0;cursor:pointer}
-.secondary{background:#ddd;color:#111}
-.hidden{display:none}
-.row{display:flex;gap:8px}
-.row button{flex:1}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:right;padding:10px;border-bottom:1px solid #ddd}
-.status{padding:12px;background:#eee;white-space:pre-wrap}
+:root{--ink:#171715;--paper:#f4f1eb;--line:#dedbd4;--muted:#777;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif;padding:18px;line-height:1.5}
+main{max-width:1000px;margin:auto}
+h1{font-size:25px;margin:8px 0 20px}
+h2{font-size:19px;margin:0 0 14px}
+.card{background:var(--white);padding:18px;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+input,select,button{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:5px;font:inherit;min-width:0}
+button{background:var(--ink);color:white;border:0;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#e8e5df;color:#171715}
+.danger{background:#8d2828}
+.hidden{display:none!important}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.row .small{flex:0 0 110px}
+.status{padding:12px;background:#f0eee9;border:1px solid var(--line);border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.status.error{background:#fff0ef;border-color:#e5b8b3;color:#8d2828}
+.status.ok{background:#edf6ee;border-color:#b8d5bb;color:#245a2b}
+.muted{color:var(--muted);font-size:13px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:580px}
+td,th{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#f7f6f3}
+td button{margin:3px 0;padding:9px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{width:auto;min-width:90px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid>*{min-width:0}
+@media(max-width:600px){
+body{padding:10px}
+.card{padding:13px}
+.grid{grid-template-columns:1fr}
+.row{gap:6px}
+.row .small{flex-basis:85px}
+.top{align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -27,26 +51,30 @@ td,th{text-align:right;padding:10px;border-bottom:1px solid #ddd}
 
 <section id="login" class="card">
 <h2>تسجيل دخول المالك</h2>
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button id="loginBtn">دخول</button>
-<div id="loginMsg" class="status">سجّل الدخول بحساب المالك.</div>
+<p class="muted">استخدم البريد الإلكتروني وكلمة المرور لحساب المالك المسجل في المتجر.</p>
+<input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button id="loginBtn" type="button" disabled>تحميل النظام...</button>
+<div id="loginMsg" class="status">جاري تجهيز الاتصال...</div>
 </section>
 
 <section id="panel" class="hidden">
-<div class="row">
-<h2 style="flex:1">إدارة المتجر</h2>
-<button id="logout" style="max-width:130px">خروج</button>
+<div class="top">
+<h2>إدارة المتجر</h2>
+<button id="logout" class="small" type="button">خروج</button>
 </div>
+
 <div id="msg" class="status">تم تسجيل الدخول.</div>
 
-<div class="card">
+<section class="card">
 <h2 id="formTitle">إضافة منتج</h2>
 <input id="pid" type="hidden">
+
+<div class="grid">
 <input id="name_en" placeholder="اسم المنتج بالإنجليزية">
 <input id="name_ar" placeholder="اسم المنتج بالعربية">
-<input id="price" type="number" min="0" placeholder="السعر بالجنيه">
-<input id="stock" type="number" min="0" placeholder="الكمية بالمخزون">
+<input id="price" type="number" min="0" step="0.01" placeholder="السعر بالجنيه">
+<input id="stock" type="number" min="0" step="1" placeholder="الكمية بالمخزون">
 <input id="category" placeholder="التصنيف">
 <input id="sizes" placeholder="المقاسات: S, M, L, XL">
 <input id="image_url" type="url" placeholder="رابط صورة المنتج">
@@ -54,84 +82,202 @@ td,th{text-align:right;padding:10px;border-bottom:1px solid #ddd}
 <option value="true">ظاهر في المتجر</option>
 <option value="false">مخفي من المتجر</option>
 </select>
+</div>
+
 <div class="row">
-<button id="save">حفظ المنتج</button>
-<button id="clear" class="secondary">إلغاء</button>
+<button id="save" type="button">حفظ المنتج</button>
+<button id="clear" class="secondary" type="button">إلغاء</button>
 </div>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
+<div class="top">
 <h2>المنتجات</h2>
-<button id="reloadProducts">تحديث المنتجات</button>
-<div style="overflow:auto">
+<button id="reloadProducts" class="small" type="button">تحديث</button>
+</div>
+<div class="table-wrap">
 <table>
-<thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>إجراء</th></tr></thead>
-<tbody id="products"></tbody>
+<thead>
+<tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراء</th></tr>
+</thead>
+<tbody id="products">
+<tr><td colspan="5">سجّل الدخول لعرض المنتجات.</td></tr>
+</tbody>
 </table>
 </div>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
+<div class="top">
 <h2>الطلبات</h2>
-<button id="reloadOrders">تحديث الطلبات</button>
-<div style="overflow:auto">
+<button id="reloadOrders" class="small" type="button">تحديث</button>
+</div>
+<div class="table-wrap">
 <table>
-<thead><tr><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>الحالة</th><th>حفظ</th></tr></thead>
-<tbody id="orders"></tbody>
+<thead>
+<tr><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>الحالة</th><th>حفظ</th></tr>
+</thead>
+<tbody id="orders">
+<tr><td colspan="5">سجّل الدخول لعرض الطلبات.</td></tr>
+</tbody>
 </table>
 </div>
-</div>
+</section>
 </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
-const KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
-const db=window.supabase.createClient(URL,KEY);
+'use strict';
+
+const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
+const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
+
 const $=id=>document.getElementById(id);
-let cache=[];
+let db=null;
+let productCache=[];
 
-function message(t){$('msg').textContent=t}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-async function checkAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user){$('login').classList.remove('hidden');$('panel').classList.add('hidden');return}
- const {data,error}=await db.from('store_admins')
- .select('user_id').eq('user_id',user.id).maybeSingle();
- if(error||!data){
-  await db.auth.signOut();
-  $('loginMsg').textContent='الحساب ده مش مسجل كمالك في قاعدة البيانات.';
-  return;
- }
- $('login').classList.add('hidden');
- $('panel').classList.remove('hidden');
- message('تم التحقق من صلاحية المالك.');
- await loadProducts();
- await loadOrders();
+function showLogin(text,isError=false){
+ $('loginMsg').textContent=text;
+ $('loginMsg').className='status'+(isError?' error':'');
 }
 
-$('loginBtn').onclick=async()=>{
- $('loginMsg').textContent='جارٍ تسجيل الدخول...';
- const {error}=await db.auth.signInWithPassword({
-  email:$('email').value.trim(),
-  password:$('password').value
- });
- if(error){$('loginMsg').textContent=error.message;return}
- await checkAdmin();
-};
+function message(text,isError=false){
+ $('msg').textContent=text;
+ $('msg').className='status'+(isError?' error':'');
+}
 
-$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+function safe(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function loadScript(src){
+ return new Promise((resolve,reject)=>{
+  const s=document.createElement('script');
+  s.src=src;
+  s.onload=resolve;
+  s.onerror=()=>reject(new Error('فشل تحميل مكتبة الاتصال من '+src));
+  document.head.appendChild(s);
+ });
+}
+
+async function boot(){
+ try{
+  try{
+   await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  }catch(firstError){
+   await loadScript('https://unpkg.com/@supabase/supabase-js@2');
+  }
+
+  if(!window.supabase||!window.supabase.createClient){
+   throw new Error('مكتبة الاتصال لم تبدأ بشكل صحيح.');
+  }
+
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+  $('loginBtn').disabled=false;
+  $('loginBtn').textContent='دخول';
+  showLogin('الاتصال جاهز. سجّل دخولك بحساب المالك.');
+
+  await checkAdmin();
+
+ }catch(error){
+  $('loginBtn').disabled=true;
+  $('loginBtn').textContent='تعذر تشغيل النظام';
+  showLogin(
+   'مشكلة في تحميل النظام: '+error.message+
+   '\nتأكد من اتصال الإنترنت ثم حدّث الصفحة.',
+   true
+  );
+ }
+}
+
+async function checkAdmin(){
+ try{
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError)throw userError;
+
+  if(!user){
+   $('login').classList.remove('hidden');
+   $('panel').classList.add('hidden');
+   return;
+  }
+
+  const {data,error}=await db.from('store_admins')
+   .select('user_id')
+   .eq('user_id',user.id)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   await db.auth.signOut();
+   showLogin('هذا الحساب غير مضاف كمالك في قاعدة بيانات المتجر.',true);
+   return;
+  }
+
+  $('login').classList.add('hidden');
+  $('panel').classList.remove('hidden');
+  message('تم التحقق من صلاحية المالك.');
+
+  await Promise.all([loadProducts(),loadOrders()]);
+
+ }catch(error){
+  showLogin('تعذر التحقق من الحساب: '+error.message,true);
+ }
+}
+
+$('loginBtn').addEventListener('click',async()=>{
+ if(!db){
+  showLogin('النظام لم يجهز بعد. حدّث الصفحة.',true);
+  return;
+ }
+
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ if(!email||!password){
+  showLogin('اكتب البريد الإلكتروني وكلمة المرور أولاً.',true);
+  return;
+ }
+
+ $('loginBtn').disabled=true;
+ $('loginBtn').textContent='جارٍ الدخول...';
+ showLogin('جارٍ التحقق من بيانات الدخول...');
+
+ try{
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  await checkAdmin();
+ }catch(error){
+  showLogin('فشل تسجيل الدخول: '+error.message,true);
+ }finally{
+  $('loginBtn').disabled=false;
+  $('loginBtn').textContent='دخول';
+ }
+});
+
+$('logout').addEventListener('click',async()=>{
+ try{
+  await db.auth.signOut();
+  location.reload();
+ }catch(error){
+  message('تعذر تسجيل الخروج: '+error.message,true);
+ }
+});
 
 function clearForm(){
- ['pid','name_en','name_ar','price','stock','category','sizes','image_url'].forEach(x=>$(x).value='');
+ ['pid','name_en','name_ar','price','stock','category','sizes','image_url']
+ .forEach(id=>$(id).value='');
+
  $('active').value='true';
  $('formTitle').textContent='إضافة منتج';
 }
-$('clear').onclick=clearForm;
 
-$('save').onclick=async()=>{
+$('clear').addEventListener('click',clearForm);
+
+$('save').addEventListener('click',async()=>{
  const row={
   name_en:$('name_en').value.trim(),
   name_ar:$('name_ar').value.trim()||null,
@@ -143,76 +289,161 @@ $('save').onclick=async()=>{
   is_active:$('active').value==='true',
   updated_at:new Date().toISOString()
  };
- if(!row.name_en||!Number.isFinite(row.price)||row.price<0||!Number.isInteger(row.stock)||row.stock<0){
-  message('اكتب اسم المنتج والسعر والكمية بشكل صحيح.');return;
+
+ if(
+  !row.name_en||
+  $('price').value===''||
+  !Number.isFinite(row.price)||
+  row.price<0||
+  $('stock').value===''||
+  !Number.isInteger(row.stock)||
+  row.stock<0
+ ){
+  message('اكتب اسم المنتج والسعر والكمية بشكل صحيح.',true);
+  return;
  }
+
  const id=$('pid').value;
- const result=id
- ?await db.from('products').update(row).eq('id',id)
- :await db.from('products').insert(row);
- if(result.error){message('خطأ: '+result.error.message);return}
- message('تم حفظ المنتج بنجاح.');
- clearForm();
- await loadProducts();
-};
+ $('save').disabled=true;
+
+ try{
+  const result=id
+   ?await db.from('products').update(row).eq('id',id)
+   :await db.from('products').insert(row);
+
+  if(result.error)throw result.error;
+
+  message('تم حفظ المنتج بنجاح.');
+  clearForm();
+  await loadProducts();
+
+ }catch(error){
+  message('تعذر حفظ المنتج: '+error.message,true);
+ }finally{
+  $('save').disabled=false;
+ }
+});
 
 async function loadProducts(){
- const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
- if(error){message('تعذر تحميل المنتجات: '+error.message);return}
- cache=data||[];
- $('products').innerHTML=cache.map(p=>`<tr>
- <td>${safe(p.name_en)}<br>${safe(p.name_ar||'')}</td>
- <td>${Number(p.price).toLocaleString('en-US')} ج.م</td>
- <td>${p.stock}</td>
- <td><button onclick="editProduct('${p.id}')">تعديل</button>
- <button onclick="removeProduct('${p.id}')">حذف</button></td>
- </tr>`).join('')||'<tr><td colspan="4">لا توجد منتجات.</td></tr>';
+ $('products').innerHTML='<tr><td colspan="5">جاري تحميل المنتجات...</td></tr>';
+
+ try{
+  const {data,error}=await db.from('products')
+   .select('*')
+   .order('created_at',{ascending:false});
+
+  if(error)throw error;
+
+  productCache=data||[];
+
+  $('products').innerHTML=productCache.map(p=>`
+   <tr>
+    <td>${safe(p.name_en)}<br>${safe(p.name_ar||'')}</td>
+    <td>${Number(p.price||0).toLocaleString('en-US')} ج.م</td>
+    <td>${safe(p.stock)}</td>
+    <td>${p.is_active?'ظاهر':'مخفي'}</td>
+    <td>
+     <button type="button" onclick="editProduct('${safe(p.id)}')">تعديل</button>
+     <button type="button" class="danger" onclick="removeProduct('${safe(p.id)}')">حذف</button>
+    </td>
+   </tr>
+  `).join('')||'<tr><td colspan="5">لا توجد منتجات.</td></tr>';
+
+ }catch(error){
+  $('products').innerHTML=`<tr><td colspan="5">${safe(error.message)}</td></tr>`;
+  message('تعذر تحميل المنتجات: '+error.message,true);
+ }
 }
+
 window.editProduct=id=>{
- const p=cache.find(x=>x.id===id);if(!p)return;
+ const p=productCache.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
  $('pid').value=p.id;
- $('name_en').value=p.name_en;
+ $('name_en').value=p.name_en||'';
  $('name_ar').value=p.name_ar||'';
- $('price').value=p.price;
- $('stock').value=p.stock;
+ $('price').value=p.price??'';
+ $('stock').value=p.stock??'';
  $('category').value=p.category||'';
- $('sizes').value=(p.sizes||[]).join(', ');
+ $('sizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):'';
  $('image_url').value=p.image_url||'';
- $('active').value=String(p.is_active);
+ $('active').value=String(p.is_active!==false);
  $('formTitle').textContent='تعديل المنتج';
- window.scrollTo(0,0);
+
+ window.scrollTo({top:0,behavior:'smooth'});
 };
+
 window.removeProduct=async id=>{
- if(!confirm('تأكيد حذف المنتج؟'))return;
- const {error}=await db.from('products').delete().eq('id',id);
- if(error){message(error.message);return}
- message('تم حذف المنتج.');
- await loadProducts();
+ if(!confirm('تأكيد حذف المنتج نهائياً؟'))return;
+
+ try{
+  const {error}=await db.from('products').delete().eq('id',id);
+  if(error)throw error;
+
+  message('تم حذف المنتج.');
+  await loadProducts();
+
+ }catch(error){
+  message('تعذر حذف المنتج: '+error.message,true);
+ }
 };
 
 async function loadOrders(){
- const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(100);
- if(error){$('orders').innerHTML='<tr><td colspan="5">'+safe(error.message)+'</td></tr>';return}
- $('orders').innerHTML=(data||[]).map(o=>`<tr>
- <td>${safe(o.customer_name)}</td>
- <td>${safe(o.phone)}</td>
- <td>${Number(o.subtotal).toLocaleString('en-US')} ج.م</td>
- <td><select id="status-${o.id}">
- ${['new','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
- </select></td>
- <td><button onclick="updateOrder('${o.id}')">حفظ</button></td>
- </tr>`).join('')||'<tr><td colspan="5">لا توجد طلبات حتى الآن.</td></tr>';
+ $('orders').innerHTML='<tr><td colspan="5">جاري تحميل الطلبات...</td></tr>';
+
+ try{
+  const {data,error}=await db.from('orders')
+   .select('*')
+   .order('created_at',{ascending:false})
+   .limit(100);
+
+  if(error)throw error;
+
+  $('orders').innerHTML=(data||[]).map(o=>`
+   <tr>
+    <td>${safe(o.customer_name)}</td>
+    <td>${safe(o.phone)}</td>
+    <td>${Number(o.subtotal||0).toLocaleString('en-US')} ج.م</td>
+    <td>
+     <select id="status-${safe(o.id)}">
+      ${['new','confirmed','processing','shipped','delivered','cancelled'].map(s=>`
+       <option value="${s}" ${o.status===s?'selected':''}>${s}</option>
+      `).join('')}
+     </select>
+    </td>
+    <td>
+     <button type="button" onclick="updateOrder('${safe(o.id)}')">حفظ</button>
+    </td>
+   </tr>
+  `).join('')||'<tr><td colspan="5">لا توجد طلبات حتى الآن.</td></tr>';
+
+ }catch(error){
+  $('orders').innerHTML=`<tr><td colspan="5">${safe(error.message)}</td></tr>`;
+ }
 }
+
 window.updateOrder=async id=>{
- const status=$('status-'+id).value;
- const {error}=await db.from('orders').update({status}).eq('id',id);
- message(error?'خطأ: '+error.message:'تم تحديث الطلب.');
- if(!error)await loadOrders();
+ try{
+  const status=$('status-'+id).value;
+
+  const {error}=await db.from('orders')
+   .update({status})
+   .eq('id',id);
+
+  if(error)throw error;
+
+  message('تم تحديث حالة الطلب.');
+  await loadOrders();
+
+ }catch(error){
+  message('تعذر تحديث الطلب: '+error.message,true);
+ }
 };
 
-$('reloadProducts').onclick=loadProducts;
-$('reloadOrders').onclick=loadOrders;
-checkAdmin();
+$('reloadProducts').addEventListener('click',loadProducts);
+$('reloadOrders').addEventListener('click',loadOrders);
+
+boot();
 </script>
 </body>
 </html>
