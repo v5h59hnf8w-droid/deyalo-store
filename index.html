@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>DeYalo — The Art of Everyday Elegance</title>
+<style>
+:root{--ink:#111;--paper:#f5f2ec;--muted:#77736d;--line:#ded9d0;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.announcement{background:#111;color:#eee;text-align:center;padding:10px 14px;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
+header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(245,242,236,.96);position:sticky;top:0;z-index:5}
+.brand{font-family:Georgia,serif;font-size:29px;letter-spacing:.11em}.brand small{display:block;font:8px Arial;letter-spacing:.35em;text-align:center;margin-top:3px}
+nav{display:flex;gap:30px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.actions{display:flex;gap:18px;align-items:center;font-size:11px;letter-spacing:.1em}.textbtn{border:0;background:none;cursor:pointer}
+.hero{min-height:610px;background:#242321;position:relative;color:white;display:flex;align-items:flex-end;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85') center 38%/cover}
+.hero-copy{position:relative;padding:0 8vw 82px;max-width:680px}.eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase}.hero h1{font:clamp(48px,8vw,94px)/.98 Georgia,serif;font-weight:400;margin:22px 0}.hero p{font:15px/1.8 Georgia,serif;color:#e2ded7;max-width:390px}.cta{display:inline-block;margin-top:24px;padding:17px 27px;background:#f5f2ec;color:#111;font-size:10px;letter-spacing:.2em;text-transform:uppercase;border:1px solid #f5f2ec;cursor:pointer}
+.section{padding:82px 6vw}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:32px}.section h2{font:clamp(32px,5vw,54px) Georgia,serif;font-weight:400;margin:10px 0}.sub{font:13px Georgia,serif;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{min-width:0}.photo{position:relative;background:#e8e3da;aspect-ratio:3/4;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.product:hover img{transform:scale(1.035)}.quick{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(245,242,236,.94);border:0;padding:14px;text-transform:uppercase;font-size:9px;letter-spacing:.18em;cursor:pointer}.details{display:flex;justify-content:space-between;gap:10px;padding:14px 2px}.details h3{font:16px Georgia,serif;font-weight:400;margin:0 0 7px}.price{font-size:12px;letter-spacing:.08em}.tag{font-size:9px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.manifesto{background:#ded8ce;text-align:center;padding:95px 20px}.manifesto h2{font:clamp(35px,6vw,66px) Georgia,serif;font-weight:400;max-width:850px;margin:18px auto;line-height:1.08}.manifesto p{font:14px Georgia,serif;color:#625d55}
+footer{background:#111;color:#eee;padding:55px 6vw 28px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footbrand{font:34px Georgia,serif;letter-spacing:.12em}.footnote{font:13px/1.8 Georgia,serif;color:#aaa;max-width:320px}.foothead{font-size:9px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}.footlinks{display:grid;gap:13px;color:#bbb;font-size:11px}.copyright{border-top:1px solid #393939;margin-top:45px;padding-top:20px;color:#888;font-size:9px;letter-spacing:.14em;display:flex;justify-content:space-between}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9;display:none}.overlay.open{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);padding:28px;overflow:auto}.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:30px Georgia,serif;font-weight:400;margin:0}.close{border:0;background:none;font-size:24px;cursor:pointer}.cartline{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}.cartline img{width:84px;height:110px;object-fit:cover}.cartline h4{font:16px Georgia,serif;margin:4px 0 8px}.cartline p{font-size:12px;color:var(--muted)}.qty{display:flex;gap:12px;align-items:center;margin-top:12px}.qty button{background:none;border:1px solid var(--line);padding:4px 9px;cursor:pointer}.total{display:flex;justify-content:space-between;margin:25px 0;font-size:13px}.checkout{width:100%;padding:17px;background:#111;color:#fff;border:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.empty{padding:45px 0;color:var(--muted);font:16px Georgia,serif}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:12;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{background:var(--paper);width:min(520px,100%);padding:30px}.modalbox h2{font:32px Georgia,serif;font-weight:400;margin:0 0 10px}.modalbox p{font:13px/1.7 Georgia,serif;color:var(--muted)}.formgrid{display:grid;gap:12px;margin:20px 0}.formgrid input,.formgrid select{padding:14px;border:1px solid var(--line);background:transparent;width:100%}.notice{font-size:10px!important;letter-spacing:.06em;background:#e9e2d7;padding:12px}
+@media(max-width:720px){header{height:66px;padding:0 5vw}.brand{font-size:23px}nav{display:none}.actions{gap:10px}.hero{min-height:570px}.hero-copy{padding:0 7vw 65px}.section{padding:58px 5vw}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.section-head{align-items:start;gap:15px;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.copyright{gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="announcement">Complimentary delivery on orders over EGP 3,000</div>
+<header>
+  <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
+  <nav><a href="#collection">Collection</a><a href="#story">Our Philosophy</a><a href="#footer">Contact</a></nav>
+  <div class="actions"><button class="textbtn" onclick="setLang()" aria-label="Switch language">EN / AR</button><button class="textbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">DeYalo — Collection 01</div><h1>The art of<br>less.</h1><p>Considered essentials. Refined silhouettes. A quieter expression of confidence.</p><a class="cta" href="#collection">Discover the collection</a></div>
+</section>
+<section class="section" id="collection">
+ <div class="section-head"><div><div class="eyebrow">Selected pieces</div><h2>The Collection</h2><div class="sub">A study in form, fabric and everyday elegance.</div></div><div class="tag">Collection 01 / 2026</div></div>
+ <div class="grid" id="products"></div>
+</section>
+<section class="manifesto" id="story"><div class="eyebrow">Our philosophy</div><h2>Luxury is not what you show. It is what you choose.</h2><p>Designed with intention. Made to become part of your everyday.</p></section>
+</main>
+<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">A modern wardrobe shaped by restraint, quality and quiet confidence.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">Our philosophy</a><a href="#">Shipping & Returns</a></div></div><div><div class="foothead">Connect</div><div class="footlinks"><a href="mailto:hello@deyalo.com">Email us</a><a href="#">Instagram</a><a href="#">WhatsApp</a></div></div></div><div class="copyright"><span>© 2026 DEYALO. ALL RIGHTS RESERVED.</span><span>THE ART OF EVERYDAY ELEGANCE</span></div></footer>
+<div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
+<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between"><h2>Checkout</h2><button class="close" onclick="closeCheckout()">×</button></div><p>Complete your details. Secure card payment will be enabled once the store's payment gateway is connected.</p><form class="formgrid" onsubmit="submitOrder(event)"><input required placeholder="Full name"><input required type="tel" placeholder="Phone number"><input required type="email" placeholder="Email address"><input required placeholder="Delivery address"><select required><option value="">Choose payment method</option><option>Online card payment (activation pending)</option></select><button class="checkout" type="submit">Continue</button></form><p class="notice">This is a launch preview. Do not accept live orders or card details until Paymob (or another provider) is approved and connected. Never collect card numbers in this form.</p></div></div>
+<script>
+const products=[
+{id:1,name:"Essential Overshirt",price:1499,tag:"New arrival",img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"},
+{id:2,name:"Relaxed Tailored Trouser",price:1199,tag:"Signature fit",img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85"},
+{id:3,name:"Everyday Knit",price:999,tag:"Limited edition",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85"}
+];
+let bag=[];
+const money=n=>"EGP "+n.toLocaleString("en-US");
+function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"><button class="quick" onclick="add(${p.id})">Add to bag</button></div><div class="details"><div><h3>${p.name}</h3><div class="tag">${p.tag}</div></div><div class="price">${money(p.price)}</div></div></article>`).join("")}
+function add(id){let x=bag.find(i=>i.id===id);if(x)x.qty++;else bag.push({...products.find(p=>p.id===id),qty:1});renderCart();openCart()}
+function renderCart(){document.getElementById("count").textContent=bag.reduce((s,x)=>s+x.qty,0);document.getElementById("cartitems").innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${x.img}" alt=""><div><h4>${x.name}</h4><p>${money(x.price)}</p><div class="qty"><button onclick="change(${x.id},-1)">−</button>${x.qty}<button onclick="change(${x.id},1)">+</button></div></div></div>`).join(""):'<div class="empty">Your bag is waiting for something considered.</div>';document.getElementById("cartbottom").innerHTML=bag.length?`<div class="total"><span>Subtotal</span><strong>${money(bag.reduce((s,x)=>s+x.price*x.qty,0))}</strong></div><button class="checkout" onclick="openCheckout()">Proceed to checkout</button>`:""}
+function change(id,n){let x=bag.find(i=>i.id===id);x.qty+=n;if(x.qty<1)bag=bag.filter(i=>i.id!==id);renderCart()}
+function openCart(){document.getElementById("cart").classList.add("open")}function closeCart(){document.getElementById("cart").classList.remove("open")}
+function openCheckout(){closeCart();document.getElementById("checkoutModal").classList.add("open")}function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+function submitOrder(e){e.preventDefault();alert("Store preview only: payment gateway is not connected yet. Please connect Paymob before taking live orders.");}
+function setLang(){alert("Arabic version will be added after confirming the final brand copy.");}
+renderProducts();renderCart();
+</script>
+</body></html>
