@@ -28,7 +28,6 @@ button:disabled{opacity:.5;cursor:wait}
 .btn{border:0;padding:12px 17px;background:var(--dark);color:white;font-size:12px}
 .btn.light{background:#eeeae1;color:var(--ink)}
 .btn.danger{background:#f8e9e6;color:var(--red)}
-.btn.gold{background:var(--gold);color:#171714}
 .message{padding:12px;background:#f0ede6;color:#625e54;font-size:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .message.error{background:#f9e9e6;color:#913d34}
 .message.success{background:#eaf1e9;color:#426347}
@@ -88,26 +87,25 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
 .empty{text-align:center;color:var(--muted);padding:28px;font-size:12px}
 .order-status{border:1px solid var(--line);background:white;padding:7px;font-size:11px}
 @media(max-width:950px){
- .sidebar{width:200px}.main{margin-right:200px;padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}
+.sidebar{width:200px}.main{margin-right:200px;padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
- .sidebar{position:sticky;top:0;width:100%;padding:10px 12px}
- .sidebar .logo{font-size:21px;padding:0 7px 10px}
- .sidebar .logo small,.nav-label,.side-bottom{display:none}
- .nav{display:flex;overflow-x:auto;gap:3px}
- .nav button{white-space:nowrap;width:auto;padding:10px 9px;font-size:11px}
- .nav button span{width:auto;margin-left:5px}
- .main{margin:0;padding:17px 11px 35px}
- .topbar h1{font-size:20px}.user-pill{display:none}
- .stats{gap:8px}.stat{padding:12px}.stat .value{font-size:22px}
- .panel-body{padding:12px}.panel-head{padding:13px}
- .form-grid{grid-template-columns:1fr}.wide{grid-column:auto}
- .login-card{padding:24px}
+.sidebar{position:sticky;top:0;width:100%;padding:10px 12px}
+.sidebar .logo{font-size:21px;padding:0 7px 10px}
+.sidebar .logo small,.nav-label,.side-bottom{display:none}
+.nav{display:flex;overflow-x:auto;gap:3px}
+.nav button{white-space:nowrap;width:auto;padding:10px 9px;font-size:11px}
+.nav button span{width:auto;margin-left:5px}
+.main{margin:0;padding:17px 11px 35px}
+.topbar h1{font-size:20px}.user-pill{display:none}
+.stats{gap:8px}.stat{padding:12px}.stat .value{font-size:22px}
+.panel-body{padding:12px}.panel-head{padding:13px}
+.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}
+.login-card{padding:24px}
 }
 </style>
 </head>
 <body>
-
 <section id="loginScreen" class="login">
  <div class="login-card">
   <div class="logo">DeYalo<small>ADMIN STUDIO</small></div>
@@ -128,7 +126,7 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
    <button class="active" data-view="dashboard"><span>◫</span>الرئيسية</button>
    <button data-view="products"><span>◇</span>المنتجات</button>
    <button data-view="orders"><span>▤</span>الطلبات</button>
-   <button data-view="settings"><span>⚙</span>الإعدادات</button>
+   <button data-view="settings"><span>⚙</span>الشحن والإعدادات</button>
   </nav>
   <div class="side-bottom"><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
  </aside>
@@ -172,7 +170,6 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
       <div class="field"><label>التصنيف</label><input id="category" placeholder="Jackets"></div>
       <div class="field"><label>المقاسات</label><input id="sizes" placeholder="S, M, L, XL"></div>
      </div>
-
      <div class="media-drop">
       <strong>استوديو صور وفيديو المنتج</strong>
       <p>اختار صور المنتج وفيديوهاته من ألبوم الموبايل. تقدر تراجع الملفات وتحذف أي ملف قبل الحفظ.</p>
@@ -191,7 +188,6 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
      <div id="productMsg" class="message" style="display:none"></div>
     </div>
    </div>
-
    <div class="panel">
     <div class="panel-head"><h2>كتالوج المنتجات</h2><div class="toolbar"><input id="productSearch" placeholder="ابحث عن منتج..."></div></div>
     <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
@@ -206,11 +202,22 @@ th{background:#faf8f3;color:var(--muted);font-weight:500}
   </section>
 
   <section class="view" id="view-settings">
-   <div class="panel"><div class="panel-head"><h2>إعدادات المتجر</h2></div><div class="panel-body">
-    <p>مشروع DeYalo Store المستقل</p>
-    <p class="muted">Supabase Storage / deyalo-media</p>
-    <div class="message">المنتجات والوسائط متصلة بقاعدة البيانات. استقبال الطلبات والدفع الإلكتروني يحتاجان ربطًا منفصلًا قبل إطلاق المتجر.</div>
-   </div></div>
+   <div class="panel">
+    <div class="panel-head"><h2>إدارة مناطق الشحن</h2><span class="muted">أضف وعدّل وأوقف مناطق التوصيل وأسعارها</span></div>
+    <div class="panel-body">
+     <form id="shippingAreaForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end">
+      <input type="hidden" id="shippingAreaId">
+      <div class="field"><label>المحافظة</label><input id="shippingGovernorate" required placeholder="القاهرة"></div>
+      <div class="field"><label>المنطقة</label><input id="shippingAreaName" required placeholder="مدينة نصر"></div>
+      <div class="field"><label>سعر الشحن بالجنيه</label><input id="shippingPrice" type="number" min="0" step="1" value="100" required></div>
+      <button class="btn" type="submit" id="shippingSaveBtn">إضافة المنطقة</button>
+      <button class="btn light" type="button" id="shippingCancelBtn" style="display:none">إلغاء التعديل</button>
+     </form>
+     <div id="shippingMsg" class="message" style="display:none"></div>
+     <div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>المحافظة</th><th>المنطقة</th><th>الشحن</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="shippingAreasTable"><tr><td colspan="5">افتح الصفحة لتحميل المناطق</td></tr></tbody></table></div>
+    </div>
+   </div>
+   <div class="panel"><div class="panel-head"><h2>إعدادات المتجر</h2></div><div class="panel-body"><p>مشروع DeYalo Store المستقل</p><p class="muted">Supabase Storage / deyalo-media</p><p class="muted">طريقة الدفع الحالية: الدفع عند الاستلام.</p></div></div>
   </section>
   <div id="globalMsg" class="message" style="display:none"></div>
  </main>
@@ -261,10 +268,11 @@ $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').cl
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 
 function switchView(v){
+ if(v==='settings')loadShippingAreas();
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  $('view-'+v).classList.add('active');
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
- $('pageTitle').textContent=({dashboard:'الرئيسية',products:'إدارة المنتجات',orders:'إدارة الطلبات',settings:'الإعدادات'})[v];
+ $('pageTitle').textContent=({dashboard:'الرئيسية',products:'إدارة المنتجات',orders:'إدارة الطلبات',settings:'الشحن والإعدادات'})[v];
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
@@ -281,6 +289,42 @@ async function loadOrders(){
  if(error){orders=[];renderOrders();return;}
  orders=data||[];renderOrders();
 }
+
+let shippingAreas=[];
+async function loadShippingAreas(){
+ const root=$('shippingAreasTable');if(!root)return;
+ root.innerHTML='<tr><td colspan="5">جارٍ التحميل...</td></tr>';
+ const {data,error}=await db.from('shipping_areas').select('*').order('governorate').order('area_name');
+ if(error){root.innerHTML='<tr><td colspan="5">خطأ: '+esc(error.message)+'</td></tr>';return;}
+ shippingAreas=data||[];
+ root.innerHTML=shippingAreas.map(x=>'<tr><td>'+esc(x.governorate)+'</td><td>'+esc(x.area_name)+'</td><td>'+money(x.shipping_price)+'</td><td>'+(x.is_active?'<span class="badge green">مفعّلة</span>':'<span class="badge">متوقفة</span>')+'</td><td><div class="actions"><button onclick="editShippingArea(\''+x.id+'\')">تعديل</button><button onclick="toggleShippingArea(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'إيقاف':'تفعيل')+'</button><button onclick="deleteShippingArea(\''+x.id+'\')">حذف</button></div></td></tr>').join('')||'<tr><td colspan="5" class="empty">لا توجد مناطق شحن بعد.</td></tr>';
+}
+window.editShippingArea=id=>{
+ const x=shippingAreas.find(a=>a.id===id);if(!x)return;
+ $('shippingAreaId').value=x.id;$('shippingGovernorate').value=x.governorate;$('shippingAreaName').value=x.area_name;$('shippingPrice').value=x.shipping_price;
+ $('shippingSaveBtn').textContent='حفظ التعديلات';$('shippingCancelBtn').style.display='inline-block';
+};
+function resetShippingForm(){$('shippingAreaForm').reset();$('shippingAreaId').value='';$('shippingPrice').value=100;$('shippingSaveBtn').textContent='إضافة المنطقة';$('shippingCancelBtn').style.display='none';}
+$('shippingAreaForm').addEventListener('submit',async e=>{
+ e.preventDefault();const id=$('shippingAreaId').value;
+ const row={governorate:$('shippingGovernorate').value.trim(),area_name:$('shippingAreaName').value.trim(),shipping_price:Number($('shippingPrice').value),is_active:true};
+ const result=id?await db.from('shipping_areas').update(row).eq('id',id):await db.from('shipping_areas').insert(row);
+ if(result.error){msg('shippingMsg','تعذر الحفظ: '+result.error.message,'error');return;}
+ resetShippingForm();msg('shippingMsg',id?'تم تحديث المنطقة.':'تمت إضافة المنطقة.','success');loadShippingAreas();
+});
+$('shippingCancelBtn').onclick=resetShippingForm;
+window.toggleShippingArea=async(id,active)=>{
+ const {error}=await db.from('shipping_areas').update({is_active:active}).eq('id',id);
+ if(error){msg('shippingMsg','تعذر تغيير الحالة: '+error.message,'error');return;}
+ msg('shippingMsg',active?'تم تفعيل المنطقة.':'تم إيقاف المنطقة.','success');loadShippingAreas();
+};
+window.deleteShippingArea=async id=>{
+ if(!confirm('تأكيد حذف منطقة الشحن؟'))return;
+ const {error}=await db.from('shipping_areas').delete().eq('id',id);
+ if(error){msg('shippingMsg','تعذر الحذف: '+error.message,'error');return;}
+ msg('shippingMsg','تم حذف المنطقة.','success');loadShippingAreas();
+};
+
 function statusLabel(s){return ({new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'})[s]||s||'غير محدد';}
 function statusBadge(s){return `<span class="badge ${s==='delivered'?'green':s==='cancelled'?'red':''}">${esc(statusLabel(s))}</span>`;}
 
