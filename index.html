@@ -48,16 +48,26 @@ nav{display:flex;gap:30px;font-size:10px;letter-spacing:.18em}
 .product-detail.open{display:block}
 .detail-top{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--line)}
 .detail-back{border:0;background:none;font-size:13px}
-.detail-layout{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:22px;padding:38px 7vw 60px;max-width:1000px;margin:auto}.detail-image{max-height:900px}.detail-info{padding-top:4px}
+.detail-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;padding:45px 7vw;max-width:1400px;margin:auto}
 .detail-image{width:100%;background:#e8e3da;display:block;aspect-ratio:4/5;object-fit:cover}
 .detail-info{padding-top:25px}
 .detail-info h2{font:clamp(30px,5vw,48px) Georgia,serif;font-weight:400}
 .detail-price{font-size:17px;margin:22px 0}
 .detail-description{font:15px/1.8 Georgia,serif;color:var(--muted)}
-.detail-sizes{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
-.detail-colors{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}.detail-color{border:1px solid var(--line);background:transparent;padding:10px 13px;display:flex;align-items:center;gap:8px}.detail-color.selected{border:2px solid #111}.detail-color:disabled,.detail-size:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}.color-chip{width:15px;height:15px;border-radius:50%;border:1px solid #aaa;display:inline-block}.variant-note{font-size:11px;color:var(--muted);margin:8px 0}
-.detail-size{border:1px solid var(--line);background:transparent;padding:12px 18px}
-.detail-size.selected{background:#111;color:white}
+#colorLabel,#sizeLabel{font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:25px 0 12px;color:#34312d}
+#colorLabel .selected-value,#sizeLabel .selected-value{letter-spacing:.04em;text-transform:none;color:var(--muted);margin-left:7px;font-size:11px}
+.detail-colors{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin:12px 0 25px}
+.detail-color{width:34px;height:34px;padding:3px;border:1px solid transparent;border-radius:50%;background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.detail-color.selected{border:1px solid #111;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #111}
+.detail-color:focus-visible,.detail-size:focus-visible{outline:2px solid #111;outline-offset:3px}
+.detail-color:disabled,.detail-size:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.color-chip{width:25px;height:25px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.variant-note{font-size:11px;color:var(--muted);margin:8px 0}
+.detail-sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin:14px 0 22px;max-width:430px}
+.detail-size{min-height:44px;border:1px solid var(--line);background:transparent;padding:11px 8px;font-size:12px;letter-spacing:.04em;transition:background .15s,border-color .15s,color .15s}
+.detail-size:hover:not(:disabled){border-color:#111}
+.detail-size.selected{background:#111;color:white;border-color:#111}
+.detail-size:disabled{background:#f0ede7;color:#999;text-decoration:line-through;border-color:#e5e0d8}
 .detail-add{width:100%;padding:18px;background:#111;color:white;border:0;letter-spacing:.15em}
 .detail-stock{font-size:11px;color:var(--muted);margin:15px 0}
 .detail-gallery{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -119,7 +129,7 @@ body[dir="rtl"] .announcement{letter-spacing:0}
  .section-head{align-items:start;gap:15px;flex-direction:column}
  .footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}
  .copyright{gap:10px;flex-direction:column}
- .detail-layout{grid-template-columns:minmax(0,1fr);padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}
+ .detail-layout{grid-template-columns:1fr;padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}.detail-sizes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:7px}.detail-colors{gap:15px}
 }
 @media(max-width:520px){.modalbox{padding:20px 16px}.checkout-grid{grid-template-columns:1fr}}
 </style>
@@ -150,7 +160,7 @@ body[dir="rtl"] .announcement{letter-spacing:0}
 <div class="product-detail" id="productDetail">
  <div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div>
  <div class="detail-layout"><div><img class="detail-image" id="detailImage" src="" alt="Product"><div class="detail-gallery" id="detailGallery"></div></div>
-  <div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">SELECT COLOR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SELECT SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" id="detailAdd">ADD TO BAG</button></div>
+  <div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" id="detailAdd">ADD TO BAG</button></div>
  </div>
 </div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
@@ -194,17 +204,18 @@ function renderProducts(){
 }
 const COLOR_HEX={Black:'#111111',White:'#F7F6F2',Charcoal:'#444444',Grey:'#8B8B87',Navy:'#18243A',Blue:'#315B9A','Light Blue':'#A9C7DC',Beige:'#D8C7A5','Off White':'#E9E3D8',Cream:'#F1E7D0',Brown:'#76513B',Camel:'#B58A61',Olive:'#626B45',Khaki:'#A49A73',Green:'#355B48',Burgundy:'#6E2638',Red:'#A63D40',Pink:'#D8A6A8',Mauve:'#8B789A',Yellow:'#D5B84B'};
 function variantRows(productId){return variantInventory[String(productId)]||[];}
-function availableFor(productId,color,size){const row=variantRows(productId).find(x=>String(x.color).trim()===String(color).trim()&&String(x.size).trim()===String(size).trim());return Number(row?.quantity||0);}
+function availableFor(productId,color,size){const row=variantRows(productId).find(x=>x.color===color&&x.size===size);return Number(row?.quantity||0);}
 function openProduct(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;selectedSize='';selectedColor='';
  $('detailName').textContent=currentLang==='ar'?(p.name_ar||p.name_en):p.name_en;
  $('detailPrice').textContent=money(p.price);$('detailImage').src=p.image_url||'';
  $('detailDescription').textContent=currentLang==='ar'?'قطعة مختارة من مجموعة DeYalo.':'A considered piece from the DeYalo collection.';
  const sizes=Array.isArray(p.sizes)?p.sizes:(typeof p.sizes==='string'?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[]);
- const rows=variantRows(id),colors=(Array.isArray(p.colors)?p.colors:[]).filter(c=>rows.some(r=>String(r.color).trim()===String(c).trim()&&Number(r.quantity)>0));
- $('colorLabel').textContent=currentLang==='ar'?'اختار اللون':'SELECT COLOR';$('sizeLabel').textContent=currentLang==='ar'?'اختار المقاس':'SELECT SIZE';
- $('detailColors').innerHTML=colors.length?colors.map(color=>`<button class="detail-color" data-color="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${COLOR_HEX[color]||'#ddd'}"></span>${escapeHTML(color)}</button>`).join(''):'<span class="variant-note">'+(rows.length?'لا توجد ألوان بها مخزون متاح حاليًا':'المخزون التفصيلي غير مسجل لهذا المنتج. راجع مخزون اللون والمقاس من لوحة الإدارة.')+'</span>';
- $('detailSizes').innerHTML=sizes.length?sizes.map(size=>`<button class="detail-size" data-size="${escapeHTML(size)}" onclick="selectProductSize(this,'${escapeHTML(size)}','${String(id)}')">${escapeHTML(size)}</button>`).join(''):'<span class="tag">Size information coming soon</span>';
+ const rows=variantRows(id),colors=(Array.isArray(p.colors)?p.colors:[]).filter(c=>rows.some(r=>r.color===c&&Number(r.quantity)>0));
+ $('colorLabel').innerHTML=(currentLang==='ar'?'اللون':'COLOUR')+' <span class="selected-value" id="selectedColorName">'+(currentLang==='ar'?'اختر اللون':'Select colour')+'</span>';
+ $('sizeLabel').innerHTML=(currentLang==='ar'?'المقاس':'SIZE')+' <span class="selected-value" id="selectedSizeName">'+(currentLang==='ar'?'اختر المقاس':'Select size')+'</span>';
+ $('detailColors').innerHTML=colors.length?colors.map(color=>`<button type="button" class="detail-color" data-color="${escapeHTML(color)}" aria-label="${escapeHTML(color)}" title="${escapeHTML(color)}" onclick="selectProductColor(this,'${escapeHTML(color)}','${String(id)}')"><span class="color-chip" style="background:${COLOR_HEX[color]||'#ddd'}"></span></button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';
+ $('detailSizes').innerHTML=sizes.length?sizes.map(size=>`<button type="button" class="detail-size" data-size="${escapeHTML(size)}" onclick="selectProductSize(this,'${escapeHTML(size)}','${String(id)}')">${escapeHTML(size)}</button>`).join(''):'<span class="tag">Size information coming soon</span>';
  const gallery=Array.isArray(p.gallery_urls)?p.gallery_urls:[];
  $('detailGallery').innerHTML=gallery.map(url=>`<img src="${escapeHTML(url)}" onclick="$('detailImage').src=this.src">`).join('');
  updateVariantOptions(id);
@@ -214,10 +225,13 @@ function openProduct(id){
 function updateVariantOptions(id){
  document.querySelectorAll('.detail-size').forEach(btn=>{const qty=selectedColor?availableFor(id,selectedColor,btn.dataset.size):0;btn.disabled=!selectedColor||qty<1;btn.classList.toggle('selected',btn.dataset.size===selectedSize);});
  const qty=selectedColor&&selectedSize?availableFor(id,selectedColor,selectedSize):0;
- $('variantAvailability').textContent=selectedColor&&selectedSize?(currentLang==='ar'?'المتاح: ':'Available: ')+qty:(currentLang==='ar'?'اختار اللون والمقاس لمعرفة المتاح':'Choose a color and size to see availability');
+ const colorName=$('selectedColorName'),sizeName=$('selectedSizeName');
+ if(colorName)colorName.textContent=selectedColor||(currentLang==='ar'?'اختر اللون':'Select colour');
+ if(sizeName)sizeName.textContent=selectedSize||(currentLang==='ar'?'اختر المقاس':'Select size');
+ $('variantAvailability').textContent=selectedColor&&selectedSize?(currentLang==='ar'?'المتاح: ':'Available: ')+qty:(currentLang==='ar'?'اختار اللون والمقاس لمعرفة المتاح':'Choose a colour and size to see availability');
  $('detailAdd').disabled=!(selectedColor&&selectedSize&&qty>0);$('detailAdd').style.opacity=$('detailAdd').disabled?'.45':'1';
 }
-function selectProductColor(button,color,id){selectedColor=color;selectedSize='';document.querySelectorAll('.detail-color').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');updateVariantOptions(id);}
+function selectProductColor(button,color,id){selectedColor=color;selectedSize='';document.querySelectorAll('.detail-color').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});button.classList.add('selected');button.setAttribute('aria-pressed','true');updateVariantOptions(id);}
 function selectProductSize(button,size,id){if(!selectedColor)return;const qty=availableFor(id,selectedColor,size);if(qty<1)return;selectedSize=size;document.querySelectorAll('.detail-size').forEach(x=>x.classList.remove('selected'));button.classList.add('selected');updateVariantOptions(id);}
 function closeProduct(){$('productDetail').classList.remove('open');}
 async function loadStoreProducts(){
