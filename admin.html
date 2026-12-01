@@ -34,7 +34,7 @@
 .stock-alert-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .stock-level{display:inline-flex;align-items:center;gap:7px;color:#fff;padding:6px 11px;font:600 12px "DM Sans",sans-serif;direction:ltr;min-width:58px;justify-content:center}
 .stock-level-dot{width:7px;height:7px;background:#fff;border-radius:50%}
-.stock-alert-table{min-width:650px}
+.stock-alert-table{min-width:650px;width:100%}
 .stock-empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
 .stock-alert-count{font:600 12px "DM Sans",sans-serif;direction:ltr}
 @media(max-width:700px){.permission-grid{grid-template-columns:1fr 1fr}}
@@ -62,6 +62,26 @@ html,body{max-width:100%;overflow-x:hidden}
  .stock-alert-summary{flex-wrap:wrap}
  .form-actions{flex-wrap:wrap}
  .form-actions .btn{flex:1 1 130px}
+}
+
+/* Final mobile fixes: keep tables inside their own horizontal scroll area */
+.table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;contain:inline-size;-webkit-overflow-scrolling:touch}
+.table-wrap table{margin:0}
+.stock-alert-table{min-width:0!important;width:100%!important;table-layout:fixed}
+.stock-alert-table th:first-child,.stock-alert-table td:first-child{width:72%;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.stock-alert-table th:not(:first-child),.stock-alert-table td:not(:first-child){white-space:nowrap}
+@media(max-width:700px){
+ .app{width:100%;overflow:hidden}
+ .main{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:16px 10px 36px;overflow:hidden}
+ .panel{min-width:0;width:100%;max-width:100%;overflow:hidden}
+ .panel-head,.panel-body{min-width:0;max-width:100%}
+ .table-wrap{max-width:calc(100vw - 20px)}
+ .table-wrap:not(:has(.stock-alert-table)) table{min-width:620px}
+ .stock-alert-table{min-width:0!important}
+ .stock-alert-table td,.stock-alert-table th{padding:10px 8px;font-size:11px}
+ .form-grid{min-width:0}
+ .field{min-width:0}
+ .field input,.field select,.field textarea{width:100%;min-width:0}
 }
 
 </style>
@@ -183,7 +203,7 @@ html,body{max-width:100%;overflow-x:hidden}
     </div>
    </div>
   </section>
-\n
+
   <section class="view" id="view-content">
    <div class="panel">
     <div class="panel-head"><h2 id="contentFormTitle">إضافة محتوى جديد للموقع</h2><span class="eyebrow">VISUAL SITE EDITOR</span></div>
@@ -362,7 +382,7 @@ window.deleteSiteContent=async id=>{if(!can('site_content.manage'))return alert(
 
 const permissionLabels={
  "products.view":"عرض المنتجات","products.create":"إضافة منتجات","products.edit":"تعديل المنتجات","products.delete":"حذف المنتجات",
- "orders.view":"عرض الطلبات","orders.edit":"تعديل الطلبات","inventory.view":"عرض المخزون","inventory.edit":"تعديل المخزون","shipping.manage":"إدارة الشحن"
+ "orders.view":"عرض الطلبات","orders.edit":"تعديل الطلبات","inventory.view":"عرض المخزون","inventory.edit":"تعديل المخزون","shipping.manage":"إدارة الشحن","site_content.manage":"إدارة محتوى الموقع"
 };
 const permissionKeys=Object.keys(permissionLabels);
 function permissionChecks(containerId,values={}){$(containerId).innerHTML=permissionKeys.map(k=>`<label class="permission-item"><input type="checkbox" data-permission="${k}" ${values[k]===true?'checked':''}>${permissionLabels[k]}</label>`).join('');}
