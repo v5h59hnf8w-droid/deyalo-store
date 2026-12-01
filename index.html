@@ -38,7 +38,7 @@ header>nav{justify-self:center;gap:34px;font-size:9px;letter-spacing:.2em}
 .actions{justify-self:end;gap:18px;font-size:10px;letter-spacing:.12em}
 .textbtn{font-size:9px;letter-spacing:.15em}
 .hero{min-height:min(82vh,820px);background:#d8d4cc;align-items:flex-end}
-.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.05) 72%),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=90') center 34%/cover}
+.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.05) 72%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90') center 34%/cover}
 .hero-copy{padding:0 9vw 9vh;max-width:760px}
 .hero .eyebrow{font-size:9px;letter-spacing:.32em}
 .hero h1{font-size:clamp(58px,9vw,112px);line-height:.9;letter-spacing:-.045em;margin:25px 0}
@@ -80,7 +80,7 @@ footer{padding:70px 6vw 30px;background:#101010}
  header{height:70px;display:flex;padding:0 5vw}
  .brand{font-size:25px}
  .hero{min-height:76vh}
- .hero:before{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.03) 85%),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85') center 30%/cover}
+ .hero:before{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.03) 85%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1200&q=85') center 30%/cover}
  .hero-copy{padding:0 7vw 8vh}
  .hero h1{font-size:clamp(54px,14vw,82px)}
  .section{padding:72px 5vw}
@@ -98,6 +98,75 @@ footer{padding:70px 6vw 30px;background:#101010}
 #productDetail.edge-swipe-active{transition:transform .22s ease-out}
 @media(max-width:720px){
   #productDetail{overscroll-behavior:contain}
+}
+
+
+/* DeYalo refined luxury homepage pass */
+:root{--ink:#171715;--paper:#fff;--muted:#77746e;--line:#e9e7e2;--soft:#f4f2ee}
+body{color:#171715;font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.announcement{font-size:8px;letter-spacing:.28em;padding:12px 16px;background:#171715}
+header{height:88px;padding:0 7vw;border-bottom:1px solid #eeece8;background:rgba(255,255,255,.98)}
+.brand{font-family:"Times New Roman",Georgia,serif;font-size:32px;font-weight:400;letter-spacing:.2em}
+.brand small{font-size:7px;letter-spacing:.42em;color:#777;margin-top:5px}
+header>nav{gap:38px;font-size:8px;letter-spacing:.23em}
+header>nav a,.mobile-nav a{transition:opacity .2s}
+header>nav a:hover,.mobile-nav a:hover{opacity:.48}
+.actions{gap:22px}
+.textbtn{font-size:8px;letter-spacing:.18em}
+.hero{min-height: min(790px,86vh);background:#c9c4ba}
+.hero:before{background:linear-gradient(90deg,rgba(12,12,11,.55) 0%,rgba(12,12,11,.18) 48%,rgba(12,12,11,.02) 100%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90') center 36%/cover}
+.hero-copy{padding:0 10vw 10vh;max-width:850px}
+.hero .eyebrow{font-size:8px;letter-spacing:.36em;color:#e9e5dc}
+.hero h1{font-family:"Times New Roman",Georgia,serif;font-size:clamp(66px,10vw,132px);line-height:.86;letter-spacing:-.055em;margin:28px 0 24px;max-width:760px}
+.hero p{font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.75;max-width:390px;color:#e6e2da}
+.cta{background:transparent;border:1px solid rgba(255,255,255,.8);color:#fff;padding:18px 32px;font-size:8px;letter-spacing:.25em;margin-top:30px}
+.cta:hover{background:#fff;color:#171715}
+.section{padding:116px 7vw}
+.section-head{margin-bottom:42px}
+.section h2{font-family:"Times New Roman",Georgia,serif;font-size:clamp(42px,5.2vw,68px);letter-spacing:-.045em}
+.section-head .tag{font-size:8px;letter-spacing:.22em;color:#89857e}
+.sub{font-size:14px;color:#817d76}
+.catalog-tools{gap:12px;margin-bottom:34px}
+.catalog-tools input,.catalog-tools select{border:0;border-bottom:1px solid #dcd9d2;padding:15px 4px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.catalog-tools input:focus,.catalog-tools select:focus{border-color:#171715}
+.grid{gap:34px 20px}
+.photo{background:#f0eee9}
+.photo img{filter:saturate(.88);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.product:hover img{transform:scale(1.035);filter:saturate(1)}
+.quick{background:rgba(255,255,255,.96);font-size:8px;letter-spacing:.22em;padding:17px}
+.details{padding:17px 1px 6px}
+.details h3{font-family:"Times New Roman",Georgia,serif;font-size:17px;letter-spacing:.005em}
+.price{font-size:10px;letter-spacing:.13em;color:#393833}
+.tag{font-size:8px;letter-spacing:.17em;color:#8b877f}
+.manifesto{padding:135px 8vw;background:#f5f4f1;border:0}
+.manifesto h2{font-family:"Times New Roman",Georgia,serif;font-size:clamp(44px,6.4vw,82px);font-weight:400;line-height:.99;letter-spacing:-.045em}
+.manifesto p{font-family:"Times New Roman",Georgia,serif;font-size:16px;color:#6f6b64;line-height:1.9}
+footer{padding:76px 7vw 30px;background:#171715}
+.footbrand{font-family:"Times New Roman",Georgia,serif;font-size:40px;letter-spacing:.2em}
+.footnote{font-family:"Times New Roman",Georgia,serif;font-size:14px;color:#aaa69e;line-height:1.9}
+.foothead{font-size:8px;letter-spacing:.28em;color:#e9e5dc}
+.footlinks{font-size:10px;letter-spacing:.1em;line-height:1.7}
+.footlinks a{color:#aaa69e}
+.footlinks a:hover{color:#fff}
+.copyright{font-size:8px;letter-spacing:.18em;color:#77736c}
+.mobile-nav{padding:24px 7vw;box-shadow:0 14px 24px rgba(0,0,0,.04)}
+.mobile-nav a{font-size:9px;letter-spacing:.2em}
+.detail-top{background:#fff}
+.detail-info h2{font-family:"Times New Roman",Georgia,serif}
+@media(max-width:720px){
+ header{height:72px;padding:0 5vw}
+ .brand{font-size:25px}
+ .hero{min-height:78vh}
+ .hero:before{background:linear-gradient(0deg,rgba(12,12,11,.62) 0%,rgba(12,12,11,.12) 68%,rgba(12,12,11,.02) 100%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1200&q=85') center 34%/cover}
+ .hero-copy{padding:0 7vw 9vh}
+ .hero h1{font-size:clamp(58px,15vw,88px);line-height:.9}
+ .hero p{font-size:15px;max-width:320px}
+ .section{padding:78px 5vw}
+ .grid{gap:25px 12px}
+ .details h3{font-size:15px}
+ .manifesto{padding:90px 7vw}
+ .manifesto h2{font-size:clamp(43px,11vw,61px)}
+ footer{padding:58px 6vw 26px}
 }
 
 </style>
