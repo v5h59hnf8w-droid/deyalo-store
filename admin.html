@@ -30,6 +30,13 @@
 .permission-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);background:#fff;font-size:12px}
 .member-actions{display:flex;gap:6px;flex-wrap:wrap}
 .team-note{font-size:12px;color:var(--muted);line-height:1.8}
+.stock-alert-summary{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.stock-alert-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.stock-level{display:inline-flex;align-items:center;gap:7px;color:#fff;padding:6px 11px;font:600 12px "DM Sans",sans-serif;direction:ltr;min-width:58px;justify-content:center}
+.stock-level-dot{width:7px;height:7px;background:#fff;border-radius:50%}
+.stock-alert-table{min-width:650px}
+.stock-empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.stock-alert-count{font:600 12px "DM Sans",sans-serif;direction:ltr}
 @media(max-width:700px){.permission-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:1000px){.sidebar{width:205px}.main{margin-right:205px;padding:24px 20px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:14px 14px 10px}.sidebar .logo{padding:0 8px 12px;font-size:21px}.sidebar .logo small{display:none}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}.nav button span{width:auto;margin-left:5px}.main{margin:0;padding:20px 13px 40px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.user-pill{display:none}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:22px}.panel-body{padding:13px}.panel-head{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.login-card{padding:27px}}
@@ -71,6 +78,18 @@
     <div class="stat"><div class="label">المنتجات الظاهرة</div><div class="value" id="statActive">—</div><div class="hint">معروضة أو جاهزة للعرض</div></div>
     <div class="stat"><div class="label">إجمالي الطلبات</div><div class="value" id="statOrders">—</div><div class="hint">الطلبات المسجلة</div></div>
     <div class="stat"><div class="label">قيمة الطلبات</div><div class="value" id="statRevenue">—</div><div class="hint">إجمالي subtotal للطلبات المسجلة · ج.م</div></div>
+   </div>
+   <div class="panel" id="lowStockPanel">
+    <div class="panel-head">
+     <h2>تنبيهات انخفاض المخزون</h2>
+     <div class="stock-alert-summary"><span class="stock-alert-dot" style="background:#ff9100"></span> تنبيه عند 20 قطعة أو أقل <strong class="stock-alert-count" id="lowStockCount">—</strong></div>
+    </div>
+    <div class="table-wrap">
+     <table class="stock-alert-table">
+      <thead><tr><th>المنتج</th><th>اللون</th><th>المقاس</th><th>المتبقي</th><th>الحالة</th></tr></thead>
+      <tbody id="lowStockTable"><tr><td colspan="5" class="stock-empty">جارٍ تحميل المخزون...</td></tr></tbody>
+     </table>
+    </div>
    </div>
    <div class="panel"><div class="panel-head"><h2>آخر المنتجات المضافة</h2><button class="btn small light" data-goto="products">إدارة المنتجات</button></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>الحالة</th></tr></thead><tbody id="recentProducts"><tr><td colspan="4" class="empty">جارٍ التحميل...</td></tr></tbody></table></div></div>
    <div class="panel"><div class="panel-head"><h2>آخر الطلبات</h2><button class="btn small light" data-goto="orders">عرض الطلبات</button></div><div class="table-wrap"><table><thead><tr><th>العميل</th><th>رقم الهاتف</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recentOrders"><tr><td colspan="4" class="empty">جارٍ التحميل...</td></tr></tbody></table></div></div>
@@ -152,7 +171,7 @@
 <script>
 const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
-let db=null,products=[],orders=[],teamMembers=[],currentUser=null,teamAccess=null;
+let db=null,products=[],orders=[],inventoryRows=[],teamMembers=[],currentUser=null,teamAccess=null;
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -168,8 +187,63 @@ function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navTeam').style.d
 function switchView(name){if(name==='team'&&!teamAccess?.is_owner)return;if(name==='settings'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'نظرة عامة',products:'إدارة المنتجات',orders:'إدارة الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات'})[name]||'DeYalo';}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
-async function refreshAll(){const jobs=[];if(can('products.view'))jobs.push(loadProducts());else{products=[];renderProducts();}if(can('orders.view'))jobs.push(loadOrders());else{orders=[];renderOrders();}await Promise.all(jobs);renderDashboard();if(teamAccess?.is_owner&&$('view-team').classList.contains('active'))await loadTeam();}
-async function loadProducts(){if(!can('products.view'))return;const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){notice('globalMsg','خطأ تحميل المنتجات: '+error.message,'error');return;}products=data||[];renderProducts();}
+async function refreshAll(){
+ const jobs=[];
+ if(can('products.view'))jobs.push(loadProducts());else{products=[];renderProducts();}
+ if(can('inventory.view')||can('products.view'))jobs.push(loadInventory());else{inventoryRows=[];renderLowStockAlerts();}
+ if(can('orders.view'))jobs.push(loadOrders());else{orders=[];renderOrders();}
+ await Promise.all(jobs);
+ renderDashboard();
+ renderLowStockAlerts();
+ if(teamAccess?.is_owner&&$('view-team').classList.contains('active'))await loadTeam();
+}
+async function loadInventory(){
+ if(!(can('inventory.view')||can('products.view')))return;
+ const {data,error}=await db.from('product_variant_inventory')
+  .select('product_id,color,size,quantity')
+  .order('quantity',{ascending:true});
+ if(error){
+  inventoryRows=[];
+  const table=$('lowStockTable');
+  if(table)table.innerHTML=`<tr><td colspan="5" class="stock-empty">تعذر تحميل المخزون: ${esc(error.message)}</td></tr>`;
+  notice('globalMsg','تعذر تحميل المخزون: '+error.message,'error');
+  return;
+ }
+ inventoryRows=data||[];
+ renderLowStockAlerts();
+}
+function stockAlertColor(quantity){
+ const q=Math.max(0,Math.min(20,Number(quantity)||0));
+ const t=(20-q)/20;
+ return `rgb(${Math.round(255-8*t)},${Math.round(145*(1-t))},0)`;
+}
+function renderLowStockAlerts(){
+ const table=$('lowStockTable'),count=$('lowStockCount');
+ if(!table)return;
+ if(!(can('inventory.view')||can('products.view'))){
+  table.innerHTML='<tr><td colspan="5" class="stock-empty">ليس لديك صلاحية عرض المخزون.</td></tr>';
+  if(count)count.textContent='—';
+  return;
+ }
+ const low=inventoryRows.filter(x=>Number(x.quantity)<=20)
+  .sort((a,b)=>Number(a.quantity)-Number(b.quantity));
+ if(count)count.textContent=String(low.length);
+ if(!low.length){
+  table.innerHTML='<tr><td colspan="5" class="stock-empty">لا توجد تنبيهات حاليًا — المخزون أعلى من 20 قطعة.</td></tr>';
+  return;
+ }
+ table.innerHTML=low.map(item=>{
+  const product=products.find(p=>String(p.id)===String(item.product_id));
+  const qty=Math.max(0,Number(item.quantity)||0);
+  const state=qty<=0?'نفد المخزون':qty<=5?'حرج جدًا':qty<=10?'منخفض جدًا':'مخزون منخفض';
+  const productName=product?(product.name_ar||product.name_en||'منتج'):'منتج';
+  return `<tr><td><strong>${esc(productName)}</strong></td>
+   <td>${esc(item.color||'—')}</td><td>${esc(item.size||'—')}</td>
+   <td><span class="stock-level" style="background:${stockAlertColor(qty)}"><span class="stock-level-dot"></span>${qty}</span></td>
+   <td><span class="badge ${qty<=5?'red':''}">${state}</span></td></tr>`;
+ }).join('');
+}
+async function loadProducts(){if(!can('products.view'))return;const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){notice('globalMsg','خطأ تحميل المنتجات: '+error.message,'error');return;}products=data||[];renderProducts();renderLowStockAlerts();}
 async function loadOrders(){if(!can('orders.view'))return;const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(error){orders=[];notice('globalMsg','تعذر تحميل الطلبات: '+error.message,'error');renderOrders();return;}orders=data||[];renderOrders();}
 function statusLabel(s){return ({new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'})[s]||s||'غير محدد';}
 function statusBadge(s){return `<span class="badge ${s==='delivered'?'green':s==='cancelled'?'red':''}">${esc(statusLabel(s))}</span>`;}
