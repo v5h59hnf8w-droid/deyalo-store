@@ -175,11 +175,35 @@ function notice(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='
 function loadScript(src,timeoutMs=12000){return new Promise((resolve,reject)=>{const s=document.createElement('script');let settled=false;const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);if(err){s.remove();reject(err);}else resolve();};const timer=setTimeout(()=>finish(new Error('انتهت مهلة تحميل مكتبة الاتصال')),timeoutMs);s.src=src;s.async=true;s.onload=()=>finish();s.onerror=()=>finish(new Error('تعذر تحميل '+new URL(src).hostname));document.head.appendChild(s);});}
 async function createSupabaseClient(){
  const cdnSources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
- for(const src of cdnSources){try{await loadScript(src);if(window.supabase?.createClient)return window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.warn('Supabase CDN fallback:',e.message);}}
- try{const mod=await import('https://esm.sh/@supabase/supabase-js@2');if(mod?.createClient)return mod.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){console.error('Supabase module fallback:',e);}
- throw new Error('لم نتمكن من تحميل مكتبة Supabase. تحقق من اتصال الإنترنت أو جرّب بعد قليل.');
+ const failures=[];
+ for(const src of cdnSources){
+  try{
+   await loadScript(src,8000);
+   if(window.supabase?.createClient)return window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+   failures.push('تم تحميل المصدر لكن المكتبة غير متاحة: '+new URL(src).hostname);
+  }catch(e){failures.push(e.message);console.warn('Supabase CDN fallback:',e.message);}
+ }
+ throw new Error('فشل تحميل مكتبة الاتصال بعد محاولتين (كل محاولة 8 ثوانٍ). '+failures.join(' | '));
 }
-async function boot(){const btn=$('loginBtn');btn.disabled=true;btn.textContent='جارٍ تجهيز الاتصال...';try{db=await createSupabaseClient();btn.disabled=false;btn.textContent='تسجيل الدخول';notice('loginMsg','الاتصال جاهز. سجّل الدخول بحساب المالك.');await checkSession();}catch(e){console.error('DeYalo boot error:',e);notice('loginMsg','تعذر تشغيل الاتصال: '+e.message,'error');btn.disabled=false;btn.textContent='إعادة المحاولة';btn.onclick=()=>{btn.onclick=null;boot();};}}
+async function boot(){
+ const btn=$('loginBtn');
+ btn.disabled=true;btn.textContent='جارٍ تجهيز الاتصال...';
+ notice('loginMsg','جارٍ الاتصال بخدمة المتجر...');
+ try{
+  db=await Promise.race([
+   createSupabaseClient(),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تشغيل الاتصال بعد 18 ثانية. أعد المحاولة أو تحقق من اتصال الشبكة.')),18000))
+  ]);
+  btn.disabled=false;btn.textContent='تسجيل الدخول';
+  notice('loginMsg','الاتصال جاهز. سجّل الدخول بحساب المالك.');
+  await checkSession();
+ }catch(e){
+  console.error('DeYalo boot error:',e);
+  notice('loginMsg','تعذر تشغيل الاتصال: '+e.message,'error');
+  btn.disabled=false;btn.textContent='إعادة المحاولة';
+  btn.onclick=()=>{btn.onclick=null;boot();};
+ }
+}
 async function checkSession(){const {data:{user},error}=await db.auth.getUser();if(error)throw error;if(!user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}const {data:access,error:accessError}=await db.rpc('get_my_team_access');if(accessError)throw new Error('تعذر التحقق من صلاحيات الحساب: '+accessError.message);if(!access?.allowed){await db.auth.signOut();notice('loginMsg','هذا الحساب غير مصرح له بدخول لوحة المتجر.','error');return;}currentUser=user;teamAccess=access;$('loginScreen').style.display='none';$('app').style.display='block';$('userEmail').textContent=user.email||(access.is_owner?'OWNER ACCESS':'TEAM ACCESS');applyAccessUI();await refreshAll();}
 $('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){notice('loginMsg','اكتب البريد وكلمة المرور.','error');return;}$('loginBtn').disabled=true;$('loginBtn').textContent='جارٍ التحقق...';try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkSession();}catch(e){notice('loginMsg','تعذر تسجيل الدخول: '+e.message,'error');}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='تسجيل الدخول';}};
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
