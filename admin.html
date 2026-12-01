@@ -335,23 +335,46 @@ function showLoginMode(mode){
 $('privilegedModeBtn').onclick=()=>showLoginMode('privileged');
 $('backToStaffBtn').onclick=()=>showLoginMode('staff');
 async function checkSession(sourceMode=null){
- // No active session is a normal signed-out state, not a boot failure.
- const {data:{session},error}=await db.auth.getSession();
- if(error)throw error;
+ // Determine the intended login route before checking access.
+ const params=new URLSearchParams(location.search);
+ const callbackMode=sourceMode||(params.get('login')==='staff'?'staff':(sessionStorage.getItem('deyalo_auth_mode')||'staff'));
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError)throw new Error('تعذر قراءة جلسة الدخول: '+sessionError.message);
  if(!session?.user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}
  const user=session.user;
- const {data:access,error:accessError}=await db.rpc('get_my_team_access');
- if(accessError)throw new Error('تعذر التحقق من صلاحيات الحساب: '+accessError.message);
- const role=String(access?.role||'').toLowerCase();
- const isOwner=access?.is_owner===true,isManager=role==='manager';
- const callbackMode=sourceMode||(new URLSearchParams(location.search).get('login')==='staff'?'staff':(sessionStorage.getItem('deyalo_auth_mode')||'staff'));
- if(!access?.allowed || (callbackMode==='staff'&&(isOwner||isManager)) || (callbackMode==='privileged'&&!(isOwner||isManager))){
-  await db.auth.signOut();$('app').style.display='none';$('loginScreen').style.display='grid';
-  showLoginMode(callbackMode==='privileged'?'privileged':'staff');
-  notice('loginMsg','فشل تسجيل الدخول. هذا الإيميل غير مسجل ومعتمد لهذا النوع من الدخول.','error');return;
+ let access=null;
+ if(callbackMode==='staff'){
+  // Staff authorization is controlled by the owner-managed database table.
+  // RLS permits an authenticated member to read only their own active membership.
+  const {data:member,error:memberError}=await db.from('store_team_members')
+   .select('user_id,email,role,permissions,is_active')
+   .eq('user_id',user.id).eq('is_active',true).maybeSingle();
+  if(memberError)throw new Error('تعذر قراءة عضوية الموظف من جدول الفريق: '+memberError.message);
+  if(!member){
+   await db.auth.signOut();$('app').style.display='none';$('loginScreen').style.display='grid';showLoginMode('staff');
+   notice('loginMsg','فشل الدخول: هذا الحساب غير موجود في قائمة أعضاء الفريق النشطين. أضف الإيميل وفعّله من إعدادات فريق DeYalo.','error');return;
+  }
+  const role=String(member.role||'').toLowerCase();
+  if(role==='manager'){
+   await db.auth.signOut();$('app').style.display='none';$('loginScreen').style.display='grid';showLoginMode('staff');
+   notice('loginMsg','هذا الحساب مُسجّل كمدير. استخدم مسار دخول المالك / المدير بكلمة المرور.','error');return;
+  }
+  access={allowed:true,is_owner:false,role,permissions:member.permissions||{}};
+ }else{
+  const {data:rpcAccess,error:accessError}=await db.rpc('get_my_team_access');
+  if(accessError)throw new Error('تعذر التحقق من صلاحيات المالك أو المدير: '+accessError.message);
+  access=rpcAccess;
+  const role=String(access?.role||'').toLowerCase();
+  const isOwner=access?.is_owner===true,isManager=role==='manager';
+  if(!access?.allowed||(!isOwner&&!isManager)){
+   await db.auth.signOut();$('app').style.display='none';$('loginScreen').style.display='grid';showLoginMode('privileged');
+   notice('loginMsg','فشل الدخول: هذا الحساب ليس مالكًا أو مديرًا معتمدًا.','error');return;
+  }
  }
- currentUser=user;teamAccess=access;$('loginScreen').style.display='none';$('app').style.display='block';
- $('userEmail').textContent=isOwner?'OWNER / CEO':(isManager?'MANAGER':(user.email||'TEAM ACCESS'));
+ currentUser=user;teamAccess=access;
+ $('loginScreen').style.display='none';$('app').style.display='block';
+ $('userEmail').textContent=access.is_owner?'OWNER / CEO':(access.role==='manager'?'MANAGER':(user.email||'TEAM ACCESS'));
+ if(params.has('login'))history.replaceState({},document.title,location.pathname);
  applyAccessUI();await refreshAll();
 }
 $('staffLoginBtn').onclick=async()=>{
@@ -364,7 +387,7 @@ $('staffLoginBtn').onclick=async()=>{
   const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirectTo}});
   if(error)throw error;
   notice('loginMsg','لو الإيميل مسجل ومفعّل في فريق DeYalo، هيوصلك رابط دخول. افتح الرابط من نفس المتصفح.','success');
- }catch(e){notice('loginMsg','فشل إرسال رابط الدخول. تأكد أن الإيميل مسجل ومفعّل.','error');}
+ }catch(e){console.error('DeYalo staff OTP error:',e);notice('loginMsg','تعذر إرسال رابط الدخول: '+(e?.message||String(e)),'error');}
  finally{loginBusy=false;$('staffLoginBtn').disabled=false;$('staffLoginBtn').textContent='دخول الموظفين بالإيميل';}
 };
 $('loginBtn').onclick=async()=>{
@@ -376,7 +399,7 @@ $('loginBtn').onclick=async()=>{
   const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
   await checkSession('privileged');
   if(new URLSearchParams(location.search).has('login'))history.replaceState({},document.title,location.pathname);
- }catch(e){sessionStorage.removeItem('deyalo_auth_mode');notice('loginMsg','فشل تسجيل الدخول. تأكد من بيانات حساب المالك أو المدير.','error');}
+ }catch(e){console.error('DeYalo privileged login error:',e);sessionStorage.removeItem('deyalo_auth_mode');notice('loginMsg','فشل تسجيل الدخول: '+(e?.message||String(e)),'error');}
  finally{loginBusy=false;$('loginBtn').disabled=false;$('loginBtn').textContent='تسجيل الدخول بكلمة المرور';}
 };
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
