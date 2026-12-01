@@ -381,7 +381,7 @@ async function checkSession(sourceMode=null){
 }
 $('staffLoginBtn').onclick=async()=>{
  const email=$('email').value.trim().toLowerCase();
- if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){notice('loginMsg','اكتب بريدًا إلكترونيًا صحيحًا.','error');return;}
+ if(!email||!/^\S+@\S+\.\S+$/.test(email)){notice('loginMsg','اكتب بريدًا إلكترونيًا صحيحًا.','error');return;}
  if(loginBusy)return;loginBusy=true;$('staffLoginBtn').disabled=true;$('staffLoginBtn').textContent='جارٍ إرسال رابط الدخول...';
  try{
   const redirectTo=location.origin+location.pathname+'?login=staff';
