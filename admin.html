@@ -307,13 +307,17 @@ async function boot(){
    createSupabaseClient(),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('انتهت مهلة تشغيل الاتصال بعد 18 ثانية. أعد المحاولة أو تحقق من اتصال الشبكة.')),18000))
   ]);
-  btn.disabled=false;btn.textContent='تسجيل الدخول';
-  notice('loginMsg','الاتصال جاهز. سجّل الدخول بحساب المالك.');
+  btn.disabled=false;btn.textContent='تسجيل الدخول بكلمة المرور';
+  $('staffLoginBtn').disabled=false;
+  $('privilegedModeBtn').disabled=false;
+  notice('loginMsg','الاتصال جاهز. أدخل بيانات الدخول.');
   await checkSession();
  }catch(e){
   console.error('DeYalo boot error:',e);
   notice('loginMsg','تعذر تشغيل الاتصال: '+e.message,'error');
   btn.disabled=false;btn.textContent='إعادة المحاولة';
+  $('staffLoginBtn').disabled=true;
+  $('privilegedModeBtn').disabled=true;
   btn.onclick=()=>{btn.onclick=null;boot();};
  }
 }
@@ -331,9 +335,11 @@ function showLoginMode(mode){
 $('privilegedModeBtn').onclick=()=>showLoginMode('privileged');
 $('backToStaffBtn').onclick=()=>showLoginMode('staff');
 async function checkSession(sourceMode=null){
- const {data:{user},error}=await db.auth.getUser();
+ // No active session is a normal signed-out state, not a boot failure.
+ const {data:{session},error}=await db.auth.getSession();
  if(error)throw error;
- if(!user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}
+ if(!session?.user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}
+ const user=session.user;
  const {data:access,error:accessError}=await db.rpc('get_my_team_access');
  if(accessError)throw new Error('تعذر التحقق من صلاحيات الحساب: '+accessError.message);
  const role=String(access?.role||'').toLowerCase();
