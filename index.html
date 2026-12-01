@@ -219,6 +219,46 @@ footer{padding:76px 7vw 30px;background:#171715}
   header>.actions .textbtn{padding:6px 3px;font-size:6.5px}
 }
 
+
+/* Full-screen Zara-inspired editorial navigation, tailored for DeYalo */
+.mobile-nav{
+ display:none;position:fixed;inset:0;z-index:60;background:#fff;color:#111;
+ padding:0 5.5vw 34px;overflow-y:auto;border:0;box-shadow:none;
+}
+.mobile-nav.open{display:block}
+.menu-topbar{height:72px;display:flex;align-items:center;justify-content:flex-start;gap:26px;border-bottom:1px solid #eee}
+.menu-topbar button,.menu-topbar a{background:none;border:0;color:#111;padding:5px;font-size:13px;letter-spacing:.08em}
+.menu-topbar .menu-icon{font:26px/1 Arial,sans-serif}
+.menu-topbar .menu-close{margin-left:auto;font:34px/1 Arial,sans-serif;font-weight:200}
+.menu-categories{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:38px 0 34px;white-space:nowrap}
+.menu-categories a{font-family:"Times New Roman",Georgia,serif;font-size:clamp(22px,5.5vw,39px);font-weight:400;letter-spacing:-.035em}
+.menu-featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 42px}
+.menu-tile{display:block;min-width:0}
+.menu-tile img{width:100%;height:clamp(150px,45vw,300px);object-fit:cover;display:block;background:#f3f2ef}
+.menu-tile span{display:block;text-align:center;font-size:9px;letter-spacing:.13em;margin-top:13px}
+.menu-editorial{max-width:760px;margin:0 auto}
+.menu-editorial a{display:grid;grid-template-columns:55px 1fr 20px;align-items:center;padding:19px 0;border-bottom:1px solid #eee}
+.menu-editorial span{font-size:10px;color:#888;letter-spacing:.1em}
+.menu-editorial b{font-size:clamp(13px,2.5vw,17px);font-weight:400;letter-spacing:.08em}
+.menu-editorial i{font-style:normal;font-size:16px;text-align:right}
+.menu-social{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:32px auto 0;max-width:760px;font-size:9px;letter-spacing:.13em;color:#666}
+.menu-social span{margin-left:auto;font-size:8px;color:#999}
+body.menu-open{overflow:hidden}
+@media(max-width:720px){
+ .mobile-nav{padding:0 5vw 28px}
+ .menu-topbar{height:66px;gap:20px}
+ .menu-categories{padding:32px 0 28px;gap:12px}
+ .menu-categories a{font-size:clamp(19px,5.1vw,30px)}
+ .menu-featured{gap:7px;margin-bottom:32px}
+ .menu-tile img{height:clamp(145px,48vw,220px)}
+ .menu-tile span{font-size:7px;letter-spacing:.08em}
+ .menu-editorial a{padding:17px 0;grid-template-columns:42px 1fr 18px}
+ .menu-editorial b{font-size:12px}
+ .menu-social{gap:14px;font-size:8px}
+ .menu-social span{width:100%;margin:4px 0 0}
+}
+@media(max-width:370px){.menu-categories a{font-size:18px}.menu-topbar{gap:14px}.menu-tile span{font-size:6.5px}}
+
 </style>
 </head>
 <body>
@@ -227,7 +267,41 @@ footer{padding:76px 7vw 30px;background:#171715}
  <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
  <nav><a href="#collection" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><a href="#footer" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
  <div class="actions"><button class="menu-btn" id="menuToggle" aria-label="Open menu" onclick="toggleMenu()">☰</button><button class="textbtn" onclick="setLang()">EN / AR</button><button class="textbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div>
- <div class="mobile-nav" id="mobileNav"><a href="#collection" onclick="toggleMenu(false)" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" onclick="toggleMenu(false)" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><a href="#footer" onclick="toggleMenu(false)" data-en="Contact" data-ar="تواصل معنا">Contact</a></div>
+ <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="menu-topbar">
+    <a href="#collection" onclick="toggleMenu(false)" class="menu-bag" data-en="BAG (0)" data-ar="الحقيبة (0)">BAG (0)</a>
+    <button class="menu-icon" aria-label="Search" onclick="toggleMenu(false);document.getElementById('productSearch').focus()">⌕</button>
+    <button class="menu-icon" aria-label="Account" onclick="toggleMenu(false)">♙</button>
+    <button class="menu-close" aria-label="Close menu" onclick="toggleMenu(false)">×</button>
+  </div>
+  <div class="menu-categories">
+    <a href="#collection" onclick="toggleMenu(false)" data-en="MEN" data-ar="رجالي">MEN</a>
+    <a href="#collection" onclick="toggleMenu(false)" data-en="NEW IN" data-ar="وصل حديثاً">NEW IN</a>
+    <a href="#collection" onclick="toggleMenu(false)" data-en="COLLECTION" data-ar="المجموعة">COLLECTION</a>
+    <a href="#story" onclick="toggleMenu(false)" data-en="OUR WORLD" data-ar="عالم ديالو">OUR WORLD</a>
+  </div>
+  <div class="menu-featured">
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=850&q=85" alt="DeYalo menswear">
+      <span data-en="THE NEW EDIT" data-ar="التشكيلة الجديدة">THE NEW EDIT</span>
+    </a>
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=850&q=85" alt="DeYalo collection">
+      <span data-en="THE COLLECTION" data-ar="المجموعة">THE COLLECTION</span>
+    </a>
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=850&q=85" alt="DeYalo essentials">
+      <span data-en="EVERYDAY ESSENTIALS" data-ar="أساسيات يومية">EVERYDAY ESSENTIALS</span>
+    </a>
+  </div>
+  <div class="menu-editorial">
+    <a href="#collection" onclick="toggleMenu(false)"><span>01</span><b data-en="LATEST ARRIVALS" data-ar="أحدث القطع">LATEST ARRIVALS</b><i>↗</i></a>
+    <a href="#collection" onclick="toggleMenu(false)"><span>02</span><b data-en="BESTSELLERS" data-ar="الأكثر طلباً">BESTSELLERS</b><i>↗</i></a>
+    <a href="#story" onclick="toggleMenu(false)"><span>03</span><b data-en="THE DEYALO PHILOSOPHY" data-ar="فلسفة ديالو">THE DEYALO PHILOSOPHY</b><i>↗</i></a>
+    <a href="#footer" onclick="toggleMenu(false)"><span>04</span><b data-en="CONTACT & SUPPORT" data-ar="التواصل والدعم">CONTACT & SUPPORT</b><i>↗</i></a>
+  </div>
+  <div class="menu-social"><a href="https://www.instagram.com/deeyyallo/" target="_blank">INSTAGRAM</a><a href="https://wa.me/201273156654" target="_blank">WHATSAPP</a><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
+</div>
 </header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroEyebrow">DeYalo — Collection 01</div><h1 id="heroTitle">The art of<br>less.</h1><p id="heroText">Considered essentials. Refined silhouettes. A quieter expression of confidence.</p><a class="cta" href="#collection" id="heroButton">Discover the collection</a></div></section>
@@ -250,7 +324,7 @@ let products=[],bag=[],currentLang='en',selectedSize='',selectedColor='',activeS
 const $=id=>document.getElementById(id),money=n=>'EGP '+Number(n||0).toLocaleString('en-US');
 const arLabels={announcement:'توصيل لجميع محافظات مصر — الدفع عند الاستلام',heroEyebrow:'ديالو — المجموعة ٠١',heroTitle:'فنّ البساطة.',heroText:'قطع أساسية مدروسة. قصّات راقية. أناقة هادئة تعبّر عن الثقة.',heroButton:'اكتشف المجموعة',collectionEyebrow:'قطع مختارة',collectionTitle:'المجموعة',collectionSub:'دراسة في التصميم والخامة وأناقة الحياة اليومية.',storyEyebrow:'فلسفتنا',storyTitle:'الفخامة ليست فيما تستعرضه، بل فيما تختاره.',storyText:'تصميم مقصود. قطع تصبح جزءاً من يومك.',bag:'حقيبة التسوق',empty:'حقيبتك بانتظار اختيارك.',total:'الإجمالي',checkout:'إتمام الطلب'};
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function toggleMenu(force){const m=$('mobileNav');m.classList.toggle('open',typeof force==='boolean'?force:!m.classList.contains('open'));}
+function toggleMenu(force){const bagLabel=$('mobileNav')?.querySelector('.menu-bag');if(bagLabel)bagLabel.textContent=(currentLang==='ar'?'الحقيبة (':'BAG (')+($('count')?.textContent||'0')+')';const m=$('mobileNav'),open=typeof force==='boolean'?force:!m.classList.contains('open');m.classList.toggle('open',open);m.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));}
 function getFilteredProducts(){let list=[...products],q=$('productSearch').value.trim().toLowerCase(),cat=$('categoryFilter').value,sort=$('sortProducts').value;if(q)list=list.filter(p=>[p.name_en,p.name_ar,p.category].some(v=>String(v||'').toLowerCase().includes(q)));if(cat)list=list.filter(p=>String(p.category||'')===cat);if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>String(a.name_en||'').localeCompare(String(b.name_en||'')));return list;}
 function renderProducts(){const root=$('products'),list=getFilteredProducts();if(!list.length){root.innerHTML='<p class="store-message">'+(products.length?(currentLang==='ar'?'لا توجد منتجات مطابقة للبحث.':'No products match your search.'):(currentLang==='ar'?'لا توجد منتجات منشورة حاليًا.':'No products available yet.'))+'</p>';return;}root.innerHTML=list.map(p=>`<article class="product" onclick="openProduct('${String(p.id)}')"><div class="photo"><img src="${escapeHTML(p.image_url||'')}" alt="${escapeHTML(p.name_en||'DeYalo product')}" onerror="this.style.display='none'"><button class="quick" onclick="event.stopPropagation();openProduct('${String(p.id)}')">${currentLang==='ar'?'اختار اللون والمقاس':'Choose options'}</button></div><div class="details"><div><h3>${escapeHTML(currentLang==='ar'?(p.name_ar||p.name_en):p.name_en)}</h3><div class="tag">${escapeHTML(p.category||'DeYalo')}</div></div><div class="price">${money(p.price)}</div></div></article>`).join('');}
 function renderCategories(){const sel=$('categoryFilter'),old=sel.value,cats=[...new Set(products.map(p=>String(p.category||'').trim()).filter(Boolean))].sort();sel.innerHTML='<option value="">'+(currentLang==='ar'?'كل التصنيفات':'All categories')+'</option>'+cats.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');if(cats.includes(old))sel.value=old;}
@@ -308,7 +382,7 @@ async function openCheckout(){if(!bag.length)return;closeCart();$('checkoutModal
 function closeCheckout(){$('checkoutModal').classList.remove('open');}
 async function submitOrder(event){event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة أولاً.';return;}const phone=$('customerPhone').value.trim().replace(/[\s-]/g,'');if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(phone)){$('checkoutError').textContent='من فضلك أدخل رقم موبايل مصري صحيح.';return;}const subtotal=bag.reduce((s,p)=>s+Number(p.price)*p.qty,0),shipping=Number(area.shipping_price),total=subtotal+shipping,details=bag.map(p=>(p.name_en||'Product')+' | اللون: '+p.color+' | المقاس: '+p.size+' × '+p.qty+' | '+money(p.price*p.qty)).join(' ; '),address='المحافظة: '+area.governorate+'\nالعنوان: '+$('streetAddress').value.trim()+'\nرقم بديل: '+$('customerPhoneAlt').value.trim()+'\nملاحظات: '+$('deliveryNotes').value.trim()+'\nالشحن: '+money(shipping)+'\nطريقة الدفع: الدفع عند الاستلام\nتفاصيل المنتجات: '+details,button=$('checkoutSubmit');button.disabled=true;button.textContent='جارٍ إرسال الطلب...';$('checkoutError').textContent='';try{const items=bag.map(p=>({product_id:p.id,color:p.color,size:p.size,quantity:p.qty}));const {data:order,error}=await storeDB.rpc('create_deyalo_order',{p_customer_name:$('customerName').value.trim(),p_phone:phone,p_address:address,p_total:total,p_items:items});if(error)throw error;bag=[];renderCart();form.reset();closeCheckout();await loadStoreProducts();alert('تم استلام طلبك بنجاح. رقم الطلب: '+order.id+' — سنتواصل معك لتأكيده.');}catch(e){console.error(e);$('checkoutError').textContent='تعذر تسجيل الطلب: '+(e.message||e.details||e.hint||'خطأ غير معروف')+' — لم يتم تأكيد الطلب أو خصم المخزون.';}finally{button.disabled=!selectedShipping();button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';}}
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();}
-$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 loadStoreProducts();renderCart();
 </script>
 </body>
