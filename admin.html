@@ -40,6 +40,30 @@
 @media(max-width:700px){.permission-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:1000px){.sidebar{width:205px}.main{margin-right:205px;padding:24px 20px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:14px 14px 10px}.sidebar .logo{padding:0 8px 12px;font-size:21px}.sidebar .logo small{display:none}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}.nav button span{width:auto;margin-left:5px}.main{margin:0;padding:20px 13px 40px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.user-pill{display:none}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:22px}.panel-body{padding:13px}.panel-head{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.login-card{padding:27px}}
+
+/* DeYalo mobile polish */
+html,body{max-width:100%;overflow-x:hidden}
+.app,.main,.panel,.panel-body,.panel-head,.view{min-width:0;max-width:100%}
+.main{width:calc(100% - 245px)}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.product-cell{min-width:220px;max-width:360px}
+.product-cell .product-name{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.field input,.field select,.field textarea{min-width:0;max-width:100%}
+#contentPreview{border:1px solid var(--line);background:#faf8f3;padding:12px}
+#contentPreviewImg,#contentPreviewVideo{display:block;margin:8px auto;max-width:100%;border:1px solid var(--line)}
+.content-edit-state{display:none;margin:0 0 14px;padding:11px 13px;background:#f2eee5;border-inline-start:3px solid var(--gold);font-size:12px;color:#625e54}
+.content-edit-state.active{display:block}
+@media(max-width:700px){
+ .main{width:100%;max-width:100%;margin:0;padding:18px 12px 40px}
+ .panel{width:100%;max-width:100%;overflow:hidden}
+ .panel-head{align-items:flex-start;flex-wrap:wrap}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{min-width:0}
+ .stock-alert-summary{flex-wrap:wrap}
+ .form-actions{flex-wrap:wrap}
+ .form-actions .btn{flex:1 1 130px}
+}
+
 </style>
 </head>
 <body>
@@ -164,6 +188,7 @@
    <div class="panel">
     <div class="panel-head"><h2 id="contentFormTitle">إضافة محتوى جديد للموقع</h2><span class="eyebrow">VISUAL SITE EDITOR</span></div>
     <div class="panel-body">
+     <div id="contentEditState" class="content-edit-state">أنت تعدّل محتوى موجودًا. يمكنك تغيير النصوص أو الوسائط أو مكان الظهور ثم حفظ التعديلات.</div>
      <input type="hidden" id="contentId">
      <div class="form-grid">
       <div class="field"><label>مكان الظهور في الموقع *</label><select id="contentPlacement"><option value="hero">الصورة الرئيسية — استبدال الـ Hero</option><option value="after-hero">بعد الصورة الرئيسية</option><option value="before-story">قبل قسم قصة DeYalo</option><option value="before-footer">قبل الفوتر</option></select></div>
@@ -297,16 +322,41 @@ $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;
 /* Visual website content editor — Owner/CEO and authorized Manager only */
 let siteContentRows=[];
 const placementLabels={'hero':'أعلى الصفحة','after-hero':'بعد الصورة الرئيسية','before-story':'قبل قصة البراند','before-footer':'قبل الفوتر'};
-function clearContentForm(){['contentId','contentUrl','posterUrl','contentTitleEn','contentTitleAr','contentDescEn','contentDescAr','contentButtonEn','contentButtonAr','contentButtonUrl'].forEach(id=>$(id).value='');$('contentFile').value='';$('contentType').value='image';$('contentPlacement').value='after-hero';$('contentOrder').value='1';$('contentActive').value='true';$('contentFormTitle').textContent='إضافة محتوى جديد للموقع';$('contentPreview').style.display='none';$('contentPreviewImg').src='';$('contentPreviewVideo').src='';$('saveContent').textContent='حفظ ونشر التعديل';}
+function clearContentForm(){
+ ['contentId','contentUrl','posterUrl','contentTitleEn','contentTitleAr','contentDescEn','contentDescAr','contentButtonEn','contentButtonAr','contentButtonUrl'].forEach(id=>$(id).value='');
+ $('contentFile').value='';$('contentType').value='image';$('contentPlacement').value='after-hero';$('contentOrder').value='1';$('contentActive').value='true';
+ $('contentFormTitle').textContent='إضافة محتوى جديد للموقع';$('saveContent').textContent='حفظ المحتوى';$('contentEditState').classList.remove('active');
+ $('contentPreview').style.display='none';$('contentPreviewImg').src='';$('contentPreviewVideo').pause?.();$('contentPreviewVideo').removeAttribute('src');$('contentPreviewVideo').load();
+ $('contentMsg').style.display='none';window.scrollTo({top:0,behavior:'smooth'});
+}
 $('clearContent').onclick=clearContentForm;
-$('contentType').onchange=()=>{const f=$('contentFile');f.accept=$('contentType').value==='video'?'video/mp4,video/webm,video/quicktime':'image/*';};
-$('contentFile').onchange=()=>{const file=$('contentFile').files[0];if(!file)return;const url=URL.createObjectURL(file);$('contentPreview').style.display='block';const isVideo=$('contentType').value==='video';$('contentPreviewImg').style.display=isVideo?'none':'block';$('contentPreviewVideo').style.display=isVideo?'block':'none';if(isVideo)$('contentPreviewVideo').src=url;else $('contentPreviewImg').src=url;};
-async function loadSiteContent(){if(!can('site_content.manage'))return;$('contentTable').innerHTML='<tr><td colspan="6" class="empty">جارٍ تحميل المحتوى...</td></tr>';try{const {data,error}=await db.from('site_content').select('*').order('display_order',{ascending:true});if(error)throw error;siteContentRows=data||[];$('contentTable').innerHTML=siteContentRows.map(x=>`<tr><td>${x.media_type==='video'?'▶ فيديو':`<img src="${esc(x.media_url)}" style="width:58px;height:48px;object-fit:cover">`}</td><td>${esc(x.title_en||x.title_ar||'بدون عنوان')}</td><td>${x.media_type==='video'?'فيديو':'صورة'}</td><td>${esc(placementLabels[x.placement]||x.placement)}</td><td>${x.is_active?'<span class="badge green">منشور</span>':'<span class="badge">مسودة</span>'}</td><td><div class="actions-cell"><button onclick="editSiteContent('${esc(x.id)}')">تعديل</button><button onclick="toggleSiteContent('${esc(x.id)}')">${x.is_active?'إخفاء':'نشر'}</button><button onclick="deleteSiteContent('${esc(x.id)}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لم تضف محتوى للموقع بعد.</td></tr>';}catch(e){$('contentTable').innerHTML='<tr><td colspan="6" class="empty">تأكد من تشغيل SQL المرفق ثم حدّث الصفحة.</td></tr>';notice('contentMsg','تعذر تحميل المحتوى: '+e.message,'error');}}
-$('navContent').onclick=()=>{switchView('content');loadSiteContent();};
-$('reloadContent').onclick=loadSiteContent;
-function editSiteContent(id){const x=siteContentRows.find(v=>String(v.id)===String(id));if(!x)return;$('contentId').value=x.id;$('contentPlacement').value=x.placement;$('contentType').value=x.media_type;$('contentUrl').value=x.media_url||'';$('posterUrl').value=x.poster_url||'';$('contentTitleEn').value=x.title_en||'';$('contentTitleAr').value=x.title_ar||'';$('contentDescEn').value=x.description_en||'';$('contentDescAr').value=x.description_ar||'';$('contentButtonEn').value=x.button_en||'';$('contentButtonAr').value=x.button_ar||'';$('contentButtonUrl').value=x.button_url||'';$('contentOrder').value=x.display_order||1;$('contentActive').value=String(x.is_active);$('contentFormTitle').textContent='تعديل محتوى الموقع';$('saveContent').textContent='حفظ التعديلات';$('contentPreview').style.display='block';const vid=x.media_type==='video';$('contentPreviewImg').style.display=vid?'none':'block';$('contentPreviewVideo').style.display=vid?'block':'none';if(vid)$('contentPreviewVideo').src=x.media_url;else $('contentPreviewImg').src=x.media_url;window.scrollTo({top:0,behavior:'smooth'});}
+$('contentType').onchange=()=>{$('contentFile').value='';const f=$('contentFile');f.accept=$('contentType').value==='video'?'video/mp4,video/webm,video/quicktime':'image/*';};
+$('contentFile').onchange=()=>{
+ const file=$('contentFile').files[0];if(!file)return;
+ const url=URL.createObjectURL(file);$('contentPreview').style.display='block';
+ const isVideo=$('contentType').value==='video';$('contentPreviewImg').style.display=isVideo?'none':'block';$('contentPreviewVideo').style.display=isVideo?'block':'none';
+ if(isVideo){$('contentPreviewVideo').src=url;$('contentPreviewVideo').poster=$('posterUrl').value.trim();}
+ else $('contentPreviewImg').src=url;
+};
+function editSiteContent(id){
+ const x=siteContentRows.find(v=>String(v.id)===String(id));if(!x)return;
+ $('contentId').value=x.id;$('contentPlacement').value=x.placement;$('contentType').value=x.media_type;$('contentFile').value='';
+ $('contentFile').accept=x.media_type==='video'?'video/mp4,video/webm,video/quicktime':'image/*';
+ $('contentUrl').value=x.media_url||'';$('posterUrl').value=x.poster_url||'';
+ $('contentTitleEn').value=x.title_en||'';$('contentTitleAr').value=x.title_ar||'';
+ $('contentDescEn').value=x.description_en||'';$('contentDescAr').value=x.description_ar||'';
+ $('contentButtonEn').value=x.button_en||'';$('contentButtonAr').value=x.button_ar||'';
+ $('contentButtonUrl').value=x.button_url||'';$('contentOrder').value=x.display_order??1;
+ $('contentActive').value=String(!!x.is_active);
+ $('contentFormTitle').textContent='تعديل محتوى الموقع';$('saveContent').textContent='حفظ التعديلات';
+ $('contentEditState').classList.add('active');$('contentPreview').style.display='block';
+ const vid=x.media_type==='video';$('contentPreviewImg').style.display=vid?'none':'block';$('contentPreviewVideo').style.display=vid?'block':'none';
+ if(vid){$('contentPreviewVideo').src=x.media_url||'';$('contentPreviewVideo').poster=x.poster_url||'';}
+ else $('contentPreviewImg').src=x.media_url||'';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 async function uploadSiteMedia(file,type){const ext=(file.name.split('.').pop()|| (type==='video'?'mp4':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');const path=`site-content/${Date.now()}-${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('deyalo-media').upload(path,file,{upsert:false,contentType:file.type||undefined});if(error)throw error;const {data}=db.storage.from('deyalo-media').getPublicUrl(path);return data.publicUrl;}
-$('saveContent').onclick=async()=>{if(!can('site_content.manage')){notice('contentMsg','ليس لديك صلاحية إدارة محتوى الموقع.','error');return;}const id=$('contentId').value,file=$('contentFile').files[0],type=$('contentType').value;let mediaUrl=$('contentUrl').value.trim();$('saveContent').disabled=true;try{if(file){if(type==='video'&&!file.type.startsWith('video/'))throw Error('اختر ملف فيديو.');if(type==='image'&&!file.type.startsWith('image/'))throw Error('اختر ملف صورة.');if(file.size>(type==='video'?150:15)*1024*1024)throw Error(type==='video'?'حجم الفيديو يجب ألا يتجاوز 150MB.':'حجم الصورة يجب ألا يتجاوز 15MB.');mediaUrl=await uploadSiteMedia(file,type);}if(!mediaUrl)throw Error('ارفع صورة أو فيديو أو أضف رابط الوسائط.');const row={placement:$('contentPlacement').value,media_type:type,media_url:mediaUrl,poster_url:$('posterUrl').value.trim()||null,title_en:$('contentTitleEn').value.trim()||null,title_ar:$('contentTitleAr').value.trim()||null,description_en:$('contentDescEn').value.trim()||null,description_ar:$('contentDescAr').value.trim()||null,button_en:$('contentButtonEn').value.trim()||null,button_ar:$('contentButtonAr').value.trim()||null,button_url:$('contentButtonUrl').value.trim()||null,display_order:Number($('contentOrder').value)||1,is_active:$('contentActive').value==='true',updated_at:new Date().toISOString()};const result=id?await db.from('site_content').update(row).eq('id',id):await db.from('site_content').insert(row);if(result.error)throw result.error;notice('contentMsg','تم حفظ المحتوى. سيظهر في الموقع بعد تحديث الصفحة.','success');clearContentForm();await loadSiteContent();}catch(e){notice('contentMsg','تعذر الحفظ: '+e.message,'error');}finally{$('saveContent').disabled=false;}};
+$('saveContent').onclick=async()=>{if(!can('site_content.manage')){notice('contentMsg','ليس لديك صلاحية إدارة محتوى الموقع.','error');return;}const id=$('contentId').value,file=$('contentFile').files[0],type=$('contentType').value;let mediaUrl=$('contentUrl').value.trim();$('saveContent').disabled=true;try{if(file){if(type==='video'&&!file.type.startsWith('video/'))throw Error('اختر ملف فيديو.');if(type==='image'&&!file.type.startsWith('image/'))throw Error('اختر ملف صورة.');if(file.size>(type==='video'?150:15)*1024*1024)throw Error(type==='video'?'حجم الفيديو يجب ألا يتجاوز 150MB.':'حجم الصورة يجب ألا يتجاوز 15MB.');mediaUrl=await uploadSiteMedia(file,type);}if(!mediaUrl)throw Error('ارفع صورة أو فيديو أو أضف رابط الوسائط.');if(!(mediaUrl.startsWith('https://')||mediaUrl.startsWith('http://')))throw Error('رابط الوسائط يجب أن يبدأ بـ https:// أو http://');const row={placement:$('contentPlacement').value,media_type:type,media_url:mediaUrl,poster_url:$('posterUrl').value.trim()||null,title_en:$('contentTitleEn').value.trim()||null,title_ar:$('contentTitleAr').value.trim()||null,description_en:$('contentDescEn').value.trim()||null,description_ar:$('contentDescAr').value.trim()||null,button_en:$('contentButtonEn').value.trim()||null,button_ar:$('contentButtonAr').value.trim()||null,button_url:$('contentButtonUrl').value.trim()||null,display_order:Number($('contentOrder').value)||1,is_active:$('contentActive').value==='true',updated_at:new Date().toISOString()};const result=id?await db.from('site_content').update(row).eq('id',id):await db.from('site_content').insert(row);if(result.error)throw result.error;notice('contentMsg','تم حفظ المحتوى. سيظهر في الموقع بعد تحديث الصفحة.','success');clearContentForm();await loadSiteContent();}catch(e){notice('contentMsg','تعذر الحفظ: '+e.message,'error');}finally{$('saveContent').disabled=false;}};
 window.toggleSiteContent=async id=>{if(!can('site_content.manage'))return alert('ليس لديك صلاحية إدارة محتوى الموقع.');const x=siteContentRows.find(v=>String(v.id)===String(id));if(!x)return;const {error}=await db.from('site_content').update({is_active:!x.is_active,updated_at:new Date().toISOString()}).eq('id',id);if(error)notice('contentMsg','تعذر تغيير الحالة: '+error.message,'error');else await loadSiteContent();};
 window.deleteSiteContent=async id=>{if(!can('site_content.manage'))return alert('ليس لديك صلاحية إدارة محتوى الموقع.');if(!confirm('حذف هذا المحتوى من الموقع؟'))return;const {error}=await db.from('site_content').delete().eq('id',id);if(error)notice('contentMsg','تعذر الحذف: '+error.message,'error');else await loadSiteContent();};
 
