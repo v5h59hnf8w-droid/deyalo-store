@@ -27,6 +27,79 @@ body[dir=rtl]{font-family:Tahoma,Arial,sans-serif}body[dir=rtl] .hero-copy,body[
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:60px 5vw}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools input{grid-column:1/-1}}
 @media(max-width:720px){header{height:66px;padding:0 5vw}.brand{font-size:23px}header>nav{display:none}.menu-btn{display:inline-block}.actions{gap:7px}.hero{min-height:570px}.hero-copy{padding:0 7vw 65px}.section-head{align-items:start;gap:15px;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.copyright{gap:10px;flex-direction:column}.detail-layout{grid-template-columns:1fr;padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}.detail-sizes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 @media(max-width:520px){.catalog-tools{grid-template-columns:1fr}.catalog-tools input{grid-column:auto}.modalbox{padding:20px 16px}.checkout-grid{grid-template-columns:1fr}.grid{gap:12px}.details h3{font-size:14px}.quick{left:7px;right:7px;bottom:7px;padding:11px;font-size:8px}}
+
+/* DeYalo Editorial / White / Lifestyle art direction */
+:root{--ink:#101010;--paper:#fff;--muted:#777;--line:#e9e7e3;--soft:#f7f6f3}
+body{font-family:Arial,Helvetica,sans-serif;letter-spacing:.005em}
+.announcement{background:#111;padding:11px 14px;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+header{height:84px;padding:0 6vw;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;border-bottom:1px solid #efeeeb}
+.brand{justify-self:start;font-size:31px;letter-spacing:.16em}
+header>nav{justify-self:center;gap:34px;font-size:9px;letter-spacing:.2em}
+.actions{justify-self:end;gap:18px;font-size:10px;letter-spacing:.12em}
+.textbtn{font-size:9px;letter-spacing:.15em}
+.hero{min-height:min(82vh,820px);background:#d8d4cc;align-items:flex-end}
+.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.05) 72%),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=90') center 34%/cover}
+.hero-copy{padding:0 9vw 9vh;max-width:760px}
+.hero .eyebrow{font-size:9px;letter-spacing:.32em}
+.hero h1{font-size:clamp(58px,9vw,112px);line-height:.9;letter-spacing:-.045em;margin:25px 0}
+.hero p{font-size:15px;line-height:1.9;max-width:410px;color:#f0eeea}
+.cta{background:#fff;color:#111;padding:18px 30px;font-size:9px;letter-spacing:.22em;transition:background .2s,color .2s}
+.cta:hover{background:#111;color:#fff}
+.section{padding:104px 6vw}
+.section-head{margin-bottom:38px}
+.section h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.035em}
+.sub{font-size:14px;line-height:1.7}
+.tag{letter-spacing:.2em;font-size:8px}
+.catalog-tools input,.catalog-tools select{border-color:#e7e5e1;padding:15px 14px;font-size:10px;letter-spacing:.06em}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+.photo{aspect-ratio:3/4;background:#f3f1ed}
+.photo img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.product:hover img{transform:scale(1.045)}
+.quick{bottom:0;left:0;right:0;background:rgba(255,255,255,.94);padding:16px 10px;font-size:8px;letter-spacing:.2em;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
+.product:hover .quick,.quick:focus{opacity:1;transform:translateY(0)}
+.details{padding:16px 1px 8px}
+.details h3{font-size:16px;letter-spacing:.005em}
+.price{font-size:10px;letter-spacing:.12em}
+.manifesto{background:#fff;padding:120px 8vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.manifesto .eyebrow{letter-spacing:.3em}
+.manifesto h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.04em;max-width:920px;line-height:1.02}
+.manifesto p{font-size:14px;line-height:1.9;max-width:760px}
+footer{padding:70px 6vw 30px;background:#101010}
+.footbrand{font-size:38px;letter-spacing:.16em}
+.footnote{font-size:12px;line-height:2;max-width:360px}
+.foothead{font-size:8px;letter-spacing:.28em;text-transform:uppercase}
+.footlinks{gap:16px;font-size:10px;letter-spacing:.08em}
+.footlinks a{transition:color .2s}
+.footlinks a:hover{color:#fff}
+.copyright{font-size:8px;letter-spacing:.16em}
+.product-detail .detail-top{padding:22px 6vw}
+.detail-info h2{letter-spacing:-.025em}
+.detail-add,.checkout,.checkout-submit{letter-spacing:.2em}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ header{height:70px;display:flex;padding:0 5vw}
+ .brand{font-size:25px}
+ .hero{min-height:76vh}
+ .hero:before{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.03) 85%),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85') center 30%/cover}
+ .hero-copy{padding:0 7vw 8vh}
+ .hero h1{font-size:clamp(54px,14vw,82px)}
+ .section{padding:72px 5vw}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .quick{opacity:1;transform:none;left:0;right:0;bottom:0;padding:12px 5px;font-size:7px}
+ .manifesto{padding:85px 7vw}
+ .manifesto h2{font-size:clamp(39px,10vw,58px)}
+ footer{padding:55px 6vw 25px}
+}
+@media(max-width:380px){.actions{gap:2px}.textbtn{padding:6px;font-size:8px}.brand{font-size:22px}}
+
+
+/* iPhone-style edge swipe for closing product details */
+#productDetail{touch-action:pan-y}
+#productDetail.edge-swipe-active{transition:transform .22s ease-out}
+@media(max-width:720px){
+  #productDetail{overscroll-behavior:contain}
+}
+
 </style>
 </head>
 <body>
@@ -71,6 +144,38 @@ function selectProductColor(color,id){selectedColor=color;const p=products.find(
 function selectProductSize(size,id){if(availableFor(id,selectedColor,size)<1)return;selectedSize=size;updateVariantOptions(id);}
 function closeProduct(){if(!$('productDetail').classList.contains('open'))return;$('productDetail').classList.remove('open');if(productHistoryActive){productHistoryActive=false;history.back();}}
 window.addEventListener('popstate',()=>{if($('productDetail').classList.contains('open')){$('productDetail').classList.remove('open');productHistoryActive=false;}});
+
+// Support the familiar iPhone left-edge-to-right swipe to return to the collection.
+// Native Safari/WebView back gestures still work through the history entry below.
+(function(){
+  const panel=$('productDetail');
+  if(!panel)return;
+  let startX=0,startY=0,lastX=0,lastY=0,tracking=false,swiping=false;
+  const edge=28,threshold=90,verticalLimit=75;
+  panel.addEventListener('touchstart',function(e){
+    if(!panel.classList.contains('open')||!e.touches||e.touches.length!==1)return;
+    const t=e.touches[0];
+    startX=t.clientX;startY=t.clientY;lastX=startX;lastY=startY;
+    tracking=startX<=edge;swiping=false;
+  },{passive:true});
+  panel.addEventListener('touchmove',function(e){
+    if(!tracking||!e.touches||e.touches.length!==1)return;
+    const t=e.touches[0];lastX=t.clientX;lastY=t.clientY;
+    const dx=lastX-startX,dy=lastY-startY;
+    if(dx>12&&Math.abs(dx)>Math.abs(dy)*1.25)swiping=true;
+  },{passive:true});
+  panel.addEventListener('touchend',function(){
+    if(tracking&&swiping){
+      const dx=lastX-startX,dy=lastY-startY;
+      if(dx>=threshold&&Math.abs(dy)<=verticalLimit&&panel.classList.contains('open')){
+        closeProduct();
+      }
+    }
+    tracking=false;swiping=false;
+  },{passive:true});
+  panel.addEventListener('touchcancel',function(){tracking=false;swiping=false;},{passive:true});
+})();
+
 async function loadStoreProducts(){$('products').innerHTML='<p class="store-message">Loading collection...</p>';try{const {data,error}=await storeDB.from('products').select('id,name_en,name_ar,price,stock,category,image_url,is_active,sizes,colors,gallery_urls,video_url,video_urls').eq('is_active',true).order('created_at',{ascending:false});if(error)throw error;products=data||[];const ids=products.map(p=>p.id);variantInventory={};if(ids.length){const inv=await storeDB.from('product_variant_inventory').select('product_id,color,size,quantity').in('product_id',ids);if(inv.error)throw inv.error;(inv.data||[]).forEach(r=>(variantInventory[String(r.product_id)]??=[]).push(r));}renderCategories();renderProducts();$('storeMessage').textContent='';}catch(e){console.error(e);$('products').innerHTML='<p class="store-message">Unable to load the collection. Please refresh the page.</p>';}}
 function cartKey(x){return String(x.id)+'||'+x.color+'||'+x.size;}
 function addToBag(id,color,size){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const stock=availableFor(id,color,size),old=bag.find(x=>cartKey(x)===String(id)+'||'+color+'||'+size);if((old?old.qty:0)+1>stock){alert('Requested quantity is not available');return;}if(old)old.qty++;else bag.push({...p,color,size,qty:1});renderCart();openCart();}
