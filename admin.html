@@ -99,10 +99,13 @@ body{background:#f5f5f5;color:#111}
 <section id="loginScreen" class="login-wrap">
  <div class="login-card">
   <div class="logo">DeYalo<small>ADMIN STUDIO</small></div>
-  <h1>مساحة إدارة المالك</h1><p class="sub">إدارة متجرك من مكان واحد</p>
+  <h1>تسجيل الدخول إلى DeYalo</h1><p class="sub">الموظفون برابط تحقق على الإيميل، والمالك والمدير بكلمة المرور</p>
   <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div>
-  <div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-  <button class="btn" id="loginBtn" style="width:100%" disabled>جارٍ تجهيز الاتصال...</button>
+  <div class="field" id="passwordField" style="display:none"><label>كلمة المرور — للمالك والمدير فقط</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+  <button class="btn" id="staffLoginBtn" style="width:100%;margin-bottom:9px" disabled>دخول الموظفين بالإيميل</button>
+  <button class="btn light" id="privilegedModeBtn" style="width:100%" disabled>دخول المالك / المدير</button>
+  <button class="btn" id="loginBtn" style="width:100%;display:none;margin-top:9px" disabled>تسجيل الدخول بكلمة المرور</button>
+  <button class="btn light" id="backToStaffBtn" style="width:100%;display:none;margin-top:9px">العودة لدخول الموظفين</button>
   <div id="loginMsg" class="message">يتم تحميل النظام...</div>
  </div>
 </section>
@@ -314,8 +317,62 @@ async function boot(){
   btn.onclick=()=>{btn.onclick=null;boot();};
  }
 }
-async function checkSession(){const {data:{user},error}=await db.auth.getUser();if(error)throw error;if(!user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}const {data:access,error:accessError}=await db.rpc('get_my_team_access');if(accessError)throw new Error('تعذر التحقق من صلاحيات الحساب: '+accessError.message);if(!access?.allowed){await db.auth.signOut();notice('loginMsg','هذا الحساب غير مصرح له بدخول لوحة المتجر.','error');return;}currentUser=user;teamAccess=access;$('loginScreen').style.display='none';$('app').style.display='block';$('userEmail').textContent=access.is_owner?'OWNER / CEO':(user.email||'TEAM ACCESS');applyAccessUI();await refreshAll();}
-$('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){notice('loginMsg','اكتب البريد وكلمة المرور.','error');return;}$('loginBtn').disabled=true;$('loginBtn').textContent='جارٍ التحقق...';try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await checkSession();}catch(e){notice('loginMsg','تعذر تسجيل الدخول: '+e.message,'error');}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='تسجيل الدخول';}};
+let loginBusy=false;
+function showLoginMode(mode){
+ const staff=mode==='staff';
+ $('passwordField').style.display=staff?'none':'grid';
+ $('staffLoginBtn').style.display=staff?'block':'none';
+ $('privilegedModeBtn').style.display=staff?'block':'none';
+ $('loginBtn').style.display=staff?'none':'block';
+ $('backToStaffBtn').style.display=staff?'none':'block';
+ if(staff){$('password').value='';notice('loginMsg','أدخل إيميل الموظف المعتمد. سنرسل رابط دخول بدون كلمة مرور.');}
+ else notice('loginMsg','هذا المسار مخصص لحساب المالك والمدير فقط.');
+}
+$('privilegedModeBtn').onclick=()=>showLoginMode('privileged');
+$('backToStaffBtn').onclick=()=>showLoginMode('staff');
+async function checkSession(sourceMode=null){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error)throw error;
+ if(!user){$('loginScreen').style.display='grid';$('app').style.display='none';return;}
+ const {data:access,error:accessError}=await db.rpc('get_my_team_access');
+ if(accessError)throw new Error('تعذر التحقق من صلاحيات الحساب: '+accessError.message);
+ const role=String(access?.role||'').toLowerCase();
+ const isOwner=access?.is_owner===true,isManager=role==='manager';
+ const callbackMode=sourceMode||(new URLSearchParams(location.search).get('login')==='staff'?'staff':(sessionStorage.getItem('deyalo_auth_mode')||'staff'));
+ if(!access?.allowed || (callbackMode==='staff'&&(isOwner||isManager)) || (callbackMode==='privileged'&&!(isOwner||isManager))){
+  await db.auth.signOut();$('app').style.display='none';$('loginScreen').style.display='grid';
+  showLoginMode(callbackMode==='privileged'?'privileged':'staff');
+  notice('loginMsg','فشل تسجيل الدخول. هذا الإيميل غير مسجل ومعتمد لهذا النوع من الدخول.','error');return;
+ }
+ currentUser=user;teamAccess=access;$('loginScreen').style.display='none';$('app').style.display='block';
+ $('userEmail').textContent=isOwner?'OWNER / CEO':(isManager?'MANAGER':(user.email||'TEAM ACCESS'));
+ applyAccessUI();await refreshAll();
+}
+$('staffLoginBtn').onclick=async()=>{
+ const email=$('email').value.trim().toLowerCase();
+ if(!email||!/^\\S+@\\S+\\.\\S+$/.test(email)){notice('loginMsg','اكتب بريدًا إلكترونيًا صحيحًا.','error');return;}
+ if(loginBusy)return;loginBusy=true;$('staffLoginBtn').disabled=true;$('staffLoginBtn').textContent='جارٍ إرسال رابط الدخول...';
+ try{
+  const redirectTo=location.origin+location.pathname+'?login=staff';
+  sessionStorage.setItem('deyalo_auth_mode','staff');
+  const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirectTo}});
+  if(error)throw error;
+  notice('loginMsg','لو الإيميل مسجل ومفعّل في فريق DeYalo، هيوصلك رابط دخول. افتح الرابط من نفس المتصفح.','success');
+ }catch(e){notice('loginMsg','فشل إرسال رابط الدخول. تأكد أن الإيميل مسجل ومفعّل.','error');}
+ finally{loginBusy=false;$('staffLoginBtn').disabled=false;$('staffLoginBtn').textContent='دخول الموظفين بالإيميل';}
+};
+$('loginBtn').onclick=async()=>{
+ const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+ if(!email||!password){notice('loginMsg','اكتب البريد وكلمة المرور.','error');return;}
+ if(loginBusy)return;loginBusy=true;$('loginBtn').disabled=true;$('loginBtn').textContent='جارٍ التحقق...';
+ try{
+  sessionStorage.setItem('deyalo_auth_mode','privileged');
+  const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+  await checkSession('privileged');
+  if(new URLSearchParams(location.search).has('login'))history.replaceState({},document.title,location.pathname);
+ }catch(e){sessionStorage.removeItem('deyalo_auth_mode');notice('loginMsg','فشل تسجيل الدخول. تأكد من بيانات حساب المالك أو المدير.','error');}
+ finally{loginBusy=false;$('loginBtn').disabled=false;$('loginBtn').textContent='تسجيل الدخول بكلمة المرور';}
+};
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 function can(permission){return !!(teamAccess?.is_owner||teamAccess?.permissions?.[permission]===true);}
@@ -515,6 +572,7 @@ window.deleteSiteContent=async id=>{if(!can('site_content.manage'))return alert(
 
 
 
+showLoginMode(new URLSearchParams(location.search).get('login')==='privileged'?'privileged':'staff');
 boot();
 
 const mobileMenuBtn=$('mobileMenuBtn'),sidebarScrim=$('sidebarScrim'),mobileSidebar=document.querySelector('.sidebar');
