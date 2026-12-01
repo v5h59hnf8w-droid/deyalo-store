@@ -93,9 +93,27 @@ body{background:#f5f5f5;color:#111}
 .work-mood.is-busy{background:#111;color:#fff;border-color:#111}.work-mood.is-busy .work-mood-icon{background:#292929;color:#fff}.work-mood.is-busy .work-mood-kicker,.work-mood.is-busy .work-mood-copy p,.work-mood.is-busy .work-mood-count small{color:#c7c7c7}.work-mood.is-calm{background:#f1f1ee}.work-mood.is-calm .work-mood-icon{background:#fff}
 @media(max-width:600px){.work-mood{gap:10px;padding:13px;border-radius:11px}.work-mood-icon{width:37px;height:37px;flex-basis:37px}.work-mood-copy h3{font-size:13px}.work-mood-copy p{font-size:10px}.work-mood-count{font-size:20px;min-width:54px}.work-mood-count small{font-size:9px}}
 
+
+/* DeYalo new-order notification — additive only */
+#deyaloOrderNotice{position:fixed;z-index:99999;left:16px;bottom:16px;width:min(370px,calc(100vw - 32px));display:none;background:#111;color:#fff;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 12px 40px #0003;font-family:inherit;direction:rtl}
+#deyaloOrderNotice.show{display:block;animation:deyaloNoticeIn .25s ease-out}
+#deyaloOrderNotice .deyaloNoticeTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#deyaloOrderNotice .deyaloNoticeTitle{font-weight:800;font-size:14px;letter-spacing:.2px}
+#deyaloOrderNotice .deyaloNoticeTag{font:10px Arial,sans-serif;letter-spacing:1px;color:#bbb}
+#deyaloOrderNotice .deyaloNoticeBody{font-size:12px;line-height:1.9;color:#eee}
+#deyaloOrderNotice .deyaloNoticeActions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#deyaloOrderNotice button{border:1px solid #666;background:#fff;color:#111;border-radius:8px;padding:8px 11px;font:700 11px inherit;cursor:pointer}
+#deyaloOrderNotice button.secondary{background:transparent;color:#fff;border-color:#555}
+@keyframes deyaloNoticeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
 </style>
 </head>
 <body>
+<div id="deyaloOrderNotice" role="status" aria-live="polite">
+ <div class="deyaloNoticeTop"><span class="deyaloNoticeTitle">New Order — DeYalo</span><span class="deyaloNoticeTag">NEW ORDER</span></div>
+ <div class="deyaloNoticeBody" id="deyaloOrderNoticeBody"></div>
+ <div class="deyaloNoticeActions"><button type="button" id="deyaloEnableSound">تفعيل صوت التنبيه</button><button type="button" class="secondary" id="deyaloOpenOrders">عرض الطلبات</button><button type="button" class="secondary" id="deyaloCloseNotice">إغلاق</button></div>
+</div>
 <section id="loginScreen" class="login-wrap">
  <div class="login-card">
   <div class="logo">DeYalo<small>ADMIN STUDIO</small></div>
@@ -377,7 +395,7 @@ async function checkSession(sourceMode=null){
  $('loginScreen').style.display='none';$('app').style.display='block';
  $('userEmail').textContent=access.is_owner?'OWNER / CEO':(access.role==='manager'?'MANAGER':(user.email||'TEAM ACCESS'));
  if(params.has('login'))history.replaceState({},document.title,location.pathname);
- applyAccessUI();await refreshAll();
+ applyAccessUI();await refreshAll();startOrderNotifications();
 }
 $('staffLoginBtn').onclick=async()=>{
  const email=$('email').value.trim().toLowerCase();
@@ -465,6 +483,58 @@ window.toggleShipping=async(id,active)=>{if(!can('shipping.manage'))return alert
 function clearShipping(){['shippingEditId','shippingGovernorate','shippingPrice'].forEach(id=>$(id).value='');$('shippingActive').value='true';}
 
 async function loadProducts(){if(!can('products.view'))return;const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){notice('globalMsg','خطأ تحميل المنتجات: '+error.message,'error');return;}products=data||[];renderProducts();renderLowStockAlerts();}
+// Read-only order watcher. It does not alter Supabase settings, tables, or existing order flows.
+let deyaloOrderWatchTimer=null,deyaloKnownOrderIds=new Set(),deyaloOrderWatchReady=false,deyaloOrderPollBusy=false,deyaloAudioContext=null,deyaloSoundEnabled=false;
+function deyaloOrderId(o){return String(o?.id??'');}
+function deyaloPlayOrderTone(){
+ if(!deyaloSoundEnabled||!deyaloAudioContext)return;
+ try{
+  const ctx=deyaloAudioContext,now=ctx.currentTime;
+  [[880,0],[1174.66,.16],[1567.98,.32]].forEach(([freq,offset])=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+offset);
+   gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(.16,now+offset+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.14);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(now+offset);osc.stop(now+offset+.15);
+  });
+ }catch(e){console.warn('DeYalo order sound unavailable:',e);}
+}
+$('deyaloEnableSound').onclick=async()=>{
+ try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)throw new Error('الصوت غير مدعوم في هذا المتصفح');
+  deyaloAudioContext=deyaloAudioContext||new AudioCtx();if(deyaloAudioContext.state==='suspended')await deyaloAudioContext.resume();
+  deyaloSoundEnabled=true;$('deyaloEnableSound').textContent='الصوت مفعّل ✓';deyaloPlayOrderTone();
+ }catch(e){$('deyaloEnableSound').textContent='تعذر تفعيل الصوت';console.warn(e);}
+};
+$('deyaloCloseNotice').onclick=()=>$('deyaloOrderNotice').classList.remove('show');
+$('deyaloOpenOrders').onclick=()=>{switchView('orders');$('deyaloOrderNotice').classList.remove('show');};
+function showDeYaloNewOrder(o){
+ const orderCode=String(o.id||'').slice(-8)||'—';
+ $('deyaloOrderNoticeBody').innerHTML=`وصل طلب جديد رقم <strong dir="ltr">#${esc(orderCode)}</strong><br>العميل: ${esc(o.customer_name||'غير محدد')}<br>القيمة: <strong>${money(o.subtotal)} ج.م</strong>`;
+ $('deyaloOrderNotice').classList.add('show');deyaloPlayOrderTone();
+}
+async function pollDeYaloOrders(isInitial=false){
+ if(!db||!currentUser||!can('orders.view')||deyaloOrderPollBusy)return;
+ deyaloOrderPollBusy=true;
+ try{
+  const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(50);
+  if(error)throw error;
+  const rows=data||[];
+  if(!deyaloOrderWatchReady||isInitial){rows.forEach(o=>{const id=deyaloOrderId(o);if(id)deyaloKnownOrderIds.add(id);});deyaloOrderWatchReady=true;return;}
+  const fresh=rows.filter(o=>{const id=deyaloOrderId(o);return id&&!deyaloKnownOrderIds.has(id);});
+  rows.forEach(o=>{const id=deyaloOrderId(o);if(id)deyaloKnownOrderIds.add(id);});
+  if(fresh.length){
+   // Keep the existing dashboard data in sync with the same read-only result.
+   orders=rows.concat(orders.filter(old=>!rows.some(o=>deyaloOrderId(o)===deyaloOrderId(old))));
+   renderOrders();renderDashboard();renderCustomers();renderAnalytics();
+   fresh.slice().reverse().forEach(showDeYaloNewOrder);
+  }
+ }catch(e){console.warn('DeYalo new-order check failed:',e?.message||e);}
+ finally{deyaloOrderPollBusy=false;}
+}
+function startOrderNotifications(){
+ if(!can('orders.view')||!currentUser)return;
+ if(deyaloOrderWatchTimer)clearInterval(deyaloOrderWatchTimer);
+ deyaloOrderWatchReady=false;deyaloKnownOrderIds.clear();
+ pollDeYaloOrders(true).then(()=>{if(!deyaloOrderWatchTimer)deyaloOrderWatchTimer=setInterval(()=>{if(document.visibilityState==='visible')pollDeYaloOrders();},12000);});
+}
 async function loadOrders(){if(!can('orders.view'))return;const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(error){orders=[];notice('globalMsg','تعذر تحميل الطلبات: '+error.message,'error');renderOrders();return;}orders=data||[];renderOrders();}
 function statusLabel(s){return ({new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'})[s]||s||'غير محدد';}
 function statusBadge(s){return `<span class="badge ${s==='delivered'?'green':s==='cancelled'?'red':''}">${esc(statusLabel(s))}</span>`;}
