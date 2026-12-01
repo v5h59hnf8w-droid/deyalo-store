@@ -55,6 +55,25 @@ body{background:#f5f5f5;color:#111}
 @media(max-width:950px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-main-grid,.dash-lower-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.dash-welcome{align-items:flex-start}.dash-welcome h2{font-size:20px}.dash-period{font-size:10px;padding:8px}.dash-kpis{gap:8px}.dash-kpi{padding:13px;min-height:115px}.dash-kpi>strong{font-size:20px}.dash-kpi small{font-size:9px}.dash-panel-head{padding:14px}.sales-chart{height:155px}.dash-status-row{grid-template-columns:75px 1fr 22px}.dash-stock-metrics strong{font-size:18px}}
 
+
+/* Mobile navigation: retain the same desktop dashboard, use a real drawer on phones */
+.mobile-menu-btn{display:none;border:1px solid #ddd;background:#fff;color:#111;border-radius:9px;padding:9px 13px;font-size:19px;margin:0 0 10px auto}
+.sidebar-scrim{display:none}
+@media(max-width:700px){
+ .mobile-menu-btn{display:block}
+ .sidebar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(290px,84vw)!important;height:100dvh!important;padding:22px 14px 16px!important;transform:translateX(110%);transition:transform .24s ease;box-shadow:-12px 0 35px #0002;overflow:auto}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .sidebar .logo{font-size:25px!important;text-align:right!important;padding:0 13px 22px!important;border-bottom:1px solid #343434!important}
+ .sidebar .logo small{display:block!important;text-align:right!important}
+ .nav-label{display:block!important}.nav{display:block!important;overflow-y:auto!important;overflow-x:visible!important}
+ .nav button{display:flex!important;width:100%!important;white-space:normal!important;padding:12px 13px!important;margin:3px 0!important;font-size:13px!important;gap:10px!important}
+ .nav button span{width:20px!important}
+ .side-bottom{display:block!important;margin-top:20px}
+ .sidebar-scrim.visible{display:block;position:fixed;inset:0;background:#0007;z-index:9}
+ .main{margin:0!important;padding:16px 12px 40px!important;width:100%!important;max-width:none!important}
+ .topbar{align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
@@ -88,6 +107,7 @@ body{background:#f5f5f5;color:#111}
   <div class="side-bottom"><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div>
  </aside>
  <main class="main">
+  <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">☰</button><div class="sidebar-scrim" id="sidebarScrim"></div>
   <header class="topbar">
    <div><div class="eyebrow">DEYALO / CONTROL CENTER</div><h1 id="pageTitle">نظرة عامة</h1></div>
    <div class="top-actions"><span class="user-pill" id="userEmail">OWNER ACCESS</span><button class="btn small light" id="refreshBtn">تحديث البيانات ↻</button></div>
@@ -351,6 +371,12 @@ $('saveShipping').onclick=async()=>{if(!can('shipping.manage')){notice('shipping
 $('clearShipping').onclick=clearShipping;
 
 boot();
+
+const mobileMenuBtn=$('mobileMenuBtn'),sidebarScrim=$('sidebarScrim'),mobileSidebar=document.querySelector('.sidebar');
+function closeMobileSidebar(){mobileSidebar?.classList.remove('mobile-open');sidebarScrim?.classList.remove('visible');}
+mobileMenuBtn?.addEventListener('click',()=>{mobileSidebar?.classList.toggle('mobile-open');sidebarScrim?.classList.toggle('visible');});
+sidebarScrim?.addEventListener('click',closeMobileSidebar);
+document.querySelectorAll('.sidebar [data-view]').forEach(button=>button.addEventListener('click',closeMobileSidebar));
 </script>
 </body>
 </html>
