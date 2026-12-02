@@ -112,6 +112,21 @@ body{background:#f5f5f5;color:#111}
 /* Product variants editor only */
 .variant-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}.variant-option-card{border:1px solid #e5e5e5;border-radius:10px;padding:13px;background:#fff;min-width:0}.variant-option-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.variant-option-head strong{font:600 12px "DM Sans",sans-serif;direction:ltr}.variant-option-head span,.variant-option-card small{font-size:10px;color:#777}.variant-option-card input{width:100%;border:1px solid #ddd;border-radius:7px;padding:10px;font:12px inherit;outline:none}.variant-option-card input:focus{border-color:#111}.variant-option-card small{display:block;margin-top:7px}.variant-summary{font-size:11px;color:#666;margin-top:12px}.variant-table-wrap{border:1px solid #e5e5e5;border-radius:10px;margin-top:13px;overflow:hidden}.variant-table-title{display:flex;justify-content:space-between;padding:13px 14px;background:#fafafa;border-bottom:1px solid #e5e5e5;font-size:12px}.variant-table-title span{color:#777;font-size:10px}.variant-table{min-width:440px}.variant-table th,.variant-table td{padding:9px 12px}.variant-table input{width:95px;border:1px solid #ddd;border-radius:6px;padding:8px;direction:ltr;text-align:left}.variant-color-dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #ccc;margin-left:7px;vertical-align:middle}
 @media(max-width:700px){.variant-options{grid-template-columns:1fr}.variant-table input{width:75px}}
+
+.color-swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px;margin:12px 0}
+.color-swatch{display:flex;align-items:center;gap:7px;border:1px solid #e2e2e2;background:#fff;padding:8px;border-radius:9px;font-size:11px;color:#222}
+.color-swatch.active{border:2px solid #111;background:#f5f5f5;padding:7px;font-weight:700}
+.color-swatch-dot{width:22px;height:22px;border-radius:50%;border:1px solid #bbb;flex:0 0 auto}
+.custom-color-row{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.custom-color-row input:not([type=color]){min-width:130px;flex:1;border:1px solid var(--line);padding:9px;border-radius:7px}
+.custom-color-row input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:3px}
+.selected-color-list,.size-preset-list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.selected-chip,.size-preset{border:1px solid #ddd;background:#fff;padding:7px 10px;border-radius:20px;font-size:11px;display:inline-flex;align-items:center;gap:7px}
+.selected-chip button{border:0;background:transparent;padding:0;font-size:14px}
+.size-preset.active{background:#111;color:#fff;border-color:#111}
+.variant-option-card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
+.variant-table input{width:90px;padding:8px;border:1px solid #ddd;border-radius:6px}
+@media(max-width:700px){.color-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.custom-color-row{align-items:stretch}.custom-color-row input:not([type=color]){min-width:100px}}
 </style>
 </head>
 <body>
@@ -208,8 +223,22 @@ body{background:#f5f5f5;color:#111}
       <div class="field"><label>التصنيف</label><input id="category" placeholder="Jackets / Trousers"></div>
       <div class="field wide"><label>الخيارات والمتغيرات</label>
        <div id="variantOptions" class="variant-options">
-        <div class="variant-option-card" id="colorOptionCard"><div class="variant-option-head"><strong>Color</strong><span>اللون</span></div><input id="variantColors" placeholder="Black, White, Charcoal" autocomplete="off"><small>افصل بين القيم بفاصلة</small></div>
-        <div class="variant-option-card" id="sizeOptionCard"><div class="variant-option-head"><strong>Size</strong><span>المقاس</span></div><input id="variantSizes" placeholder="S, M, L, XL" autocomplete="off"><small>افصل بين القيم بفاصلة</small></div>
+        <div class="variant-option-card" id="colorOptionCard">
+         <div class="variant-option-head"><strong>Color</strong><span>اختار اللون بالضغط</span></div>
+         <div class="color-swatch-grid" id="colorSwatchGrid" aria-label="اختيار ألوان المنتج"></div>
+         <div class="custom-color-row"><input id="customColorName" placeholder="اسم لون مخصص مثل Olive" autocomplete="off"><input id="customColorHex" type="color" value="#777777" aria-label="اختيار لون مخصص"><button type="button" class="btn light small" id="addCustomColor">إضافة اللون</button></div>
+         <div class="selected-color-list" id="selectedColorList"></div>
+         <input id="variantColors" type="hidden" value="">
+         <small>اضغط على الألوان لإضافتها، واضغط عليها مرة أخرى لإزالتها.</small>
+        </div>
+        <div class="variant-option-card" id="sizeOptionCard">
+         <div class="variant-option-head"><strong>Size</strong><span>اختار المقاسات</span></div>
+         <div class="size-preset-list" id="sizePresetList"></div>
+         <div class="custom-color-row"><input id="customSizeName" placeholder="مقاس مخصص مثل XXL" autocomplete="off"><button type="button" class="btn light small" id="addCustomSize">إضافة المقاس</button></div>
+         <div class="selected-color-list" id="selectedSizeList"></div>
+         <input id="variantSizes" type="hidden" value="">
+         <small>يمكنك اختيار أكثر من مقاس وإضافة مقاس مخصص.</small>
+        </div>
        </div>
        <button type="button" class="btn light small" id="addVariantOption" style="margin-top:10px">＋ Add option</button>
        <div class="variant-summary" id="variantSummary">أضف الألوان والمقاسات لإنشاء المتغيرات تلقائيًا.</div>
@@ -599,13 +628,48 @@ function renderDashboard(){
  $('dashStockUnits').textContent=units;$('dashStockLow').textContent=low;$('dashStockOut').textContent=out;$('dashActiveTrack').style.width=(products.length?active/products.length*100:0)+'%';$('dashActiveHint').textContent=(products.length?Math.round(active/products.length*100):0)+'% من المنتجات نشطة';
 }
 let variantDraftRows=[];
+const COLOR_PRESETS=[
+ ['Black','#111111'],['White','#ffffff'],['Charcoal','#444444'],['Grey','#888888'],
+ ['Navy','#17233b'],['Blue','#2463a6'],['Sky Blue','#87ceeb'],['Beige','#d7c3a3'],
+ ['Cream','#f2eadb'],['Brown','#795548'],['Olive','#667344'],['Green','#28734b'],
+ ['Red','#b83232'],['Burgundy','#641b32'],['Pink','#e8a8b8'],['Purple','#76509a'],
+ ['Yellow','#e4c447'],['Orange','#d97832']
+];
+const SIZE_PRESETS=['XS','S','M','L','XL','XXL','XXXL','28','30','32','34','36','38','40'];
 function splitOptionValues(value){return [...new Set(String(value||'').split(',').map(x=>x.trim()).filter(Boolean))];}
+function setOptionValues(id,values){$(id).value=[...new Set(values)].join(', ');renderVariantEditor();}
+function renderColorPicker(){
+ const chosen=splitOptionValues($('variantColors').value);
+ $('colorSwatchGrid').innerHTML=COLOR_PRESETS.map(([name,hex])=>`<button type="button" class="color-swatch ${chosen.includes(name)?'active':''}" data-color-preset="${esc(name)}"><i class="color-swatch-dot" style="background:${hex}"></i>${esc(name)}</button>`).join('');
+ $('selectedColorList').innerHTML=chosen.map(name=>{const preset=COLOR_PRESETS.find(x=>x[0]===name);return `<span class="selected-chip">${preset?`<i class="color-swatch-dot" style="background:${preset[1]}"></i>`:''}${esc(name)} <button type="button" data-remove-color="${esc(name)}" aria-label="حذف ${esc(name)}">×</button></span>`;}).join('');
+}
+function renderSizePicker(){
+ const chosen=splitOptionValues($('variantSizes').value);
+ $('sizePresetList').innerHTML=SIZE_PRESETS.map(size=>`<button type="button" class="size-preset ${chosen.includes(size)?'active':''}" data-size-preset="${size}">${size}</button>`).join('');
+ $('selectedSizeList').innerHTML=chosen.map(size=>`<span class="selected-chip">${esc(size)} <button type="button" data-remove-size="${esc(size)}" aria-label="حذف ${esc(size)}">×</button></span>`).join('');
+}
 function currentVariantCombos(){const colors=splitOptionValues($('variantColors')?.value),sizes=splitOptionValues($('variantSizes')?.value);return colors.flatMap(color=>sizes.map(size=>({color,size})));}
-function renderVariantEditor(){const oldBody=$('variantRowsEditor');if(oldBody){oldBody.querySelectorAll('[data-variant-index]').forEach(input=>{const combo=currentVariantCombos()[Number(input.dataset.variantIndex)];if(!combo)return;const key=combo.color+'||'+combo.size;const old=variantDraftRows.find(r=>r.color+'||'+r.size===key);if(old)old.quantity=Number(input.value||0);else variantDraftRows.push({...combo,quantity:Number(input.value||0)});});}const colors=splitOptionValues($('variantColors')?.value),sizes=splitOptionValues($('variantSizes')?.value),combos=currentVariantCombos();const box=$('variantTableWrap'),body=$('variantRowsEditor');if(!box||!body)return;const existing=new Map(variantDraftRows.map(r=>[String(r.color)+'||'+String(r.size),r]));$('variantSummary').textContent=colors.length&&sizes.length?`${colors.length} ألوان × ${sizes.length} مقاسات = ${combos.length} متغير`:'أضف الألوان والمقاسات لإنشاء المتغيرات تلقائيًا.';box.style.display=combos.length?'block':'none';$('variantCount').textContent=combos.length+' variants';body.innerHTML=combos.map((v,i)=>{const old=existing.get(v.color+'||'+v.size),qty=old?Number(old.quantity)||0:0;return `<tr><td>${esc(v.color)}</td><td>${esc(v.size)}</td><td><input type="number" min="0" step="1" data-variant-index="${i}" value="${qty}" aria-label="كمية ${esc(v.color)} ${esc(v.size)}"></td></tr>`;}).join('');const stock=$('stock');if(stock){stock.readOnly=combos.length>0;stock.style.background=combos.length?'#f2f2f2':'';if(combos.length)stock.value=[...body.querySelectorAll('input')].reduce((n,x)=>n+Math.max(0,Number(x.value)||0),0);}}
-function readVariantEditor(){const combos=currentVariantCombos();return combos.map((v,i)=>({color:v.color,size:v.size,quantity:Number($('variantRowsEditor').querySelector(`[data-variant-index="${i}"]`)?.value||0)}));}
+function renderVariantEditor(){
+ const oldBody=$('variantRowsEditor');
+ if(oldBody){oldBody.querySelectorAll('[data-color][data-size]').forEach(input=>{const key=input.dataset.color+'||'+input.dataset.size;const old=variantDraftRows.find(r=>String(r.color)+'||'+String(r.size)===key);if(old)old.quantity=Number(input.value||0);else variantDraftRows.push({color:input.dataset.color,size:input.dataset.size,quantity:Number(input.value||0)});});}
+ const colors=splitOptionValues($('variantColors')?.value),sizes=splitOptionValues($('variantSizes')?.value),combos=currentVariantCombos();
+ const box=$('variantTableWrap'),body=$('variantRowsEditor');if(!box||!body)return;
+ const existing=new Map(variantDraftRows.map(r=>[String(r.color)+'||'+String(r.size),r]));
+ $('variantSummary').textContent=colors.length&&sizes.length?`${colors.length} ألوان × ${sizes.length} مقاسات = ${combos.length} متغير`:'اختار لونًا ومقاسًا لإنشاء المتغيرات تلقائيًا.';
+ box.style.display=combos.length?'block':'none';$('variantCount').textContent=combos.length+' variants';
+ body.innerHTML=combos.map(v=>{const old=existing.get(v.color+'||'+v.size),qty=old?Number(old.quantity)||0:0;return `<tr><td>${esc(v.color)}</td><td>${esc(v.size)}</td><td><input type="number" min="0" step="1" data-color="${esc(v.color)}" data-size="${esc(v.size)}" value="${qty}" aria-label="كمية ${esc(v.color)} ${esc(v.size)}"></td></tr>`;}).join('');
+ const stock=$('stock');if(stock){stock.readOnly=combos.length>0;stock.style.background=combos.length?'#f2f2f2':'';if(combos.length)stock.value=[...body.querySelectorAll('input')].reduce((n,x)=>n+Math.max(0,Number(x.value)||0),0);}
+ renderColorPicker();renderSizePicker();
+}
+function readVariantEditor(){return currentVariantCombos().map(v=>({color:v.color,size:v.size,quantity:Number($('variantRowsEditor').querySelector(`[data-color="${CSS.escape(v.color)}"][data-size="${CSS.escape(v.size)}"]`)?.value||0)}));}
 $('variantRowsEditor').addEventListener('input',()=>{const values=readVariantEditor();$('stock').value=values.reduce((n,v)=>n+Math.max(0,v.quantity||0),0);});
-$('variantColors').addEventListener('input',renderVariantEditor);$('variantSizes').addEventListener('input',renderVariantEditor);
-$('addVariantOption').onclick=()=>{const hasColors=splitOptionValues($('variantColors').value).length>0,hasSizes=splitOptionValues($('variantSizes').value).length>0;if(!hasColors){$('variantColors').focus();$('variantColors').placeholder='أضف اللون الأول';}else if(!hasSizes){$('variantSizes').focus();$('variantSizes').placeholder='أضف المقاس الأول';}else{$('variantColors').focus();notice('productMsg','المتاح حاليًا في قاعدة البيانات هو خيارا Color و Size فقط.','');}};
+$('colorSwatchGrid').addEventListener('click',e=>{const b=e.target.closest('[data-color-preset]');if(!b)return;const name=b.dataset.colorPreset,values=splitOptionValues($('variantColors').value);setOptionValues('variantColors',values.includes(name)?values.filter(x=>x!==name):[...values,name]);});
+$('selectedColorList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-color]');if(!b)return;setOptionValues('variantColors',splitOptionValues($('variantColors').value).filter(x=>x!==b.dataset.removeColor));});
+$('addCustomColor').onclick=()=>{const name=$('customColorName').value.trim();if(!name)return notice('productMsg','اكتب اسم اللون المخصص أولًا.','error');const values=splitOptionValues($('variantColors').value);if(!values.includes(name))values.push(name);setOptionValues('variantColors',values);$('customColorName').value='';};
+$('sizePresetList').addEventListener('click',e=>{const b=e.target.closest('[data-size-preset]');if(!b)return;const name=b.dataset.sizePreset,values=splitOptionValues($('variantSizes').value);setOptionValues('variantSizes',values.includes(name)?values.filter(x=>x!==name):[...values,name]);});
+$('selectedSizeList').addEventListener('click',e=>{const b=e.target.closest('[data-remove-size]');if(!b)return;setOptionValues('variantSizes',splitOptionValues($('variantSizes').value).filter(x=>x!==b.dataset.removeSize));});
+$('addCustomSize').onclick=()=>{const name=$('customSizeName').value.trim();if(!name)return notice('productMsg','اكتب المقاس المخصص أولًا.','error');const values=splitOptionValues($('variantSizes').value);if(!values.includes(name))values.push(name);setOptionValues('variantSizes',values);$('customSizeName').value='';};
+$('addVariantOption').onclick=()=>notice('productMsg','خيارات المنتج المتاحة حاليًا: اللون والمقاس.','');
 function renderProducts(){const q=$('productSearch').value.trim().toLowerCase();const list=products.filter(p=>(p.name_en||'').toLowerCase().includes(q)||(p.name_ar||'').toLowerCase().includes(q));$('productsTable').innerHTML=list.map(p=>`<tr><td><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="sub">${esc(p.name_ar||'')}</div></div></div></td><td>${esc(p.category||'—')}</td><td>${money(p.price)} ج.م</td><td>${esc(p.stock)}</td><td>${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td><td><div class="actions-cell">${can('products.edit')?`<button onclick="editProduct('${esc(p.id)}')">تعديل</button>`:''}${can('products.delete')?`<button onclick="deleteProduct('${esc(p.id)}')">حذف</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات مطابقة.</td></tr>';}
 function clearProduct(){['productId','nameEn','nameAr','price','stock','category','imageUrl','variantColors','variantSizes'].forEach(id=>$(id).value='');$('isActive').value='true';$('productFormTitle').textContent='إضافة منتج جديد';$('saveProduct').textContent='حفظ المنتج';variantDraftRows=[];renderVariantEditor();}
 $('clearProduct').onclick=clearProduct;
@@ -714,6 +778,7 @@ window.deleteSiteContent=async id=>{if(!can('site_content.manage'))return alert(
 
 
 
+renderVariantEditor();
 showLoginMode(new URLSearchParams(location.search).get('login')==='privileged'?'privileged':'staff');
 boot();
 
