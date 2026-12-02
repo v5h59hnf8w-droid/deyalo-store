@@ -403,7 +403,32 @@ async function loadManagedSiteContent(){
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escapeAttr(v){return escapeHtml(v);}
 
-async function loadStoreProducts(){$('products').innerHTML='<p class="store-message">Loading collection...</p>';try{const {data,error}=await storeDB.from('products').select('id,name_en,name_ar,price,stock,category,image_url,is_active,sizes,colors,gallery_urls,video_url,video_urls').eq('is_active',true).order('created_at',{ascending:false});if(error)throw error;products=data||[];const ids=products.map(p=>p.id);variantInventory={};if(ids.length){const inv=await storeDB.from('product_variant_inventory').select('product_id,color,size,quantity').in('product_id',ids);if(inv.error)throw inv.error;(inv.data||[]).forEach(r=>(variantInventory[String(r.product_id)]??=[]).push(r));}renderCategories();renderProducts();$('storeMessage').textContent='';}catch(e){console.error(e);$('products').innerHTML='<p class="store-message">Unable to load the collection. Please refresh the page.</p>';}}
+async function loadStoreProducts(){
+ $('products').innerHTML='<p class="store-message">Loading collection...</p>';
+ try{
+  // Load product records independently so an inventory-read issue cannot hide the catalog.
+  const {data,error}=await storeDB.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+  if(error)throw error;
+  products=data||[];
+  variantInventory={};
+  renderCategories();
+  renderProducts();
+  $('storeMessage').textContent='';
+  const ids=products.map(p=>p.id).filter(Boolean);
+  if(ids.length){
+   const inv=await storeDB.from('product_variant_inventory').select('product_id,color,size,quantity').in('product_id',ids);
+   if(inv.error){
+    console.warn('Product catalog loaded, but variant inventory could not be loaded:',inv.error.message);
+    $('storeMessage').textContent='المنتجات ظاهرة، لكن بيانات المقاسات والمخزون غير متاحة حاليًا.';
+   }else{
+    (inv.data||[]).forEach(r=>(variantInventory[String(r.product_id)]??=[]).push(r));
+   }
+  }
+ }catch(e){
+  console.error('Unable to load DeYalo products:',e);
+  $('products').innerHTML='<p class="store-message">تعذر تحميل المنتجات. راجع صلاحية القراءة العامة لجدول products ورسالة الخطأ في Console.</p>';
+ }
+}
 function cartKey(x){return String(x.id)+'||'+x.color+'||'+x.size;}
 function addToBag(id,color,size){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const stock=availableFor(id,color,size),old=bag.find(x=>cartKey(x)===String(id)+'||'+color+'||'+size);if((old?old.qty:0)+1>stock){alert('Requested quantity is not available');return;}if(old)old.qty++;else bag.push({...p,color,size,qty:1});renderCart();openCart();}
 function renderCart(){$('count').textContent=bag.reduce((s,x)=>s+x.qty,0);$('cartitems').innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${escapeHTML(x.image_url||'')}" alt=""><div><h4>${escapeHTML(currentLang==='ar'?(x.name_ar||x.name_en):x.name_en)}</h4><p>${escapeHTML(x.color)} / ${escapeHTML(x.size)}</p><p>${money(x.price)}</p><div class="qty"><button onclick="changeQty('${escapeHTML(cartKey(x))}',-1)">−</button>${x.qty}<button onclick="changeQty('${escapeHTML(cartKey(x))}',1)">+</button></div></div></div>`).join(''):`<div class="empty">${currentLang==='ar'?arLabels.empty:'Your bag is waiting for something considered.'}</div>`;const subtotal=bag.reduce((s,x)=>s+Number(x.price)*x.qty,0);$('cartbottom').innerHTML=bag.length?`<div class="total"><span>${currentLang==='ar'?arLabels.total:'Subtotal'}</span><strong>${money(subtotal)}</strong></div><button class="checkout" onclick="openCheckout()">${currentLang==='ar'?arLabels.checkout:'Proceed to checkout'}</button>`:'';}
