@@ -601,7 +601,32 @@ function renderDashboard(){
 let variantDraftRows=[];
 function splitOptionValues(value){return [...new Set(String(value||'').split(',').map(x=>x.trim()).filter(Boolean))];}
 function currentVariantCombos(){const colors=splitOptionValues($('variantColors')?.value),sizes=splitOptionValues($('variantSizes')?.value);return colors.flatMap(color=>sizes.map(size=>({color,size})));}
-function renderVariantEditor(){const oldBody=$('variantRowsEditor');if(oldBody){oldBody.querySelectorAll('[data-variant-index]').forEach(input=>{const combo=currentVariantCombos()[Number(input.dataset.variantIndex)];if(!combo)return;const key=combo.color+'||'+combo.size;const old=variantDraftRows.find(r=>r.color+'||'+r.size===key);if(old)old.quantity=Number(input.value||0);else variantDraftRows.push({...combo,quantity:Number(input.value||0)});});}const colors=splitOptionValues($('variantColors')?.value),sizes=splitOptionValues($('variantSizes')?.value),combos=currentVariantCombos();const box=$('variantTableWrap'),body=$('variantRowsEditor');if(!box||!body)return;const existing=new Map(variantDraftRows.map(r=>[String(r.color)+'||'+String(r.size),r]));$('variantSummary').textContent=colors.length&&sizes.length?`${colors.length} ألوان × ${sizes.length} مقاسات = ${combos.length} متغير`:'أضف الألوان والمقاسات لإنشاء المتغيرات تلقائيًا.';box.style.display=combos.length?'block':'none';$('variantCount').textContent=combos.length+' variants';body.innerHTML=combos.map((v,i)=>{const old=existing.get(v.color+'||'+v.size),qty=old?Number(old.quantity)||0:0;return `<tr><td>${esc(v.color)}</td><td>${esc(v.size)}</td><td><input type="number" min="0" step="1" data-variant-index="${i}" value="${qty}" aria-label="كمية ${esc(v.color)} ${esc(v.size)}"></td></tr>`;}).join('');const stock=$('stock');if(stock){stock.readOnly=combos.length>0;stock.style.background=combos.length?'#f2f2f2':'';if(combos.length)stock.value=[...body.querySelectorAll('input')].reduce((n,x)=>n+Math.max(0,Number(x.value)||0),0);}}
+function renderVariantEditor(){
+ const body=$('variantRowsEditor');
+ if(!body)return;
+ body.querySelectorAll('tr[data-color][data-size]').forEach(tr=>{
+   const input=tr.querySelector('input[data-variant-index]');
+   if(!input)return;
+   const color=tr.dataset.color,size=tr.dataset.size,key=color+'||'+size;
+   const old=variantDraftRows.find(r=>String(r.color)+'||'+String(r.size)===key);
+   if(old)old.quantity=Number(input.value||0);
+   else variantDraftRows.push({color,size,quantity:Number(input.value||0)});
+ });
+ const colors=splitOptionValues($('variantColors')?.value),
+       sizes=splitOptionValues($('variantSizes')?.value),
+       combos=currentVariantCombos(),box=$('variantTableWrap');
+ if(!box)return;
+ const existing=new Map(variantDraftRows.map(r=>[String(r.color)+'||'+String(r.size),r]));
+ $('variantSummary').textContent=colors.length&&sizes.length?`${colors.length} ألوان × ${sizes.length} مقاسات = ${combos.length} متغير`:'أضف الألوان والمقاسات لإنشاء المتغيرات تلقائيًا.';
+ box.style.display=combos.length?'block':'none';
+ $('variantCount').textContent=combos.length+' variants';
+ body.innerHTML=combos.map((v,i)=>{
+   const old=existing.get(v.color+'||'+v.size),qty=old?Number(old.quantity)||0:0;
+   return `<tr data-color="${esc(v.color)}" data-size="${esc(v.size)}"><td>${esc(v.color)}</td><td>${esc(v.size)}</td><td><input type="number" min="0" step="1" data-variant-index="${i}" value="${qty}" aria-label="كمية ${esc(v.color)} ${esc(v.size)}"></td></tr>`;
+ }).join('');
+ const stock=$('stock');
+ if(stock){stock.readOnly=combos.length>0;stock.style.background=combos.length?'#f2f2f2':'';if(combos.length)stock.value=[...body.querySelectorAll('input')].reduce((n,x)=>n+Math.max(0,Number(x.value)||0),0);}
+}
 function readVariantEditor(){const combos=currentVariantCombos();return combos.map((v,i)=>({color:v.color,size:v.size,quantity:Number($('variantRowsEditor').querySelector(`[data-variant-index="${i}"]`)?.value||0)}));}
 $('variantRowsEditor').addEventListener('input',()=>{const values=readVariantEditor();$('stock').value=values.reduce((n,v)=>n+Math.max(0,v.quantity||0),0);});
 $('variantColors').addEventListener('input',renderVariantEditor);$('variantSizes').addEventListener('input',renderVariantEditor);
