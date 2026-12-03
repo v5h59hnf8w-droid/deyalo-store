@@ -23,6 +23,13 @@ footer{background:#000;color:#fff;padding:55px 6vw 28px}.footgrid{display:grid;g
 .product-detail{position:fixed;inset:0;background:#fff;z-index:20;display:none;overflow:auto}.product-detail.open{display:block}.detail-top{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--line)}.detail-back{border:0;background:none;font-size:13px}.detail-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;padding:40px 7vw;max-width:1400px;margin:auto}.detail-image{width:100%;background:var(--soft);display:block;aspect-ratio:4/5;object-fit:cover}.detail-info{padding-top:20px}.detail-info h2{font:clamp(30px,5vw,48px) Georgia,serif;font-weight:400}.detail-price{font-size:17px;margin:22px 0}.detail-description{font:15px/1.8 Georgia,serif;color:var(--muted)}#colorLabel,#sizeLabel{font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:25px 0 12px}.detail-colors{display:flex;gap:13px;flex-wrap:wrap;margin:12px 0 25px}.detail-color{width:34px;height:34px;padding:3px;border:1px solid transparent;border-radius:50%;background:transparent}.detail-color.selected{border-color:#000}.color-chip{width:25px;height:25px;border-radius:50%;border:1px solid #ddd;display:block}.detail-sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin:14px 0 22px;max-width:430px}.detail-size{min-height:44px;border:1px solid var(--line);background:#fff;padding:11px 8px;font-size:12px}.detail-size.selected{background:#000;color:#fff;border-color:#000}.detail-size:disabled{opacity:.3;text-decoration:line-through}.variant-note,.detail-stock{font-size:11px;color:var(--muted);margin:10px 0}.detail-add{width:100%;padding:18px;background:#000;color:#fff;border:0;letter-spacing:.15em}.detail-add:disabled{opacity:.4}.detail-gallery{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.detail-gallery img{width:75px;height:90px;object-fit:cover;cursor:pointer}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;display:none}.overlay.open{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;padding:28px;overflow:auto}.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font:30px Georgia,serif;font-weight:400;margin:0}.close{border:0;background:none;font-size:24px}.cartline{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}.cartline img{width:84px;height:110px;object-fit:cover}.cartline h4{font:16px Georgia,serif;margin:4px 0 8px}.cartline p{font-size:12px;color:var(--muted)}.qty{display:flex;gap:12px;align-items:center;margin-top:12px}.qty button{background:none;border:1px solid var(--line);padding:4px 9px}.total{display:flex;justify-content:space-between;margin:25px 0;font-size:13px}.checkout{width:100%;padding:17px;background:#000;color:#fff;border:0;font-size:10px;letter-spacing:.2em}.empty{padding:45px 0;color:var(--muted);font:16px Georgia,serif}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{background:#fff;width:min(650px,100%);max-height:92vh;overflow:auto;padding:28px}.modalbox h2{font:32px Georgia,serif;font-weight:400;margin:0 0 10px}.modalbox p{font:13px/1.7 Georgia,serif;color:var(--muted)}.checkout-form{display:grid;gap:13px;margin-top:18px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkout-field{display:grid;gap:7px}.checkout-field label{font-size:10px;letter-spacing:.1em;color:#666}.checkout-field input,.checkout-field select,.checkout-field textarea{width:100%;padding:13px;border:1px solid var(--line);background:#fff;color:#111;font:13px Arial;border-radius:0}.checkout-field textarea{min-height:75px;resize:vertical}.checkout-summary{background:#f3f3f3;padding:15px;margin-top:5px}.checkout-summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13px}.checkout-summary-row.final{border-top:1px solid #ddd;margin-top:8px;padding-top:12px;font-weight:bold;font-size:15px}.payment-choice{border:1px solid var(--line);padding:14px;display:flex;align-items:center;gap:10px;font-size:13px}.checkout-submit{width:100%;padding:17px;background:#000;color:#fff;border:0;font-size:10px;letter-spacing:.15em}.checkout-submit:disabled{opacity:.55}.checkout-error{color:#a22;font-size:12px}.notice{font-size:10px!important;background:#f3f3f3;padding:12px}
+.order-success-box{width:min(520px,100%);background:#fff;padding:34px 28px;text-align:center}
+.order-success-mark{width:54px;height:54px;border:1px solid #171715;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;font-size:24px}
+.order-success-box h2{font:34px Georgia,serif;font-weight:400;margin:0 0 12px}
+.order-success-box p{font:14px/1.8 Georgia,serif;color:#777;margin:8px 0}
+.order-success-number{font-size:12px;letter-spacing:.08em;background:#f5f4f1;padding:14px;margin:20px 0;overflow-wrap:anywhere}
+.order-success-total{font-size:15px;margin:12px 0 24px}
+.order-success-close{width:100%;border:0;background:#171715;color:#fff;padding:16px;font-size:10px;letter-spacing:.18em}
 body[dir=rtl]{font-family:Tahoma,Arial,sans-serif}body[dir=rtl] .hero-copy,body[dir=rtl] .section-head,body[dir=rtl] .manifesto,body[dir=rtl] footer{text-align:right}body[dir=rtl] .drawer{right:auto;left:0;text-align:right}body[dir=rtl] .drawer-top,body[dir=rtl] .cartline,body[dir=rtl] .total,body[dir=rtl] .footgrid{direction:rtl}body[dir=rtl] .announcement{letter-spacing:0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:60px 5vw}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools input{grid-column:1/-1}}
 @media(max-width:720px){header{height:66px;padding:0 5vw}.brand{font-size:23px}header>nav{display:none}.menu-btn{display:inline-block}.actions{gap:7px}.hero{min-height:570px}.hero-copy{padding:0 7vw 65px}.section-head{align-items:start;gap:15px;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.copyright{gap:10px;flex-direction:column}.detail-layout{grid-template-columns:1fr;padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}.detail-sizes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
@@ -375,12 +382,14 @@ body.menu-open{overflow:hidden}
  </div>
 </section></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
+<div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-box"><div class="order-success-mark" aria-hidden="true">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><button class="order-success-close" type="button" onclick="closeOrderSuccess()">CONTINUE SHOPPING</button></div></div>
 <div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-grid"><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>AREA / المنطقة</label><select id="shippingArea" required disabled><option value="">Choose area</option></select></div></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
 <script>
 const STORE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const STORE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 const storeDB=window.supabase.createClient(STORE_URL,STORE_KEY);
-let products=[],bag=[],currentLang='en',selectedSize='',selectedColor='',activeShippingAreas=[],variantInventory={},productHistoryActive=false,checkoutRequestId=null,checkoutRequestFingerprint='';
+let products=[],bag=[],currentLang='en',selectedSize='',selectedColor='',activeShippingAreas=[],variantInventory={},productHistoryActive=false,checkoutRequestId=null,checkoutRequestFingerprint='',cartReady=false;
+const CART_STORAGE_KEY='deyalo_guest_cart_v1';
 const $=id=>document.getElementById(id),money=n=>'EGP '+Number(n||0).toLocaleString('en-US');
 const arLabels={announcement:'توصيل لجميع محافظات مصر — الدفع عند الاستلام',heroEyebrow:'ديالو — المجموعة ٠١',heroTitle:'فنّ البساطة.',heroText:'قطع أساسية مدروسة. قصّات راقية. أناقة هادئة تعبّر عن الثقة.',heroButton:'اكتشف المجموعة',collectionEyebrow:'قطع مختارة',collectionTitle:'المجموعة',collectionSub:'دراسة في التصميم والخامة وأناقة الحياة اليومية.',storyEyebrow:'فلسفتنا',storyTitle:'الفخامة ليست فيما تستعرضه، بل فيما تختاره.',storyText:'تصميم مقصود. قطع تصبح جزءاً من يومك.',bag:'حقيبة التسوق',empty:'حقيبتك بانتظار اختيارك.',total:'الإجمالي',checkout:'إتمام الطلب'};
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -504,7 +513,7 @@ window.addEventListener('popstate',()=>{if($('productDetail').classList.contains
 
 async function loadManagedSiteContent(){
  try{
-  const {data,error}=await db.from('site_content').select('*').eq('is_active',true).order('display_order',{ascending:true});
+  const {data,error}=await storeDB.from('site_content').select('*').eq('is_active',true).order('display_order',{ascending:true});
   if(error)throw error;
   const slots={'hero':$('siteSlot-hero'),'after-hero':$('siteSlot-after-hero'),'before-story':$('siteSlot-before-story'),'before-footer':$('siteSlot-before-footer')};
   Object.values(slots).forEach(el=>{if(el)el.innerHTML='';});const defaultHero=document.querySelector('.hero');if(defaultHero)defaultHero.style.display='';
@@ -544,7 +553,11 @@ async function loadStoreProducts(){
     $('storeMessage').textContent='المنتجات ظاهرة، لكن بيانات المقاسات والمخزون غير متاحة حاليًا.';
    }else{
     (inv.data||[]).forEach(r=>(variantInventory[String(r.product_id)]??=[]).push(r));
+    restoreSavedCart();
    }
+  }else{
+   cartReady=true;
+   restoreSavedCart();
   }
  }catch(e){
   console.error('Unable to load DeYalo products:',e);
@@ -552,8 +565,29 @@ async function loadStoreProducts(){
  }
 }
 function cartKey(x){return String(x.id)+'||'+x.color+'||'+x.size;}
+function saveCart(){
+ if(!cartReady)return;
+ try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(bag.map(x=>({id:String(x.id),color:String(x.color||''),size:String(x.size||''),qty:Number(x.qty)||1}))));}
+ catch(e){console.warn('DeYalo cart could not be saved on this device:',e);}
+}
+function restoreSavedCart(){
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||'[]');if(!Array.isArray(saved))saved=[];}
+ catch(e){saved=[];}
+ bag=[];
+ saved.forEach(item=>{
+  const product=products.find(p=>String(p.id)===String(item.id));
+  if(!product)return;
+  const color=String(item.color||''),size=String(item.size||''),stock=availableFor(product.id,color,size);
+  const qty=Math.max(0,Math.min(Math.floor(Number(item.qty)||0),stock));
+  if(qty>0){const existing=bag.find(x=>cartKey(x)===String(product.id)+'||'+color+'||'+size);if(existing)existing.qty=Math.min(stock,existing.qty+qty);else bag.push({...product,color,size,qty});}
+ });
+ cartReady=true;
+ saveCart();
+ renderCart();
+}
 function addToBag(id,color,size){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const stock=availableFor(id,color,size),old=bag.find(x=>cartKey(x)===String(id)+'||'+color+'||'+size);if((old?old.qty:0)+1>stock){alert('Requested quantity is not available');return;}if(old)old.qty++;else bag.push({...p,color,size,qty:1});renderCart();openCart();}
-function renderCart(){$('count').textContent=bag.reduce((s,x)=>s+x.qty,0);$('cartitems').innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${escapeHTML(x.image_url||'')}" alt=""><div><h4>${escapeHTML(currentLang==='ar'?(x.name_ar||x.name_en):x.name_en)}</h4><p>${escapeHTML(x.color)} / ${escapeHTML(x.size)}</p><p>${money(x.price)}</p><div class="qty"><button onclick="changeQty('${escapeHTML(cartKey(x))}',-1)">−</button>${x.qty}<button onclick="changeQty('${escapeHTML(cartKey(x))}',1)">+</button></div></div></div>`).join(''):`<div class="empty">${currentLang==='ar'?arLabels.empty:'Your bag is waiting for something considered.'}</div>`;const subtotal=bag.reduce((s,x)=>s+Number(x.price)*x.qty,0);$('cartbottom').innerHTML=bag.length?`<div class="total"><span>${currentLang==='ar'?arLabels.total:'Subtotal'}</span><strong>${money(subtotal)}</strong></div><button class="checkout" onclick="openCheckout()">${currentLang==='ar'?arLabels.checkout:'Proceed to checkout'}</button>`:'';}
+function renderCart(){saveCart();$('count').textContent=bag.reduce((s,x)=>s+x.qty,0);$('cartitems').innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${escapeHTML(x.image_url||'')}" alt=""><div><h4>${escapeHTML(currentLang==='ar'?(x.name_ar||x.name_en):x.name_en)}</h4><p>${escapeHTML(x.color)} / ${escapeHTML(x.size)}</p><p>${money(x.price)}</p><div class="qty"><button onclick="changeQty('${escapeHTML(cartKey(x))}',-1)">−</button>${x.qty}<button onclick="changeQty('${escapeHTML(cartKey(x))}',1)">+</button></div></div></div>`).join(''):`<div class="empty">${currentLang==='ar'?arLabels.empty:'Your bag is waiting for something considered.'}</div>`;const subtotal=bag.reduce((s,x)=>s+Number(x.price)*x.qty,0);$('cartbottom').innerHTML=bag.length?`<div class="total"><span>${currentLang==='ar'?arLabels.total:'Subtotal'}</span><strong>${money(subtotal)}</strong></div><button class="checkout" onclick="openCheckout()">${currentLang==='ar'?arLabels.checkout:'Proceed to checkout'}</button>`:'';}
 function changeQty(key,amount){const x=bag.find(p=>cartKey(p)===key);if(!x)return;const n=x.qty+amount;if(n>availableFor(x.id,x.color,x.size)){alert('Not enough stock available');return;}x.qty=n;if(n<=0)bag=bag.filter(p=>cartKey(p)!==key);renderCart();}
 function openCart(){$('cart').classList.add('open')}function closeCart(){$('cart').classList.remove('open')}
 function selectedShipping(){return activeShippingAreas.find(x=>String(x.id)===$('shippingArea').value)||null;}
@@ -592,6 +626,7 @@ async function loadCheckoutAreas(){
 }
 async function openCheckout(){if(!bag.length)return;closeCart();$('checkoutModal').classList.add('open');$('checkoutError').textContent='';$('checkoutSubmit').disabled=true;try{await loadCheckoutAreas();renderCheckoutSummary();}catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات والمناطق وأسعار الشحن: '+(e.message||e);console.error(e);}}
 function closeCheckout(){$('checkoutModal').classList.remove('open');}
+function closeOrderSuccess(){$('orderSuccessModal').classList.remove('open');}
 async function submitOrder(event){
  event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;
  const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة والمنطقة أولاً.';return;}
@@ -619,8 +654,9 @@ async function submitOrder(event){
   });
   if(error)throw error;
   checkoutRequestId=null;checkoutRequestFingerprint='';bag=[];renderCart();form.reset();closeCheckout();loadStoreProducts();
-  const confirmedTotal=order&&order.total!=null?' — الإجمالي: '+money(order.total):'';
-  alert('تم استلام طلبك بنجاح. رقم الطلب: '+order.id+confirmedTotal+' — سنتواصل معك لتأكيده.');
+  $('successOrderNumber').textContent='ORDER REFERENCE: '+String(order?.id||'Received');
+  $('successOrderTotal').textContent=order&&order.total!=null?'الإجمالي: '+money(order.total):'تم تسجيل طلبك بنجاح.';
+  $('orderSuccessModal').classList.add('open');
  }catch(e){
   console.error(e);
   $('checkoutError').textContent='تعذر تسجيل الطلب: '+(e.message||e.details||e.hint||'خطأ غير معروف')+' — لم يتم تأكيد الطلب أو خصم المخزون.';
@@ -630,7 +666,7 @@ async function submitOrder(event){
  }
 }
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeOrderSuccess();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 loadManagedSiteContent();loadStoreProducts();renderCart();
 </script>
 </body>
