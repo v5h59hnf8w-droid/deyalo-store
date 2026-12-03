@@ -130,6 +130,26 @@ body{background:#f5f5f5;color:#111}
 .variant-option-card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
 .variant-table input{width:90px;padding:8px;border:1px solid #ddd;border-radius:6px}
 @media(max-width:700px){.color-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.custom-color-row{align-items:stretch}.custom-color-row input:not([type=color]){min-width:100px}}
+
+/* DeYalo Admin — Shopify-inspired usability refinement (visual-only, additive) */
+:root{--bg:#f5f5f1;--panel:#fff;--ink:#20211e;--muted:#77786f;--line:#e5e5de;--dark:#171815;--gold:#b6a078;--green:#426d51;--red:#a94d42;--shadow:0 1px 2px rgba(20,20,16,.045),0 4px 14px rgba(20,20,16,.025)}
+.sidebar{box-shadow:1px 0 0 rgba(255,255,255,.035)}
+.sidebar .logo{letter-spacing:.11em}
+.nav button{min-height:40px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.nav button.active{box-shadow:inset -3px 0 0 var(--gold);background:#30322c;color:#fff}
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:8;background:rgba(245,245,241,.94);backdrop-filter:blur(12px);padding-top:10px}
+.panel,.stat,.dash-panel{border-radius:10px}
+.panel-head{min-height:56px}
+.btn,.actions-cell button,.toolbar input,.toolbar select,.field input,.field select,.field textarea{transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:focus-visible,.nav button:focus-visible,.actions-cell button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.table-wrap table tbody tr{transition:background .12s ease}
+.badge{border-radius:999px}
+.product-cell .thumb{border-radius:7px}
+@media(max-width:900px){.main{padding:22px 18px 42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.main{padding:16px 12px 32px}.topbar{top:0;padding:9px 0 13px}.topbar h1{font-size:20px}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:22px}.panel-head{padding:13px}.panel-body{padding:13px}.toolbar{width:100%}.toolbar input,.toolbar select{min-width:0;flex:1;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -512,9 +532,9 @@ function stockAlertColor(quantity){
  return `rgb(${Math.round(255-8*t)},${Math.round(145*(1-t))},0)`;
 }
 function renderLowStockAlerts(){
- const table=$('lowStockTable'),count=$('lowStockCount');if(!table)return;
- if(!(can('inventory.view')||can('products.view'))){table.innerHTML='<div class="stock-empty">ليس لديك صلاحية عرض المخزون.</div>';if(count)count.textContent='—';return;}
- const low=inventoryRows.filter(x=>Number(x.quantity)<=20).sort((a,b)=>Number(a.quantity)-Number(b.quantity));if(count)count.textContent=String(low.length);
+ const table=$('lowStockTable');if(!table)return;
+ if(!(can('inventory.view')||can('products.view'))){table.innerHTML='<div class="stock-empty">ليس لديك صلاحية عرض المخزون.</div>';return;}
+ const low=inventoryRows.filter(x=>Number(x.quantity)<=20).sort((a,b)=>Number(a.quantity)-Number(b.quantity));
  if(!low.length){table.innerHTML='<div class="stock-empty">لا توجد تنبيهات حاليًا — المخزون أعلى من 20 قطعة.</div>';return;}
  table.innerHTML=low.map(item=>{const product=products.find(p=>String(p.id)===String(item.product_id));const qty=Math.max(0,Number(item.quantity)||0);const state=qty<=0?'نفد المخزون':qty<=5?'حرج جدًا':qty<=10?'منخفض جدًا':'مخزون منخفض';return `<article class="stock-item"><div class="stock-item-main"><div class="stock-item-name">${esc(product?(product.name_ar||product.name_en||'منتج'):'منتج')}</div><div class="stock-item-meta">اللون: ${esc(item.color||'—')} · المقاس: ${esc(item.size||'—')}</div></div><div class="stock-item-side"><span class="stock-level" style="background:${stockAlertColor(qty)}"><span class="stock-level-dot"></span>${qty}</span><span class="badge ${qty<=5?'red':''}">${state}</span></div></article>`;}).join('');
 }
