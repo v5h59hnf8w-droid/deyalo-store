@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <title>DeYalo — The Art of Everyday Elegance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -30,6 +31,14 @@ footer{background:#000;color:#fff;padding:55px 6vw 28px}.footgrid{display:grid;g
 .order-success-number{font-size:12px;letter-spacing:.08em;background:#f5f4f1;padding:14px;margin:20px 0;overflow-wrap:anywhere}
 .order-success-total{font-size:15px;margin:12px 0 24px}
 .order-success-close{width:100%;border:0;background:#171715;color:#fff;padding:16px;font-size:10px;letter-spacing:.18em}
+.order-tracking-link{display:grid;gap:10px;margin:20px 0}.order-tracking-link[hidden]{display:none}
+.order-tracking-link a,.order-tracking-link button{display:block;width:100%;padding:15px 12px;text-align:center;text-decoration:none;font-size:10px;letter-spacing:.12em;border:1px solid #171715;background:#fff;color:#171715}
+.order-tracking-link a.whatsapp-track{background:#171715;color:#fff}
+.tracking-box{width:min(520px,100%);background:#fff;padding:30px 24px;max-height:90vh;overflow:auto}
+.tracking-box h2{font:32px Georgia,serif;font-weight:400;margin:0 0 12px}
+.tracking-result{margin:20px 0;padding:18px;background:#f5f4f1;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+.tracking-close{width:100%;padding:15px;background:#171715;color:#fff;border:0;font-size:10px;letter-spacing:.15em}
+
 body[dir=rtl]{font-family:Tahoma,Arial,sans-serif}body[dir=rtl] .hero-copy,body[dir=rtl] .section-head,body[dir=rtl] .manifesto,body[dir=rtl] footer{text-align:right}body[dir=rtl] .drawer{right:auto;left:0;text-align:right}body[dir=rtl] .drawer-top,body[dir=rtl] .cartline,body[dir=rtl] .total,body[dir=rtl] .footgrid{direction:rtl}body[dir=rtl] .announcement{letter-spacing:0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:60px 5vw}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools input{grid-column:1/-1}}
 @media(max-width:720px){header{height:66px;padding:0 5vw}.brand{font-size:23px}header>nav{display:none}.menu-btn{display:inline-block}.actions{gap:7px}.hero{min-height:570px}.hero-copy{padding:0 7vw 65px}.section-head{align-items:start;gap:15px;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.copyright{gap:10px;flex-direction:column}.detail-layout{grid-template-columns:1fr;padding:20px 5vw;gap:10px}.detail-info{padding-top:5px}.detail-sizes{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
@@ -382,13 +391,14 @@ body.menu-open{overflow:hidden}
  </div>
 </section></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
-<div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-box"><div class="order-success-mark" aria-hidden="true">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><button class="order-success-close" type="button" onclick="closeOrderSuccess()">CONTINUE SHOPPING</button></div></div>
+<div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-box"><div class="order-success-mark" aria-hidden="true">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><div class="order-tracking-link" id="successTrackingActions" hidden><a id="successTrackingLink" href="#">TRACK YOUR ORDER</a><a id="successWhatsAppLink" class="whatsapp-track" href="#" target="_blank" rel="noopener noreferrer">SHARE TRACKING ON WHATSAPP</a><button type="button" onclick="copyTrackingLink()">COPY PRIVATE TRACKING LINK</button></div><button class="order-success-close" type="button" onclick="closeOrderSuccess()">CONTINUE SHOPPING</button></div></div>
+<div class="modal" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle"><div class="tracking-box"><div class="eyebrow">DEYALO — ORDER TRACKING</div><h2 id="trackingTitle">Order status</h2><div class="tracking-result" id="trackingResult" role="status" aria-live="polite">Loading your order…</div><button class="tracking-close" type="button" onclick="closeTrackingModal()">CLOSE</button></div></div>
 <div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-grid"><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>AREA / المنطقة</label><select id="shippingArea" required disabled><option value="">Choose area</option></select></div></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
 <script>
 const STORE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const STORE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 const storeDB=window.supabase.createClient(STORE_URL,STORE_KEY);
-let products=[],bag=[],currentLang='en',selectedSize='',selectedColor='',activeShippingAreas=[],variantInventory={},productHistoryActive=false,checkoutRequestId=null,checkoutRequestFingerprint='',cartReady=false;
+let products=[],bag=[],currentLang='en',selectedSize='',selectedColor='',activeShippingAreas=[],variantInventory={},productHistoryActive=false,checkoutRequestId=null,checkoutRequestFingerprint='',cartReady=false,currentTrackingUrl='';
 const CART_STORAGE_KEY='deyalo_guest_cart_v1';
 const $=id=>document.getElementById(id),money=n=>'EGP '+Number(n||0).toLocaleString('en-US');
 const arLabels={announcement:'توصيل لجميع محافظات مصر — الدفع عند الاستلام',heroEyebrow:'ديالو — المجموعة ٠١',heroTitle:'فنّ البساطة.',heroText:'قطع أساسية مدروسة. قصّات راقية. أناقة هادئة تعبّر عن الثقة.',heroButton:'اكتشف المجموعة',collectionEyebrow:'قطع مختارة',collectionTitle:'المجموعة',collectionSub:'دراسة في التصميم والخامة وأناقة الحياة اليومية.',storyEyebrow:'فلسفتنا',storyTitle:'الفخامة ليست فيما تستعرضه، بل فيما تختاره.',storyText:'تصميم مقصود. قطع تصبح جزءاً من يومك.',bag:'حقيبة التسوق',empty:'حقيبتك بانتظار اختيارك.',total:'الإجمالي',checkout:'إتمام الطلب'};
@@ -627,6 +637,36 @@ async function loadCheckoutAreas(){
 async function openCheckout(){if(!bag.length)return;closeCart();$('checkoutModal').classList.add('open');$('checkoutError').textContent='';$('checkoutSubmit').disabled=true;try{await loadCheckoutAreas();renderCheckoutSummary();}catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات والمناطق وأسعار الشحن: '+(e.message||e);console.error(e);}}
 function closeCheckout(){$('checkoutModal').classList.remove('open');}
 function closeOrderSuccess(){$('orderSuccessModal').classList.remove('open');}
+function closeTrackingModal(){$('trackingModal').classList.remove('open');}
+function buildTrackingUrl(token){return location.origin+location.pathname+'?track='+encodeURIComponent(token);}
+async function copyTrackingLink(){
+ if(!currentTrackingUrl)return;
+ try{await navigator.clipboard.writeText(currentTrackingUrl);alert(currentLang==='ar'?'تم نسخ رابط التتبع.':'Tracking link copied.');}
+ catch(e){window.prompt(currentLang==='ar'?'انسخ رابط التتبع:':'Copy your tracking link:',currentTrackingUrl);}
+}
+function statusLabel(status){
+ const labels={new:'تم استلام الطلب',confirmed:'تم تأكيد الطلب',processing:'جاري تجهيز الطلب',shipped:'تم شحن الطلب',delivered:'تم التسليم',cancelled:'تم إلغاء الطلب'};
+ return labels[String(status||'').toLowerCase()]||String(status||'قيد المتابعة');
+}
+async function loadOrderTracking(token,showModal=true){
+ if(!/^[a-f0-9]{64}$/i.test(String(token||'')))return;
+ if(showModal){$('trackingModal').classList.add('open');$('trackingResult').textContent='جاري تحميل حالة الطلب...';}
+ try{
+  const {data,error}=await storeDB.rpc('get_deyalo_order_tracking_by_token',{p_token:token});
+  if(error)throw error;
+  if(!data){$('trackingResult').textContent='لم يتم العثور على طلب بهذا الرابط. تأكد من استخدام رابط التتبع الصحيح.';return;}
+  const created=data.created_at?new Date(data.created_at):null;
+  const dateText=created&&!Number.isNaN(created.getTime())?created.toLocaleString('ar-EG'):'—';
+  $('trackingResult').innerHTML='<strong>رقم الطلب:</strong> '+escapeHTML(data.id||'—')+'<br><strong>الحالة:</strong> '+escapeHTML(statusLabel(data.status))+'<br><strong>تاريخ الطلب:</strong> '+escapeHTML(dateText)+'<br><strong>الإجمالي:</strong> '+escapeHTML(money(data.total_amount));
+ }catch(error){console.error('Order tracking unavailable:',error);$('trackingResult').textContent='تعذر تحميل حالة الطلب حاليًا. حاول فتح رابط التتبع مرة أخرى.';}
+}
+function openTrackingFromUrl(){
+ const params=new URLSearchParams(location.search),token=params.get('track');
+ if(!token)return;
+ const cleanUrl=location.pathname+(location.hash||'');
+ history.replaceState(history.state,'',cleanUrl);
+ loadOrderTracking(token,true);
+}
 async function submitOrder(event){
  event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;
  const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة والمنطقة أولاً.';return;}
@@ -656,6 +696,15 @@ async function submitOrder(event){
   checkoutRequestId=null;checkoutRequestFingerprint='';bag=[];renderCart();form.reset();closeCheckout();loadStoreProducts();
   $('successOrderNumber').textContent='ORDER REFERENCE: '+String(order?.id||'Received');
   $('successOrderTotal').textContent=order&&order.total!=null?'الإجمالي: '+money(order.total):'تم تسجيل طلبك بنجاح.';
+  const trackingActions=$('successTrackingActions');
+  if(order?.tracking_token&&/^[a-f0-9]{64}$/i.test(String(order.tracking_token))){
+   currentTrackingUrl=buildTrackingUrl(order.tracking_token);
+   $('successTrackingLink').href=currentTrackingUrl;
+   $('successWhatsAppLink').href='https://wa.me/?text='+encodeURIComponent('تم استلام طلب DeYalo الخاص بي. يمكنك متابعة حالة الطلب من هنا: '+currentTrackingUrl);
+   trackingActions.hidden=false;
+  }else{
+   currentTrackingUrl='';trackingActions.hidden=true;
+  }
   $('orderSuccessModal').classList.add('open');
  }catch(e){
   console.error(e);
@@ -667,7 +716,7 @@ async function submitOrder(event){
 }
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeOrderSuccess();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
-loadManagedSiteContent();loadStoreProducts();renderCart();
+loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();
 </script>
 </body>
 </html>
