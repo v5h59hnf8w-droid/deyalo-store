@@ -130,6 +130,19 @@ body{background:#f5f5f5;color:#111}
 .variant-option-card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
 .variant-table input{width:90px;padding:8px;border:1px solid #ddd;border-radius:6px}
 @media(max-width:700px){.color-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.custom-color-row{align-items:stretch}.custom-color-row input:not([type=color]){min-width:100px}}
+
+/* DeYalo review moderation — additive styles only */
+.review-admin-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.review-admin-toolbar label{font-size:12px;color:var(--muted)}
+.review-admin-toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.review-admin-card{border:1px solid var(--line);background:#fff;padding:18px;margin:12px 0}
+.review-admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.review-admin-rating{letter-spacing:2px;color:#8b7048}
+.review-admin-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:12px 0}
+.review-admin-meta{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+.review-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.review-status{display:inline-flex;padding:5px 9px;border:1px solid var(--line);font-size:11px}
+
 </style>
 
 <style id="deyalo-shopify-rebuild-2026">
@@ -372,6 +385,7 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     <button class="active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="5" rx="1.5"></rect><rect x="13" y="10" width="8" height="11" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect></svg></span><span class="nav-text">الرئيسية</span></button>
     <button data-view="orders" id="navOrders"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10l3 3v15H4V3z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span><span class="nav-text">الطلبات</span></button>
     <button data-view="products" id="navProducts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg></span><span class="nav-text">المنتجات</span></button>
+    <button data-view="reviews" id="navReviews" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
     <button data-view="inventory" id="navInventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path></svg></span><span class="nav-text">المخزون</span></button>
     <button data-view="customers" id="navCustomers"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"></path></svg></span><span class="nav-text">العملاء</span></button>
     <div class="nav-label nav-group-label">النمو والتسويق</div>
@@ -559,6 +573,23 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     </div>
    </div>
   </section>
+
+    <section class="view" id="view-reviews">
+     <div class="panel">
+      <div class="panel-head"><h2>تقييمات العملاء</h2><span class="eyebrow">CUSTOMER REVIEWS</span></div>
+      <div class="panel-body">
+       <p class="sub">راجع التقييمات قبل نشرها. التقييمات المنشورة فقط تظهر في صفحة المنتج.</p>
+       <div class="review-admin-toolbar">
+        <label for="reviewStatusFilter">عرض</label>
+        <select id="reviewStatusFilter"><option value="all">كل التقييمات</option><option value="pending">بانتظار الموافقة</option><option value="published">المنشورة</option><option value="rejected">المرفوضة / المخفية</option></select>
+        <button class="btn light" type="button" id="refreshReviewsBtn">تحديث التقييمات</button>
+        <span class="sub" id="reviewsCount" aria-live="polite"></span>
+       </div>
+       <div id="reviewsAdminList"><div class="empty">جارٍ تحميل التقييمات…</div></div>
+      </div>
+     </div>
+    </section>
+
      <section class="view" id="view-settings">
     <div class="panel"><div class="panel-head"><h2>مناطق الشحن والتوصيل</h2><span class="eyebrow">SHIPPING SETTINGS</span></div><div class="panel-body">
      <input id="shippingEditId" type="hidden"><div class="form-grid"><div class="field"><label>المحافظة / المنطقة</label><input id="shippingGovernorate" placeholder="القاهرة"></div><div class="field"><label>سعر الشحن بالجنيه</label><input id="shippingPrice" type="number" min="0" step="1" placeholder="60"></div><div class="field"><label>الحالة</label><select id="shippingActive"><option value="true">مفعّل</option><option value="false">متوقف</option></select></div></div>
@@ -576,6 +607,90 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
 </div>
 </div>
 <script>
+
+// Owner-only moderation for the existing product_reviews table.
+let productReviewAdminRows=[];
+let productReviewAdminBound=false;
+
+function bindReviewAdminControls(){
+ if(productReviewAdminBound)return;
+ const host=$('reviewsAdminList');
+ $('refreshReviewsBtn').addEventListener('click',loadReviews);
+ $('reviewStatusFilter').addEventListener('change',renderAdminReviews);
+ host.addEventListener('click',function(event){
+  const button=event.target.closest('[data-review-id][data-review-status]');
+  if(!button)return;
+  updateReviewStatus(button.dataset.reviewId,button.dataset.reviewStatus,button);
+ });
+ productReviewAdminBound=true;
+}
+
+async function loadReviews(){
+ const host=$('reviewsAdminList');
+ if(!host||!teamAccess?.is_owner)return;
+ bindReviewAdminControls();
+ host.innerHTML='<div class="empty">جارٍ تحميل التقييمات…</div>';
+ const {data,error}=await db.rpc('get_product_reviews_for_admin');
+ if(error){
+  host.innerHTML='<div class="message error">تعذر تحميل التقييمات: '+esc(error.message)+'<br>تأكد من تشغيل ملف ترقية الخصوصية وأن حسابك هو حساب المالك المعتمد.</div>';
+  $('reviewsCount').textContent='';
+  return;
+ }
+ productReviewAdminRows=Array.isArray(data)?data:[];
+ renderAdminReviews();
+}
+
+function renderAdminReviews(){
+ const host=$('reviewsAdminList');
+ if(!host)return;
+ const filter=$('reviewStatusFilter')?.value||'all';
+ const all=productReviewAdminRows;
+ const statusOf=row=>row.moderation_status||(row.is_approved===true?'approved':'pending');
+ const pending=all.filter(row=>statusOf(row)==='pending').length;
+ const published=all.filter(row=>statusOf(row)==='approved').length;
+ const rejected=all.filter(row=>statusOf(row)==='rejected').length;
+ $('reviewsCount').textContent=all.length+' إجمالي · '+pending+' بانتظار الموافقة · '+published+' منشور · '+rejected+' مرفوض / مخفي';
+ const rows=all.filter(row=>filter==='all'||(filter==='pending'&&statusOf(row)==='pending')||(filter==='published'&&statusOf(row)==='approved')||(filter==='rejected'&&statusOf(row)==='rejected'));
+ if(!rows.length){host.innerHTML='<div class="empty">لا توجد تقييمات في هذا التصنيف.</div>';return;}
+ host.innerHTML=rows.map(row=>{
+  const product=products.find(item=>String(item.id)===String(row.product_id));
+  const productName=product?(product.name_en||product.name_ar||'DeYalo Product'):('Product ID: '+row.product_id);
+  const rating=Math.max(1,Math.min(5,Number(row.rating)||0));
+  const status=statusOf(row);
+  const statusLabel=status==='approved'?'منشور':(status==='rejected'?'مرفوض / مخفي':'بانتظار الموافقة');
+  const created=formatRecordDate(row.created_at);
+  const approvedAt=row.approved_at?formatRecordDate(row.approved_at):'';
+  let actions='';
+  if(status==='pending'){
+   actions='<button type="button" class="btn" data-review-id="'+esc(row.id)+'" data-review-status="approved">موافقة ونشر</button><button type="button" class="btn light" data-review-id="'+esc(row.id)+'" data-review-status="rejected">رفض التقييم</button>';
+  }else if(status==='approved'){
+   actions='<button type="button" class="btn light" data-review-id="'+esc(row.id)+'" data-review-status="rejected">إخفاء / رفض التقييم</button>';
+  }else{
+   actions='<button type="button" class="btn light" data-review-id="'+esc(row.id)+'" data-review-status="pending">إعادة للمراجعة</button>';
+  }
+  return '<article class="review-admin-card">'+
+   '<div class="review-admin-card-head"><strong>'+esc(row.reviewer_name||'—')+'</strong><span class="review-admin-rating">'+'★'.repeat(rating)+'☆'.repeat(5-rating)+'</span><span class="review-status">'+statusLabel+'</span></div>'+
+   '<div class="review-admin-meta">المنتج: '+esc(productName)+'<br>البريد: '+esc(row.reviewer_email||'—')+'<br>تاريخ الإرسال: '+esc(created)+(approvedAt?'<br>تاريخ النشر: '+esc(approvedAt):'')+'</div>'+
+   '<p class="review-admin-text">'+esc(row.review_text||'')+'</p>'+
+   '<div class="review-admin-actions">'+actions+'</div>'+
+  '</article>';
+ }).join('');
+}
+
+async function updateReviewStatus(reviewId,nextStatus,button){
+ if(!teamAccess?.is_owner||!reviewId||!['pending','approved','rejected'].includes(nextStatus))return;
+ if(button){button.disabled=true;button.textContent='جارٍ الحفظ…';}
+ const {error}=await db.rpc('moderate_product_review',{p_review_id:reviewId,p_status:nextStatus});
+ if(error){
+  if(button){button.disabled=false;button.textContent=nextStatus==='approved'?'موافقة ونشر':(nextStatus==='rejected'?'رفض التقييم':'إعادة للمراجعة');}
+  notice('globalMsg','تعذر تحديث التقييم: '+error.message,'error');
+  return;
+ }
+ await loadReviews();
+ const messages={approved:'تمت الموافقة على التقييم ونشره.',rejected:'تم رفض التقييم وإخفاؤه من المتجر.',pending:'تمت إعادة التقييم إلى قائمة المراجعة.'};
+ notice('globalMsg',messages[nextStatus],'success');
+}
+
 const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 let db=null,products=[],orders=[],inventoryRows=[],teamMembers=[],currentUser=null,teamAccess=null,ordersLoaded=false;
@@ -706,8 +821,8 @@ $('loginBtn').onclick=async()=>{
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 function can(permission){return !!(teamAccess?.is_owner||teamAccess?.permissions?.[permission]===true);}
-function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');if(!can('orders.view')&&!can('products.view'))switchView('team');}
-function switchView(name){if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق'})[name]||'DeYalo';}
+function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');if(!can('orders.view')&&!can('products.view'))switchView('team');}
+function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{switchView(b.dataset.view);if(b.dataset.view==='settings')loadShipping();});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
 async function refreshAll(){
