@@ -336,14 +336,25 @@ jobs:
           }
 
           function patchStorefront(html) {
-            const descriptionTag = '<meta name="description" content="DeYalo — considered essentials, refined silhouettes and premium everyday clothing. Shop the collection and track your order.">';
+            const descriptionTag =
+              '<meta name="description" content="DeYalo — considered essentials, refined silhouettes and premium everyday clothing. Shop the collection and track your order.">';
             const canonical = '<link rel="canonical" href="https://deyalo.co/">';
 
-            if (!/rel=["']canonical["']/i.test(html)) {
-              if (!html.includes(descriptionTag)) {
-                throw new Error("Homepage description anchor not found. Storefront not modified.");
+            // Add a homepage description when the current storefront has none.
+            // Do not require an exact description string: the live index.html may differ.
+            if (!/<meta\s+name=["']description["']/i.test(html)) {
+              if (!/<\/head>/i.test(html)) {
+                throw new Error("Homepage head closing tag not found. Storefront not modified.");
               }
-              html = html.replace(descriptionTag, `${descriptionTag}\n${canonical}`);
+              html = html.replace(/<\/head>/i, `  ${descriptionTag}\n</head>`);
+            }
+
+            // Ensure there is a canonical link without duplicating an existing one.
+            if (!/rel=["']canonical["']/i.test(html)) {
+              if (!/<\/head>/i.test(html)) {
+                throw new Error("Homepage head closing tag not found. Storefront not modified.");
+              }
+              html = html.replace(/<\/head>/i, `  ${canonical}\n</head>`);
             }
 
             const oldHistory = "if(!productHistoryActive){history.pushState({deyaloProductDetail:true},'',location.href);productHistoryActive=true;}";
@@ -361,7 +372,7 @@ jobs:
             if (html.includes(oldLoaderEnd)) {
               html = html.replace(oldLoaderEnd, deepLink);
             } else if (!html.includes("new URLSearchParams(window.location.search).get('product_id')")) {
-              throw new Error("Product loader anchor not found. Storefront not modified.");
+              throw new Error("Product loader anchor not found.");
             }
 
             return html;
