@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://deyalo.co/</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url>
-    <loc>https://deyalo.co/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>https://deyalo.co/products/shirts-e3729430/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://deyalo.co/products/deyalo-essential-83555db0/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://dpihntvjvefzxdzvtjmc.supabase.co/storage/v1/object/public/deyalo-media/products/images/1796053969724-xcxeaon-0198BC36-42E6-42BC-9B72-C219D3910D0A.png</image:loc><image:title>DeYalo Essential</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://deyalo.co/products/premium-wool-jacket-7b93c1cc/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://dpihntvjvefzxdzvtjmc.supabase.co/storage/v1/object/public/deyalo-media/products/images/1796045245067-s5pqrq8-F4C67D26-DDB4-484A-8931-6265259B8981.jpeg</image:loc><image:title>Premium Wool Jacket.</image:title></image:image>
+  </url>
 </urlset>
