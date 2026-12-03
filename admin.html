@@ -130,26 +130,135 @@ body{background:#f5f5f5;color:#111}
 .variant-option-card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
 .variant-table input{width:90px;padding:8px;border:1px solid #ddd;border-radius:6px}
 @media(max-width:700px){.color-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.custom-color-row{align-items:stretch}.custom-color-row input:not([type=color]){min-width:100px}}
+</style>
+<style id="deyalo-shopify-workspace-redesign">
 
-/* DeYalo Admin — Shopify-inspired usability refinement (visual-only, additive) */
-:root{--bg:#f5f5f1;--panel:#fff;--ink:#20211e;--muted:#77786f;--line:#e5e5de;--dark:#171815;--gold:#b6a078;--green:#426d51;--red:#a94d42;--shadow:0 1px 2px rgba(20,20,16,.045),0 4px 14px rgba(20,20,16,.025)}
-.sidebar{box-shadow:1px 0 0 rgba(255,255,255,.035)}
-.sidebar .logo{letter-spacing:.11em}
-.nav button{min-height:40px;transition:background .16s ease,color .16s ease,transform .16s ease}
-.nav button.active{box-shadow:inset -3px 0 0 var(--gold);background:#30322c;color:#fff}
-.main{min-width:0}
-.topbar{position:sticky;top:0;z-index:8;background:rgba(245,245,241,.94);backdrop-filter:blur(12px);padding-top:10px}
-.panel,.stat,.dash-panel{border-radius:10px}
-.panel-head{min-height:56px}
-.btn,.actions-cell button,.toolbar input,.toolbar select,.field input,.field select,.field textarea{transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
-.btn:focus-visible,.nav button:focus-visible,.actions-cell button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.table-wrap table tbody tr{transition:background .12s ease}
-.badge{border-radius:999px}
-.product-cell .thumb{border-radius:7px}
-@media(max-width:900px){.main{padding:22px 18px 42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.main{padding:16px 12px 32px}.topbar{top:0;padding:9px 0 13px}.topbar h1{font-size:20px}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:22px}.panel-head{padding:13px}.panel-body{padding:13px}.toolbar{width:100%}.toolbar input,.toolbar select{min-width:0;flex:1;width:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* =========================================================
+   DEYALO ADMIN — full Shopify-style workspace redesign
+   UI-only layer: preserves existing DOM IDs, handlers and data logic.
+   ========================================================= */
+:root{
+ --bg:#f7f6f2;--panel:#fff;--ink:#171714;--muted:#77766f;--line:#e9e7df;
+ --dark:#11110f;--gold:#b69a68;--green:#526b55;--red:#9d5148;
+ --shadow:0 1px 2px rgba(20,18,12,.035),0 8px 24px rgba(20,18,12,.035)
+}
+html,body{background:var(--bg)!important;color:var(--ink)}
+body{font-size:13px;letter-spacing:0}
+.app{min-height:100vh;background:var(--bg)}
+.sidebar{width:264px!important;background:#141411!important;color:#f6f3ec!important;padding:22px 15px 18px!important;border-left:1px solid #292820;box-shadow:-5px 0 28px rgba(0,0,0,.045)}
+.sidebar .logo{font-size:27px!important;letter-spacing:.17em!important;text-align:right!important;padding:4px 14px 25px!important;border-bottom:1px solid #34332c!important;color:#f8f5ed!important}
+.sidebar .logo small{font-size:9px!important;letter-spacing:.31em!important;color:#aaa18e!important}
+.nav-label{padding:22px 14px 9px!important;color:#928b7b!important;font-size:9px!important;letter-spacing:.19em!important}
+.nav{padding:0 2px 10px;scrollbar-width:thin}
+.nav button{position:relative;min-height:43px!important;padding:10px 13px!important;margin:3px 0!important;border-radius:8px!important;color:#c9c6bd!important;font-size:12px!important;font-weight:500;gap:12px!important;transition:background .18s,color .18s,transform .18s}
+.nav button span{width:22px!important;height:22px;display:inline-flex!important;align-items:center;justify-content:center;border-radius:6px;background:#28271f;color:#c1a575!important;font-size:15px!important}
+.nav button:hover{background:#292820!important;color:#fff!important;transform:translateX(-2px)}
+.nav button.active{background:#e9e2d4!important;color:#171612!important;font-weight:700!important;box-shadow:inset -3px 0 0 var(--gold)}
+.nav button.active span{background:#d8c9aa;color:#171612!important}
+.side-bottom{border-top:1px solid #34332c!important;padding:16px 5px 0!important}
+.side-bottom .btn{width:100%;border-color:#454238!important;background:transparent!important;color:#e8e2d6!important;border-radius:8px!important}
+.main{margin-right:264px!important;max-width:none!important;width:calc(100% - 264px);padding:0 34px 60px!important}
+.topbar{position:sticky;top:0;z-index:8;background:rgba(247,246,242,.94);backdrop-filter:blur(14px);margin:0 -34px 28px!important;padding:22px 34px 18px!important;border-bottom:1px solid #e8e5dc!important;align-items:center!important}
+.topbar .eyebrow{font-size:9px!important;letter-spacing:.17em!important;color:#92805c!important}
+.topbar h1{font-size:23px!important;font-weight:700!important;letter-spacing:-.025em;margin-top:5px!important}
+.top-actions{gap:10px!important}
+.user-pill{border:1px solid #e5e1d7!important;background:#fff!important;border-radius:30px!important;padding:9px 14px!important;color:#5f5b51!important;font-size:10px!important}
+.btn{border-radius:8px!important;font-weight:600!important;min-height:37px;box-shadow:0 1px 2px #0000000a}
+.btn.light{background:#fff!important;border-color:#dedbd2!important;color:#29271f!important}
+.btn:not(.light){background:#171714!important;border-color:#171714!important;color:#fff!important}
+.btn.danger{background:#9d5148!important;border-color:#9d5148!important}
+.view{max-width:1480px;margin:0 auto;animation:deyaloFade .22s ease both}
+@keyframes deyaloFade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dash-welcome{align-items:center!important;margin:8px 0 20px!important}
+.dash-welcome h2{font-size:25px!important;font-weight:700!important;letter-spacing:-.04em!important;color:#191813!important}
+.dash-welcome p{font-size:12px!important;color:#77746b!important}
+.dash-period{border:1px solid #e4e0d6!important;border-radius:8px!important;padding:10px 14px!important;background:#fff!important;color:#4e4a40!important}
+.work-mood{border:1px solid #e8e2d6!important;border-radius:12px!important;background:linear-gradient(105deg,#f0ece2,#fff 72%)!important;box-shadow:var(--shadow)!important;margin-bottom:17px!important}
+.dash-kpis{gap:13px!important;margin-bottom:17px!important}
+.dash-kpi{border:1px solid #e9e6de!important;border-radius:11px!important;background:#fff!important;box-shadow:var(--shadow)!important;padding:19px!important;min-height:130px!important}
+.dash-kpi.featured{background:#171714!important;border-color:#171714!important;color:#fff!important}
+.dash-kpi>strong{font-size:27px!important;font-weight:700!important;letter-spacing:-.04em}
+.kpi-top{font-size:11px!important;color:#777268!important}
+.featured .kpi-top,.featured small{color:#c8c2b5!important}
+.dash-main-grid,.dash-lower-grid{gap:15px!important}
+.dash-panel,.panel{background:#fff!important;border:1px solid #e9e6de!important;border-radius:11px!important;box-shadow:var(--shadow)!important;overflow:hidden}
+.dash-panel-head,.panel-head{padding:16px 19px!important;border-bottom:1px solid #efede7!important}
+.dash-panel-head h3,.panel-head h2{font-size:14px!important;font-weight:700!important;color:#24221c!important}
+.dash-panel-head p{font-size:11px!important;color:#858176!important}
+.panel-body{padding:19px!important}
+.module-card{border:1px solid #e8e5dc!important;border-radius:10px!important;background:#fff!important;box-shadow:var(--shadow)}
+.module-kicker{color:#a18a60!important}
+.module-status{border-radius:20px!important;background:#f2eee5!important;color:#6d5b3d!important}
+.table-wrap{border-radius:8px}
+table{min-width:680px!important}
+th{background:#f8f7f3!important;color:#777267!important;font-size:10px!important;font-weight:700!important;letter-spacing:.02em;padding:13px 15px!important}
+td{font-size:11px!important;color:#37352f!important;padding:13px 15px!important;border-bottom:1px solid #efede7!important}
+tbody tr:hover{background:#fbfaf7!important}
+.toolbar{gap:9px!important}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea,.order-status{border:1px solid #e4e1d8!important;border-radius:8px!important;background:#fff!important;padding:10px 12px!important;color:#25231d!important;min-height:39px}
+.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:0!important;border-color:#a88f61!important;box-shadow:0 0 0 3px #b69a681c!important}
+.field label{font-size:11px!important;font-weight:600!important;color:#625e53!important}
+.badge{border-radius:20px!important;padding:5px 10px!important;font-size:10px!important}
+.badge.green{background:#edf2eb!important;color:#456047!important}.badge.red{background:#f6eeeb!important;color:#925248!important}
+.stock-level{border-radius:20px!important}
+.form-grid{gap:0 18px!important}
+.form-actions{gap:9px!important}
+.empty{padding:44px 20px!important;color:#888477!important}
+.login-wrap{background:radial-gradient(circle at 50% 0,#eee9df,transparent 56%),#f7f6f2!important}
+.login-card{border:1px solid #e8e3d8!important;border-radius:14px!important;box-shadow:0 20px 65px rgba(32,27,16,.09)!important}
+.login-card .logo{color:#171714!important}
+.message{border-radius:8px!important}
+/* Responsive admin shell */
+@media(max-width:1100px){.sidebar{width:235px!important}.main{margin-right:235px!important;width:calc(100% - 235px);padding-inline:24px!important}.topbar{margin-inline:-24px!important;padding-inline:24px!important}}
+@media(max-width:700px){
+ .sidebar{width:min(300px,86vw)!important;padding:20px 14px!important}
+ .main{margin:0!important;width:100%!important;padding:0 13px 42px!important}
+ .topbar{position:relative;top:auto;margin:0 -13px 19px!important;padding:17px 13px 14px!important;gap:8px!important}
+ .topbar h1{font-size:20px!important}.top-actions{gap:6px!important}.top-actions .btn{font-size:10px!important;padding:8px 10px!important}
+ .dash-welcome{gap:10px!important;flex-wrap:wrap}.dash-welcome h2{font-size:21px!important}
+ .dash-kpis{gap:8px!important}.dash-kpi{padding:13px!important;min-height:112px!important}.dash-kpi>strong{font-size:21px!important}
+ .panel-head,.dash-panel-head{padding:13px!important}.panel-body{padding:13px!important}
+ .toolbar input,.toolbar select{min-width:0!important}
+}
+@media(max-width:390px){.main{padding-inline:9px!important}.topbar{margin-inline:-9px!important;padding-inline:9px!important}.dash-kpi{padding:11px!important}.dash-kpi>strong{font-size:19px!important}}
 
+
+/* DEYALO MONOCHROME THEME — strict black, white and neutral grays */
+:root{--bg:#f5f5f5!important;--panel:#fff!important;--ink:#111!important;--muted:#737373!important;--line:#e5e5e5!important;--dark:#080808!important;--gold:#111!important;--green:#222!important;--red:#555!important;--shadow:0 1px 2px rgba(0,0,0,.035),0 8px 24px rgba(0,0,0,.035)!important}
+html,body,.app{background:#f5f5f5!important;color:#111!important}
+.sidebar{background:#080808!important;color:#fff!important;border-color:#292929!important}
+.sidebar .logo,.sidebar .logo small{color:#fff!important}
+.sidebar .logo{border-color:#303030!important}
+.nav-label{color:#999!important}
+.nav button{color:#ccc!important}
+.nav button span{background:#222!important;color:#fff!important}
+.nav button:hover{background:#292929!important;color:#fff!important}
+.nav button.active{background:#fff!important;color:#080808!important;box-shadow:inset -3px 0 0 #080808!important}
+.nav button.active span{background:#e8e8e8!important;color:#080808!important}
+.side-bottom{border-color:#303030!important}
+.side-bottom .btn{border-color:#555!important;color:#fff!important}
+.topbar{background:rgba(245,245,245,.96)!important;border-color:#e5e5e5!important}
+.topbar .eyebrow,.module-kicker,.eyebrow{color:#555!important}
+.user-pill,.dash-period{border-color:#ddd!important;color:#333!important}
+.btn:not(.light){background:#080808!important;border-color:#080808!important;color:#fff!important}
+.btn:not(.light):hover{background:#333!important}
+.btn.light{background:#fff!important;border-color:#ddd!important;color:#111!important}
+.btn.danger{background:#333!important;border-color:#333!important;color:#fff!important}
+.dash-kpi.featured{background:#080808!important;border-color:#080808!important;color:#fff!important}
+.work-mood,.work-mood.is-calm{background:#fff!important;border-color:#e5e5e5!important;color:#111!important}
+.work-mood.is-busy{background:#111!important;border-color:#111!important;color:#fff!important}
+.work-mood-icon{background:#eee!important;color:#111!important}
+.dash-panel,.panel,.module-card,.dash-kpi{border-color:#e5e5e5!important;background:#fff!important}
+.module-status,.badge,.stock-alert-count{background:#eee!important;color:#222!important}
+.badge.green,.badge.red{background:#eee!important;color:#222!important}
+.analytics-fill,.chart-bar,.dash-status-row .dash-status-track i,.dash-catalog-track i{background:#111!important}
+.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#111!important;box-shadow:0 0 0 3px #11111112!important}
+.color-swatch.active{border-color:#111!important;background:#eee!important;color:#111!important}
+.login-wrap{background:radial-gradient(circle at 50% 0,#eee,transparent 56%),#f5f5f5!important}
+.login-card{border-color:#e5e5e5!important}
+.message,.message.success,.message.error{background:#eee!important;color:#222!important}
+.badge.green,.badge.red,.btn.danger{filter:grayscale(1)!important}
+@media(max-width:700px){.sidebar{background:#080808!important}}
 </style>
 </head>
 <body>
@@ -532,9 +641,9 @@ function stockAlertColor(quantity){
  return `rgb(${Math.round(255-8*t)},${Math.round(145*(1-t))},0)`;
 }
 function renderLowStockAlerts(){
- const table=$('lowStockTable');if(!table)return;
- if(!(can('inventory.view')||can('products.view'))){table.innerHTML='<div class="stock-empty">ليس لديك صلاحية عرض المخزون.</div>';return;}
- const low=inventoryRows.filter(x=>Number(x.quantity)<=20).sort((a,b)=>Number(a.quantity)-Number(b.quantity));
+ const table=$('lowStockTable'),count=$('lowStockCount');if(!table)return;
+ if(!(can('inventory.view')||can('products.view'))){table.innerHTML='<div class="stock-empty">ليس لديك صلاحية عرض المخزون.</div>';if(count)count.textContent='—';return;}
+ const low=inventoryRows.filter(x=>Number(x.quantity)<=20).sort((a,b)=>Number(a.quantity)-Number(b.quantity));if(count)count.textContent=String(low.length);
  if(!low.length){table.innerHTML='<div class="stock-empty">لا توجد تنبيهات حاليًا — المخزون أعلى من 20 قطعة.</div>';return;}
  table.innerHTML=low.map(item=>{const product=products.find(p=>String(p.id)===String(item.product_id));const qty=Math.max(0,Number(item.quantity)||0);const state=qty<=0?'نفد المخزون':qty<=5?'حرج جدًا':qty<=10?'منخفض جدًا':'مخزون منخفض';return `<article class="stock-item"><div class="stock-item-main"><div class="stock-item-name">${esc(product?(product.name_ar||product.name_en||'منتج'):'منتج')}</div><div class="stock-item-meta">اللون: ${esc(item.color||'—')} · المقاس: ${esc(item.size||'—')}</div></div><div class="stock-item-side"><span class="stock-level" style="background:${stockAlertColor(qty)}"><span class="stock-level-dot"></span>${qty}</span><span class="badge ${qty<=5?'red':''}">${state}</span></div></article>`;}).join('');
 }
