@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="DeYalo — considered essentials, refined silhouettes and premium everyday clothing. Shop the collection and track your order.">
-<title>DeYalo — Premium Essentials</title>
+<title>DeYalo — The Art of Everyday Elegance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#080808;--paper:#fff;--muted:#777;--line:#e8e8e8;--soft:#f6f6f4}
@@ -271,122 +270,28 @@ body.menu-open{overflow:hidden}
 @media(max-width:700px){.site-media-block img,.site-media-block video{min-height:260px;max-height:600px}.site-media-block .site-media-copy{inset:auto 6vw 7%}.site-media-block .site-media-copy p{font-size:13px}}
 
 
-/* DeYalo premium storefront refinement */
-:root{--ink:#080808;--paper:#fff;--muted:#777;--line:#e8e8e8;--soft:#f5f5f3;--serif:"Bodoni 72","Didot","Times New Roman",Georgia,serif}
-body{font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.announcement{font-size:9px;letter-spacing:.2em;padding:12px 16px;background:#080808}
-header{height:82px;padding-inline:6vw;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.brand,header>.brand{font-family:var(--serif);font-weight:400;letter-spacing:.16em}
-header>nav{align-items:center;gap:clamp(16px,2.4vw,38px);font-size:9px;letter-spacing:.16em}
-header>nav a,header>nav .nav-track{transition:opacity .2s ease}
-header>nav a:hover,header>nav .nav-track:hover{opacity:.5}
-.nav-track{border:0;background:none;color:inherit;padding:8px 0;font:inherit;letter-spacing:inherit;text-transform:uppercase}
-.mobile-track-link{border:1px solid #111!important;background:#080808!important;color:#fff!important;padding:15px 18px!important;text-align:center!important;letter-spacing:.18em!important}
-.hero{min-height:min(800px,84vh);}
-.hero-copy{max-width:850px}
-.hero h1{font-family:var(--serif);font-weight:400}
-.hero .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;transition:background .25s,color .25s,border-color .25s}
-.section{padding:112px 7vw}
-.section h2,.manifesto h2,.detail-info h2{font-family:var(--serif);font-weight:400}
-.section-head{align-items:end;flex-direction:row}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px}
-.photo{overflow:hidden;background:#f1f1ef}
-.photo img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
-.product:hover .photo img{transform:scale(1.035)}
-.details{padding:18px 2px 8px}
-.details h3{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:0}
-.price{font-size:11px;letter-spacing:.08em;color:#222}
-.catalog-tools{display:flex;align-items:center;gap:18px}
-.catalog-tools input,.catalog-tools select{font-size:10px;letter-spacing:.08em;min-height:42px;background:transparent}
-.catalog-tools input{min-width:min(260px,100%)}
-.manifesto{background:#f4f4f2}
-footer{background:#080808}
-.modal{z-index:100;background:rgba(8,8,8,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.modalbox{border:1px solid #e9e9e9;box-shadow:0 28px 90px rgba(0,0,0,.2)}
-.checkout-field input,.checkout-field select,.checkout-field textarea{border:1px solid #dedede;border-radius:0;min-height:48px;padding:14px 15px;font-size:14px;transition:border-color .2s,box-shadow .2s}
-.checkout-field input:focus,.checkout-field select:focus,.checkout-field textarea:focus{outline:none;border-color:#111;box-shadow:0 0 0 1px #111}
-.checkout-submit,.detail-add,.checkout{min-height:52px;transition:background .2s,opacity .2s}
-.checkout-submit:hover,.detail-add:hover,.checkout:hover{background:#333}
-/* Premium order confirmation and private tracking */
-.premium-modal{padding:20px;overflow:auto}
-.premium-dialog{position:relative;width:min(640px,100%);max-height:min(92dvh,900px);overflow:auto;background:#fff;color:#090909;padding:clamp(28px,5vw,54px);box-shadow:0 30px 100px rgba(0,0,0,.24);border:1px solid #ededed}
-.premium-close{position:absolute;top:15px;right:17px;width:38px;height:38px;border:1px solid #e4e4e4;background:#fff;font-size:24px;line-height:1;color:#111;display:grid;place-items:center}
-body[dir=rtl] .premium-close{right:auto;left:17px}
-.success-dialog{text-align:center}
-.success-mark{width:62px;height:62px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;font-size:27px}
-.premium-dialog .eyebrow{font-size:9px;letter-spacing:.24em;color:#777;margin-bottom:16px}
-.premium-dialog h2{font:400 clamp(33px,6vw,48px)/1.05 var(--serif);letter-spacing:-.035em;margin:0 0 16px}
-.success-copy,.tracking-intro{font-size:14px;line-height:1.85;color:#666;margin:0 auto 26px;max-width:470px}
-.success-reference{border-top:1px solid #e7e7e7;border-bottom:1px solid #e7e7e7;padding:18px 0;margin:24px 0 16px;text-align:left}
-body[dir=rtl] .success-reference{text-align:right}
-.success-reference>span,.success-meta span{display:block;font-size:8px;letter-spacing:.18em;color:#858585;margin-bottom:10px}
-.success-reference>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.success-reference code{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;letter-spacing:.015em}
-.copy-ref{border:1px solid #ddd;background:#fff;padding:9px 12px;font-size:9px;letter-spacing:.14em;white-space:nowrap}
-.success-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 26px;text-align:left}
-body[dir=rtl] .success-meta{text-align:right}
-.success-meta>div{background:#f6f6f4;padding:16px}
-.success-meta strong{display:block;font-size:13px;font-weight:600}
-.premium-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:1px solid #080808;background:#080808;color:#fff;padding:15px 20px;font-size:10px;letter-spacing:.18em;transition:background .2s,color .2s}
-.premium-primary:hover{background:#fff;color:#080808}
-.premium-primary:disabled{opacity:.55;cursor:wait}
-.premium-secondary{width:100%;border:0;background:transparent;color:#111;padding:17px 12px;font-size:9px;letter-spacing:.16em;text-decoration:underline;text-underline-offset:4px}
-.success-footnote{font-size:11px;line-height:1.7;color:#888;margin-top:16px}
-.tracking-dialog{width:min(700px,100%)}
-.tracking-intro{margin-left:0;margin-right:0;max-width:560px}
-.tracking-form{display:grid;gap:16px;margin:24px 0 0}
-.tracking-form label{display:grid;gap:8px}
-.tracking-form label span{font-size:9px;letter-spacing:.16em;color:#555}
-.tracking-form input{width:100%;height:52px;border:1px solid #ddd;background:#fff;padding:13px 15px;border-radius:0;font-size:14px;outline:none}
-.tracking-form input:focus{border-color:#111;box-shadow:0 0 0 1px #111}
-.tracking-error{font-size:12px;color:#a12626;line-height:1.6;margin-top:12px}
-.tracking-result{display:none;margin-top:25px;border-top:1px solid #e7e7e7;padding-top:23px}
-.tracking-result.visible{display:block}
-.track-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
-.track-result-head h3{font:400 27px/1.1 var(--serif);margin:5px 0}
-.track-result-head p{margin:5px 0 0;color:#777;font-size:11px;line-height:1.5}
-.track-status-pill{border:1px solid #111;padding:8px 10px;font-size:9px;letter-spacing:.1em;white-space:nowrap}
-.track-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 25px}
-.track-summary>div{background:#f5f5f3;padding:14px}
-.track-summary span{display:block;font-size:8px;color:#777;letter-spacing:.15em;margin-bottom:8px}
-.track-summary strong{font-size:13px;overflow-wrap:anywhere}
-.track-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;direction:ltr;margin:12px 0 8px}
-.track-step{text-align:center;position:relative;min-width:0}
-.track-step:before{content:"";position:absolute;top:10px;left:calc(-50% - 2px);right:calc(50% + 12px);height:1px;background:#d9d9d9}
-.track-step:first-child:before{display:none}
-.track-dot{position:relative;z-index:1;width:21px;height:21px;border:1px solid #ccc;border-radius:50%;background:#fff;margin:0 auto 9px;display:grid;place-items:center;font-size:10px;color:transparent}
-.track-step.done .track-dot,.track-step.current .track-dot{background:#080808;border-color:#080808;color:#fff}
-.track-step.done:before,.track-step.current:before{background:#080808}
-.track-step span{display:block;font-size:8px;line-height:1.45;color:#858585;overflow-wrap:anywhere}
-.track-step.done span,.track-step.current span{color:#111}
-.track-cancelled{border:1px solid #ddd;background:#f7f7f7;padding:15px;font-size:13px;line-height:1.7}
-.track-refresh{border:1px solid #111;background:#fff;color:#111;padding:12px 16px;margin-top:20px;font-size:9px;letter-spacing:.12em}
-.track-refresh:hover{background:#111;color:#fff}
-.tracking-privacy{font-size:10px;line-height:1.7;color:#888;margin-top:20px;padding-top:15px;border-top:1px solid #eee}
-.premium-toast{position:fixed;z-index:150;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#080808;color:#fff;padding:12px 18px;font-size:12px;transition:opacity .2s,transform .2s;max-width:calc(100vw - 30px);text-align:center}
-.premium-toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){
- header{height:74px;padding:0 14px}
- header>nav{display:none}
- .section{padding:76px 5vw}
- .section-head{flex-direction:column;align-items:flex-start}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 12px}
- .details h3{font-size:16px}
- .catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .catalog-tools input{grid-column:1/-1;min-width:0;width:100%}
- .premium-modal{padding:10px;align-items:flex-end}
- .premium-dialog{max-height:94dvh;padding:34px 20px 24px;width:100%}
- .premium-close{top:9px;right:9px}
- body[dir=rtl] .premium-close{right:auto;left:9px}
- .success-mark{margin-bottom:20px}
- .success-reference code{font-size:10px}
- .track-result-head{display:block}
- .track-status-pill{display:inline-block;margin-top:10px}
- .track-step span{font-size:7px}
- .track-dot{width:19px;height:19px}
-}
-@media(max-width:390px){.track-step span{font-size:6px}.success-meta>div{padding:12px}}
+/* DeYalo product reviews — additive styles only */
+.product-reviews{max-width:1400px;margin:0 auto;padding:34px 7vw 70px;border-top:1px solid var(--line);color:var(--ink)}
+.review-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.review-heading h3{font:32px Georgia,serif;font-weight:400;margin:8px 0}
+.review-summary{font-size:12px;color:var(--muted)}
+.review-list{display:grid;gap:0;margin:20px 0 36px}
+.review-item{padding:20px 0;border-bottom:1px solid var(--line)}
+.review-item strong{font:17px Georgia,serif;font-weight:400}
+.review-stars{font-size:14px;letter-spacing:3px;margin:8px 0;color:#8b7048}
+.review-date{font-size:10px;color:var(--muted)}
+.review-body{font:14px/1.8 Georgia,serif;margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-form-wrap{max-width:620px;margin-top:35px}
+.review-form-wrap h4{font:25px Georgia,serif;font-weight:400;margin:0 0 8px}
+.review-form-wrap>p{font-size:12px;line-height:1.7;color:var(--muted)}
+.product-review-form{display:grid;gap:12px;margin-top:18px}
+.product-review-form input,.product-review-form select,.product-review-form textarea{box-sizing:border-box;width:100%;min-height:46px;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:#fff;color:#171715;font:13px Arial,sans-serif}
+.product-review-form textarea{min-height:120px;resize:vertical;line-height:1.6}
+.product-review-form label{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.product-review-form .detail-add{cursor:pointer}
+.product-review-form .detail-add:disabled{opacity:.55;cursor:wait}
+.review-form-message{min-height:18px;margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+@media(max-width:720px){.product-reviews{padding:28px 5vw 55px}.review-heading{align-items:flex-start;flex-direction:column}.review-heading h3{font-size:28px}}
 
 </style>
 </head>
@@ -394,7 +299,7 @@ body[dir=rtl] .success-meta{text-align:right}
 <div class="announcement" id="announcement">Delivery across Egypt — Cash on Delivery available</div>
 <header>
  <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
- <nav><a href="#collection" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><button class="nav-track" type="button" onclick="openTracking()" data-en="Track Order" data-ar="تتبّع طلبك">Track Order</button><a href="#footer" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
+ <nav><a href="#collection" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><a href="#footer" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
  <div class="actions"><button class="menu-btn" id="menuToggle" aria-label="Open menu" onclick="toggleMenu()">☰</button><button class="textbtn" onclick="setLang()">EN / AR</button><button class="textbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div>
  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
   <div class="menu-topbar">
@@ -408,7 +313,6 @@ body[dir=rtl] .success-meta{text-align:right}
     <a href="#collection" onclick="toggleMenu(false)" data-en="NEW IN" data-ar="وصل حديثاً">NEW IN</a>
     <a href="#collection" onclick="toggleMenu(false)" data-en="COLLECTION" data-ar="المجموعة">COLLECTION</a>
     <a href="#story" onclick="toggleMenu(false)" data-en="OUR WORLD" data-ar="عالم ديالو">OUR WORLD</a>
-    <button class="mobile-track-link" type="button" onclick="toggleMenu(false);openTracking()" data-en="TRACK YOUR ORDER" data-ar="تتبّع طلبك">TRACK YOUR ORDER</button>
   </div>
   <div class="menu-featured">
     <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
@@ -442,36 +346,36 @@ body[dir=rtl] .success-meta{text-align:right}
 </section>
 <div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">An Egyptian-Turkish fashion brand.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is an Egyptian-Turkish fashion brand bringing together creative vision and refined craftsmanship. We design premium clothing defined by clean aesthetics, understated elegance, and meticulous attention to detail.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px">Quietly Refined. Naturally Distinct.</p></section>
 <div id="siteSlot-before-footer"></div></main>
-<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">An Egyptian-Turkish fashion brand creating premium clothing through clean aesthetics, understated elegance and refined craftsmanship.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a><a href="#" onclick="event.preventDefault();openTracking()" data-en="Track your order" data-ar="تتبّع طلبك">Track your order</a></div></div><div><div class="foothead">Connect</div><div class="footlinks"><a href="mailto:deyalo.deyaloo@gmail.com">Email us</a><a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1JXuPujcNE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/201273156654" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.tiktok.com/@deyyalo" target="_blank" rel="noopener noreferrer">TikTok</a></div></div></div><div class="copyright"><span>© 2026 DEYALO. ALL RIGHTS RESERVED.</span><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div></footer>
-<div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img class="detail-image" id="detailImage" src="" alt="Product"><video id="detailVideo" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;background:#eee;border-radius:4px"></video><div class="detail-gallery" id="detailGallery"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" id="detailAdd" disabled>ADD TO BAG</button></div></div></div>
+<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">An Egyptian-Turkish fashion brand creating premium clothing through clean aesthetics, understated elegance and refined craftsmanship.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a></div></div><div><div class="foothead">Connect</div><div class="footlinks"><a href="mailto:deyalo.deyaloo@gmail.com">Email us</a><a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1JXuPujcNE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/201273156654" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.tiktok.com/@deyyalo" target="_blank" rel="noopener noreferrer">TikTok</a></div></div></div><div class="copyright"><span>© 2026 DEYALO. ALL RIGHTS RESERVED.</span><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div></footer>
+<div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img class="detail-image" id="detailImage" src="" alt="Product"><div class="detail-gallery" id="detailGallery"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" id="detailAdd" disabled>ADD TO BAG</button></div></div><section class="product-reviews" id="productReviews" aria-live="polite">
+ <div class="review-heading">
+  <div><div class="eyebrow">CLIENT VOICES</div><h3>Customer Reviews</h3></div>
+  <div class="review-summary" id="reviewSummary">Loading reviews…</div>
+ </div>
+ <div class="review-list" id="reviewList"><p class="variant-note">Loading approved reviews…</p></div>
+ <div class="review-form-wrap">
+  <h4>Share your experience</h4>
+  <p>Your review will appear after it is approved by DeYalo.</p>
+  <form class="product-review-form" id="productReviewForm">
+   <input id="reviewerName" name="reviewer_name" type="text" maxlength="60" minlength="2" autocomplete="name" required placeholder="Your name" aria-label="Your name">
+   <input id="reviewerEmail" name="reviewer_email" type="email" maxlength="254" autocomplete="email" required placeholder="Email address" aria-label="Email address">
+   <label for="reviewRating">Your rating</label>
+   <select id="reviewRating" name="rating" required>
+    <option value="">Choose a rating</option>
+    <option value="5">★★★★★ — Excellent</option>
+    <option value="4">★★★★ — Very good</option>
+    <option value="3">★★★ — Good</option>
+    <option value="2">★★ — Fair</option>
+    <option value="1">★ — Poor</option>
+   </select>
+   <textarea id="reviewText" name="review_text" minlength="10" maxlength="1500" required rows="4" placeholder="Tell us about the product (10–1500 characters)"></textarea>
+   <button class="detail-add" id="submitReviewBtn" type="submit">SUBMIT REVIEW</button>
+   <p id="reviewFormMessage" class="review-form-message" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
-<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>EMAIL ADDRESS / البريد الإلكتروني (اختياري)</label><input id="customerEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com"><small style="color:#777;font-size:11px">اختياري — لو أضفت بريدك هنرسل لك رابط متابعة الطلب تلقائيًا.</small></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
-<div class="modal premium-modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
- <div class="premium-dialog success-dialog">
-  <button class="premium-close" type="button" onclick="closeOrderSuccess()" aria-label="Close">×</button>
-  <div class="success-mark" aria-hidden="true">✓</div>
-  <div class="eyebrow" data-en="DEYALO — ORDER RECEIVED" data-ar="ديالو — تم استلام الطلب">DEYALO — ORDER RECEIVED</div>
-  <h2 id="successTitle" data-en="Thank you. Your order is complete." data-ar="شكرًا لثقتك. تم استلام طلبك بنجاح.">Thank you. Your order is complete.</h2>
-  <p class="success-copy" data-en="Your order has been received. Keep your private tracking link to see live status updates whenever our team changes your order status." data-ar="تم استلام طلبك بنجاح. احتفظ برابط المتابعة الخاص لمشاهدة تحديثات الحالة تلقائيًا كلما حدّث فريقنا طلبك.">Your order has been received. Keep your private tracking link to see live status updates whenever our team changes your order status.</p>
-  <p id="successEmailNotice" class="success-copy" aria-live="polite"></p><div class="success-meta"><div><span data-en="PAYMENT" data-ar="الدفع">PAYMENT</span><strong data-en="Cash on delivery" data-ar="الدفع عند الاستلام">Cash on delivery</strong></div><div><span data-en="TOTAL" data-ar="الإجمالي">الإجمالي</span><strong id="successOrderTotal">EGP 0</strong></div></div>
-  <button class="premium-primary" type="button" onclick="openTrackingFromSuccess()" data-en="VIEW ORDER STATUS" data-ar="عرض حالة الطلب">VIEW ORDER STATUS</button>\n  <button class="premium-secondary" type="button" onclick="copyPrivateTrackingLink()" data-en="COPY PRIVATE TRACKING LINK" data-ar="نسخ رابط متابعة الطلب">COPY PRIVATE TRACKING LINK</button>
-  <button class="premium-secondary" type="button" onclick="shareOrderOnWhatsApp()" data-en="CONTACT DEYALO ON WHATSAPP" data-ar="تواصل مع DeYalo على واتساب">CONTACT DEYALO ON WHATSAPP</button>
-  <button class="premium-secondary" type="button" onclick="closeOrderSuccess();window.scrollTo({top:0,behavior:'smooth'})" data-en="CONTINUE SHOPPING" data-ar="متابعة التسوق">CONTINUE SHOPPING</button>
- </div>
-</div>
-<div class="modal premium-modal" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle" aria-hidden="true">
- <div class="premium-dialog tracking-dialog">
-  <button class="premium-close" type="button" onclick="closeTracking()" aria-label="Close">×</button>
-  <div class="eyebrow" data-en="DEYALO — ORDER SERVICE" data-ar="ديالو — خدمة متابعة الطلبات">DEYALO — ORDER SERVICE</div>
-  <h2 id="trackingTitle" data-en="Your order status." data-ar="حالة طلبك.">Your order status.</h2>
-  <p class="tracking-intro" id="trackingIntro" data-en="Your private order link opens this page directly. No order number is needed." data-ar="رابط المتابعة الخاص بيفتح حالة طلبك مباشرة. مش محتاج رقم طلب.">Your private order link opens this page directly. No order number is needed.</p>
-  <div id="trackingError" class="tracking-error" role="alert" aria-live="polite"></div>
-  <div id="trackingResult" class="tracking-result visible" aria-live="polite"></div>
-  <button type="button" class="premium-secondary" onclick="contactTrackingSupport()" data-en="NEED HELP? CONTACT US ON WHATSAPP" data-ar="محتاج مساعدة؟ تواصل معنا على واتساب">NEED HELP? CONTACT US ON WHATSAPP</button>
-  <div class="tracking-privacy" data-en="Your order status refreshes automatically while this page is open. Keep this private link to yourself." data-ar="حالة طلبك بتتحدث تلقائيًا والصفحة مفتوحة. احتفظ بالرابط الخاص وما تشاركوش مع حد.">Your order status refreshes automatically while this page is open. Keep this private link to yourself.</div>
- </div>
-</div>
-<div class="premium-toast" id="premiumToast" role="status" aria-live="polite"></div>
+<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
 <script>
 const STORE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const STORE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
@@ -487,12 +391,84 @@ function renderCategories(){const sel=$('categoryFilter'),old=sel.value,cats=[..
 const COLOR_HEX={Black:'#111',White:'#fff',Charcoal:'#444',Grey:'#8b8b87',Navy:'#18243a',Blue:'#315b9a','Light Blue':'#a9c7dc',Beige:'#d8c7a5','Off White':'#f5f5f2',Cream:'#f1e7d0',Brown:'#76513b',Camel:'#b58a61',Olive:'#626b45',Khaki:'#a49a73',Green:'#355b48',Burgundy:'#6e2638',Red:'#a63d40',Pink:'#d8a6a8',Mauve:'#8b789a',Yellow:'#d5b84b'};
 function colorHexFor(v){const s=String(v||'').trim(),a={'أسود':'Black','اسود':'Black','أبيض':'White','ابيض':'White','رمادي':'Grey','كحلي':'Navy','أزرق':'Blue','ازرق':'Blue','بيج':'Beige','بني':'Brown','زيتي':'Olive','أخضر':'Green','اخضر':'Green','أحمر':'Red','احمر':'Red','وردي':'Pink'};return COLOR_HEX[a[s]||s]||'#d8d8d8';}
 function variantRows(id){return variantInventory[String(id)]||[];}function availableFor(id,color,size){const r=variantRows(id).find(x=>x.color===color&&x.size===size);return Number(r?.quantity||0);}
-function openProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;selectedSize='';selectedColor='';$('detailName').textContent=currentLang==='ar'?(p.name_ar||p.name_en):p.name_en;$('detailPrice').textContent=money(p.price);$('detailImage').src=p.image_url||'';const detailVideo=$('detailVideo');if(p.video_url){detailVideo.src=p.video_url;detailVideo.style.display='block';}else{detailVideo.pause();detailVideo.removeAttribute('src');detailVideo.load();detailVideo.style.display='none';}$('detailDescription').textContent=currentLang==='ar'?'قطعة مختارة من مجموعة DeYalo.':'A considered piece from the DeYalo collection.';const sizes=Array.isArray(p.sizes)?p.sizes:(typeof p.sizes==='string'?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[]),rows=variantRows(id),colors=(Array.isArray(p.colors)?p.colors:[]).filter(c=>rows.some(r=>r.color===c&&Number(r.quantity)>0));const first=colors.flatMap(color=>sizes.map(size=>({color,size,qty:availableFor(id,color,size)}))).find(x=>x.qty>0);if(first){selectedColor=first.color;selectedSize=first.size;}$('colorLabel').textContent=currentLang==='ar'?'اللون':'COLOUR';$('sizeLabel').textContent=currentLang==='ar'?'المقاس':'SIZE';$('detailColors').innerHTML=colors.length?colors.map(c=>`<button type="button" class="detail-color" data-color="${escapeHTML(c)}" aria-label="${escapeHTML(c)}" onclick="selectProductColor('${escapeHTML(c)}','${String(id)}')"><span class="color-chip" style="background:${colorHexFor(c)}"></span></button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';$('detailSizes').innerHTML=sizes.map(s=>`<button type="button" class="detail-size" data-size="${escapeHTML(s)}" onclick="selectProductSize('${escapeHTML(s)}','${String(id)}')">${escapeHTML(s)}</button>`).join('');$('detailGallery').innerHTML=(Array.isArray(p.gallery_urls)?p.gallery_urls:[]).map(u=>`<img src="${escapeHTML(u)}" onclick="$('detailImage').src=this.src">`).join('');updateVariantOptions(id);$('detailAdd').onclick=()=>{if(selectedColor&&selectedSize&&availableFor(id,selectedColor,selectedSize)>0){addToBag(id,selectedColor,selectedSize);closeProduct();}};$('productDetail').classList.add('open');if(!productHistoryActive){history.pushState({deyaloProductDetail:true},'',location.href);productHistoryActive=true;}window.scrollTo(0,0);}
+
+// Product reviews use the existing product_reviews table and submit_product_review RPC.
+let activeReviewProductId = null;
+let productReviewLoadToken = 0;
+
+function bindProductReviewForm(){
+ const form=$('productReviewForm');
+ if(!form||form.dataset.bound==='true')return;
+ form.dataset.bound='true';
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const button=$('submitReviewBtn'),message=$('reviewFormMessage');
+  if(!activeReviewProductId){message.textContent='Please reopen the product and try again.';return;}
+  if(!form.reportValidity())return;
+  button.disabled=true;
+  message.textContent='Submitting your review…';
+  try{
+   const {error}=await storeDB.rpc('submit_product_review',{
+    p_product_id:activeReviewProductId,
+    p_reviewer_name:$('reviewerName').value.trim(),
+    p_reviewer_email:$('reviewerEmail').value.trim(),
+    p_rating:Number($('reviewRating').value),
+    p_review_text:$('reviewText').value.trim()
+   });
+   if(error)throw error;
+   form.reset();
+   message.textContent='Thank you. Your review was received and is waiting for approval.';
+  }catch(error){
+   console.error('DeYalo review submission failed:',error);
+   message.textContent=error?.message||'We could not submit your review. Please try again.';
+  }finally{
+   button.disabled=false;
+  }
+ });
+}
+
+async function loadProductReviews(productId){
+ const productIdText=String(productId||'');
+ activeReviewProductId=productIdText||null;
+ const token=++productReviewLoadToken;
+ const summary=$('reviewSummary'),list=$('reviewList');
+ if(!summary||!list||!productIdText)return;
+ summary.textContent='Loading reviews…';
+ list.innerHTML='<p class="variant-note">Loading approved reviews…</p>';
+ try{
+  const {data,error}=await storeDB.rpc('get_approved_product_reviews',{p_product_id:productIdText});
+  if(token!==productReviewLoadToken)return;
+  if(error)throw error;
+  const rows=Array.isArray(data)?data:[];
+  const average=rows.length?rows.reduce((sum,row)=>sum+Number(row.rating||0),0)/rows.length:0;
+  summary.textContent=rows.length?('★ '+average.toFixed(1)+' / 5 · '+rows.length+' '+(rows.length===1?'review':'reviews')):'No reviews yet';
+  if(!rows.length){
+   list.innerHTML='<p class="variant-note">Be the first to share your experience.</p>';
+   return;
+  }
+  list.innerHTML=rows.map(row=>{
+   const rating=Math.max(1,Math.min(5,Number(row.rating)||0));
+   const date=row.created_at?new Date(row.created_at):null;
+   const dateText=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString(currentLang==='ar'?'ar-EG':'en-US',{year:'numeric',month:'short',day:'numeric'}):'';
+   return '<article class="review-item"><strong>'+escapeHTML(row.reviewer_name||'DeYalo Customer')+'</strong>'+
+    '<div class="review-stars" aria-label="'+rating+' out of 5 stars">'+'★'.repeat(rating)+'☆'.repeat(5-rating)+'</div>'+
+    (dateText?'<div class="review-date">'+escapeHTML(dateText)+'</div>':'')+
+    '<p class="review-body">'+escapeHTML(row.review_text||'')+'</p></article>';
+  }).join('');
+ }catch(error){
+  if(token!==productReviewLoadToken)return;
+  console.warn('DeYalo approved reviews could not be loaded:',error?.message||error);
+  summary.textContent='Reviews are temporarily unavailable.';
+  list.innerHTML='<p class="variant-note">Please try again later.</p>';
+ }
+}
+
+function openProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;selectedSize='';selectedColor='';$('detailName').textContent=currentLang==='ar'?(p.name_ar||p.name_en):p.name_en;$('detailPrice').textContent=money(p.price);$('detailImage').src=p.image_url||'';$('detailDescription').textContent=currentLang==='ar'?'قطعة مختارة من مجموعة DeYalo.':'A considered piece from the DeYalo collection.';const sizes=Array.isArray(p.sizes)?p.sizes:(typeof p.sizes==='string'?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[]),rows=variantRows(id),colors=[...new Set(rows.filter(r=>Number(r.quantity)>0).map(r=>String(r.color||'').trim()).filter(Boolean))];const first=colors.flatMap(color=>sizes.map(size=>({color,size,qty:availableFor(id,color,size)}))).find(x=>x.qty>0);if(first){selectedColor=first.color;selectedSize=first.size;}$('colorLabel').textContent=currentLang==='ar'?'اللون':'COLOUR';$('sizeLabel').textContent=currentLang==='ar'?'المقاس':'SIZE';$('detailColors').innerHTML=colors.length?colors.map(c=>`<button type="button" class="detail-color" data-color="${escapeHTML(c)}" aria-label="${escapeHTML(c)}" onclick="selectProductColor('${escapeHTML(c)}','${String(id)}')"><span class="color-chip" style="background:${colorHexFor(c)}"></span></button>`).join(''):'<span class="variant-note">لا توجد ألوان متاحة حاليًا</span>';$('detailSizes').innerHTML=sizes.map(s=>`<button type="button" class="detail-size" data-size="${escapeHTML(s)}" onclick="selectProductSize('${escapeHTML(s)}','${String(id)}')">${escapeHTML(s)}</button>`).join('');$('detailGallery').innerHTML=(Array.isArray(p.gallery_urls)?p.gallery_urls:[]).map(u=>`<img src="${escapeHTML(u)}" onclick="$('detailImage').src=this.src">`).join('');updateVariantOptions(id);$('detailAdd').onclick=()=>{if(selectedColor&&selectedSize&&availableFor(id,selectedColor,selectedSize)>0){addToBag(id,selectedColor,selectedSize);closeProduct();}};$('productDetail').classList.add('open');if(!productHistoryActive){history.pushState({deyaloProductDetail:true},'',location.href);productHistoryActive=true;}window.scrollTo(0,0);loadProductReviews(id);bindProductReviewForm();}
 function updateVariantOptions(id){document.querySelectorAll('.detail-color').forEach(b=>b.classList.toggle('selected',b.dataset.color===selectedColor));document.querySelectorAll('.detail-size').forEach(b=>{b.disabled=!selectedColor||availableFor(id,selectedColor,b.dataset.size)<1;b.classList.toggle('selected',b.dataset.size===selectedSize);});const qty=selectedColor&&selectedSize?availableFor(id,selectedColor,selectedSize):0;$('variantAvailability').textContent=selectedColor&&selectedSize?(currentLang==='ar'?'المتاح: ':'Available: ')+qty:(currentLang==='ar'?'اختار اللون والمقاس':'Choose a colour and size');$('detailAdd').disabled=qty<1;}
 function selectProductColor(color,id){selectedColor=color;const p=products.find(x=>String(x.id)===String(id)),sizes=Array.isArray(p?.sizes)?p.sizes:(typeof p?.sizes==='string'?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[]);selectedSize=sizes.find(s=>availableFor(id,color,s)>0)||'';updateVariantOptions(id);}
 function selectProductSize(size,id){if(availableFor(id,selectedColor,size)<1)return;selectedSize=size;updateVariantOptions(id);}
-function closeProduct(){if(!$('productDetail').classList.contains('open'))return;$('productDetail').classList.remove('open');if(productHistoryActive){productHistoryActive=false;history.back();}}
-window.addEventListener('popstate',()=>{if($('productDetail').classList.contains('open')){$('productDetail').classList.remove('open');productHistoryActive=false;}});
+function closeProduct(){if(!$('productDetail').classList.contains('open'))return;$('productDetail').classList.remove('open');activeReviewProductId=null;productReviewLoadToken++;if(productHistoryActive){productHistoryActive=false;history.back();}}
+window.addEventListener('popstate',()=>{if($('productDetail').classList.contains('open')){$('productDetail').classList.remove('open');activeReviewProductId=null;productReviewLoadToken++;productHistoryActive=false;}});
 
 // Support the familiar iPhone left-edge-to-right swipe to return to the collection.
 // Native Safari/WebView back gestures still work through the history entry below.
@@ -585,123 +561,10 @@ function renderCheckoutSummary(){const subtotal=bag.reduce((s,p)=>s+Number(p.pri
 async function loadCheckoutAreas(){const gov=$('governorate');gov.innerHTML='<option value="">Choose governorate</option>';const {data,error}=await storeDB.from('shipping_areas').select('governorate,shipping_price').eq('is_active',true).order('governorate');if(error)throw error;const map=new Map();(data||[]).forEach(r=>{if(r.governorate&&!map.has(r.governorate))map.set(r.governorate,{governorate:r.governorate,shipping_price:Number(r.shipping_price)||0});});activeShippingAreas=[...map.values()];activeShippingAreas.forEach(r=>{const o=document.createElement('option');o.value=r.governorate;o.textContent=r.governorate;gov.appendChild(o);});gov.onchange=renderCheckoutSummary;}
 async function openCheckout(){if(!bag.length)return;closeCart();$('checkoutModal').classList.add('open');$('checkoutError').textContent='';$('checkoutSubmit').disabled=true;try{await loadCheckoutAreas();renderCheckoutSummary();}catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات وأسعار الشحن: '+(e.message||e);console.error(e);}}
 function closeCheckout(){$('checkoutModal').classList.remove('open');}
-async function submitOrder(event){
- event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;
- const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة أولاً.';return;}
- const phone=$('customerPhone').value.trim().replace(/[\s-]/g,'');
- if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(phone)){$('checkoutError').textContent='من فضلك أدخل رقم موبايل مصري صحيح.';return;}
- if(!bag.length){$('checkoutError').textContent=currentLang==='ar'?'الحقيبة فارغة.':'Your bag is empty.';return;}
- const subtotal=bag.reduce((sum,p)=>sum+Number(p.price)*p.qty,0),shipping=Number(area.shipping_price),total=subtotal+shipping;
- const details=bag.map(p=>(p.name_en||'Product')+' | اللون: '+p.color+' | المقاس: '+p.size+' × '+p.qty+' | '+money(p.price*p.qty)).join(' ; ');
- const customerEmail=$('customerEmail')?.value.trim()||'';const address='المحافظة: '+area.governorate+'\nالعنوان: '+$('streetAddress').value.trim()+'\nرقم بديل: '+$('customerPhoneAlt').value.trim()+'\nالبريد الإلكتروني: '+(customerEmail||'غير مقدم')+'\nملاحظات: '+$('deliveryNotes').value.trim()+'\nالشحن: '+money(shipping)+'\nطريقة الدفع: الدفع عند الاستلام\nتفاصيل المنتجات: '+details;
- const button=$('checkoutSubmit');button.disabled=true;button.textContent=currentLang==='ar'?'جارٍ إرسال الطلب…':'PLACING ORDER…';$('checkoutError').textContent='';
- try{
-  const items=bag.map(p=>({product_id:p.id,color:p.color,size:p.size,quantity:p.qty}));
-  const {data:order,error}=await storeDB.rpc('create_deyalo_order',{p_customer_name:$('customerName').value.trim(),p_phone:phone,p_address:address,p_total:total,p_items:items});
-  if(error)throw error;
-  const orderId=typeof order==='string'?order:(Array.isArray(order)?order[0]?.id:order?.id);
-  if(!orderId)throw new Error('Order was created but the confirmation reference was not returned. Contact store support before submitting again.');
-  let trackingToken='';
-  const contactResult=await storeDB.rpc('register_deyalo_order_contact',{p_order_id:orderId,p_phone:phone,p_email:customerEmail||null});
-  if(!contactResult.error)trackingToken=typeof contactResult.data==='string'?contactResult.data:(contactResult.data?.tracking_token||contactResult.data?.token);
-  let emailSendResult=null;
-  if(customerEmail && trackingToken){
-    try{
-      const {data,error}=await storeDB.functions.invoke('send-order-confirmation',{body:{tracking_token:trackingToken}});
-      if(error)throw error;
-      emailSendResult=data;
-    }catch(emailError){
-      console.error('Order email could not be sent:',emailError);
-      emailSendResult={sent:false};
-    }
-  }
-  bag=[];renderCart();form.reset();closeCheckout();loadStoreProducts();
-  openOrderSuccess(orderId,total,phone,trackingToken,customerEmail,emailSendResult);
-  if(!trackingToken)showPremiumToast(currentLang==='ar'?'تم استلام طلبك. تواصل معنا على واتساب للحصول على رابط المتابعة.':'Order received. Contact us on WhatsApp for your tracking link.');
- }catch(e){
-  console.error(e);$('checkoutError').textContent='تعذر تسجيل الطلب: '+(e.message||e.details||e.hint||'خطأ غير معروف')+' — لم يتم تأكيد الطلب أو خصم المخزون.';
- }finally{button.disabled=!selectedShipping();button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';}
-}
-
-let lastSuccessfulOrderId='';
-let lastSuccessfulOrderPhone='';
-let lastSuccessfulOrderTotal=0;
-let lastSuccessfulTrackingToken='';
-let lastSuccessfulEmail='';
-const orderStatusStages=['new','confirmed','processing','shipped','delivered'];
-let orderTrackingPollTimer=null;let orderTrackingLastStatus='';let orderTrackingBusy=false;
-function statusText(status){
- const ar=currentLang==='ar';
- const labels={new:ar?'تم استلام الطلب':'Order received',confirmed:ar?'تم تأكيد الطلب':'Order confirmed',processing:ar?'قيد التجهيز':'Preparing your order',shipped:ar?'خرج للشحن':'Out for delivery',delivered:ar?'تم التسليم':'Delivered',cancelled:ar?'تم إلغاء الطلب':'Order cancelled'};
- return labels[String(status||'new').toLowerCase()]||(ar?'قيد المراجعة':'Being reviewed');
-}
-function showPremiumToast(message){
- const el=$('premiumToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(showPremiumToast.timer);showPremiumToast.timer=setTimeout(()=>el.classList.remove('show'),2400);
-}
-function orderTrackingUrl(token){const u=new URL(window.location.href);u.hash='';u.searchParams.set('track',token);return u.toString();}
-function openOrderSuccess(orderId,total,phone,token,email,emailSendResult){
- lastSuccessfulOrderId=String(orderId||'');lastSuccessfulOrderPhone=String(phone||'');lastSuccessfulOrderTotal=Number(total||0);lastSuccessfulTrackingToken=String(token||'');lastSuccessfulEmail=String(email||'');
- $('successOrderTotal').textContent=money(total);
- const emailNotice=$('successEmailNotice');
- if(emailNotice){
-  emailNotice.textContent=email?(emailSendResult?.sent?(currentLang==='ar'?'تم إرسال رابط المتابعة إلى بريدك الإلكتروني.':'Your tracking link has been emailed to you.'):(currentLang==='ar'?'تعذر إرسال البريد الآن. تأكد من بريدك أو تواصل معنا.':'We could not send the email right now. Please contact us for your tracking link.')):(currentLang==='ar'?'أضف بريدك في الطلب القادم لاستلام رابط المتابعة بالبريد.':'Add your email at checkout to receive the tracking link by email.');
- }
- $('orderSuccessModal').classList.add('open');$('orderSuccessModal').setAttribute('aria-hidden','false');
-}
-function shareOrderOnWhatsApp(){
- if(!lastSuccessfulTrackingToken){showPremiumToast(currentLang==='ar'?'رابط المتابعة غير متاح. تواصل معانا للمساعدة.':'Tracking link unavailable. Contact us for help.');return;}
- const link=orderTrackingUrl(lastSuccessfulTrackingToken);
- const message=currentLang==='ar'?'شكرًا لطلبك من DeYalo ❤️\\nتم استلام طلبك بنجاح.\\nلمتابعة حالة طلبك في أي وقت افتح الرابط الخاص ده:\\n'+link:'Thank you for your DeYalo order. Your order has been received. Follow its status anytime using your private link:\\n'+link;
- window.open('https://wa.me/201273156654?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
-}
-function closeOrderSuccess(){$('orderSuccessModal').classList.remove('open');$('orderSuccessModal').setAttribute('aria-hidden','true');}
-function openTracking(){
- closeOrderSuccess();const token=new URL(window.location.href).searchParams.get('track');
- $('trackingError').textContent='';$('trackingModal').classList.add('open');$('trackingModal').setAttribute('aria-hidden','false');
- if(token){loadTrackingByToken(token);startOrderTrackingAutoRefresh();}else {$('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'افتح رابط المتابعة الخاص اللي وصلك بعد الطلب. لو محتاج مساعدة، تواصل معانا على واتساب.':'Open the private tracking link sent after checkout. Contact us on WhatsApp if you need help.')+'</p>';}
-}
-function openTrackingFromSuccess(){
- if(!lastSuccessfulTrackingToken){showPremiumToast(currentLang==='ar'?'رابط المتابعة غير متاح حاليًا.':'Tracking link is not available.');return;}
- closeOrderSuccess();history.replaceState({},'',orderTrackingUrl(lastSuccessfulTrackingToken));openTracking();
-}
-function closeTracking(){$('trackingModal').classList.remove('open');$('trackingModal').setAttribute('aria-hidden','true');stopOrderTrackingAutoRefresh();}
-function startOrderTrackingAutoRefresh(){
- stopOrderTrackingAutoRefresh();
- orderTrackingPollTimer=setInterval(()=>{
-  if(document.visibilityState==='visible' && $('trackingModal').classList.contains('open')) refreshOrderTracking(true);
- },10000);
-}
-function stopOrderTrackingAutoRefresh(){
- if(orderTrackingPollTimer){clearInterval(orderTrackingPollTimer);orderTrackingPollTimer=null;}
-}
-document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible' && $('trackingModal')?.classList.contains('open')) refreshOrderTracking(true);
-});
-function contactTrackingSupport(){const msg=currentLang==='ar'?'مرحبًا DeYalo، أحتاج مساعدة في متابعة طلبي.':'Hello DeYalo, I need help tracking my order.';window.open('https://wa.me/201273156654?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');}
-function renderTrackingResult(order){
- const status=String(order.status||'new').toLowerCase(),date=order.created_at?new Date(order.created_at).toLocaleDateString(currentLang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'—',total=money(order.total_amount||0);
- const labels=currentLang==='ar'?['تم الاستلام','تم التأكيد','قيد التجهيز','خرج للشحن','تم التسليم']:['Received','Confirmed','Preparing','Shipped','Delivered'];
- let content='';
- if(status==='cancelled')content=`<div class="track-result-head"><div><div class="eyebrow">${currentLang==='ar'?'حالة الطلب':'ORDER STATUS'}</div><h3>${escapeHTML(statusText(status))}</h3></div><span class="track-status-pill">CANCELLED</span></div><div class="track-cancelled">${currentLang==='ar'?'تم إلغاء هذا الطلب. لو محتاج مساعدة، تواصل مع فريق DeYalo.':'This order has been cancelled. Contact DeYalo support if you need assistance.'}</div>`;
- else {const activeIndex=Math.max(0,orderStatusStages.indexOf(status));content=`<div class="track-result-head"><div><div class="eyebrow">${currentLang==='ar'?'حالة الطلب':'ORDER STATUS'}</div><h3>${escapeHTML(statusText(status))}</h3><p>${currentLang==='ar'?'تاريخ الطلب: ':'Placed on: '}${escapeHTML(date)}</p></div><span class="track-status-pill">${escapeHTML(status.toUpperCase())}</span></div><div class="track-timeline">${orderStatusStages.map((step,i)=>`<div class="track-step ${i<activeIndex?'done':i===activeIndex?'current':''}"><div class="track-dot">${i<activeIndex?'✓':i===activeIndex?'•':''}</div><span>${labels[i]}</span></div>`).join('')}</div>`;}
- content+=`<div class="track-summary"><div><span>${currentLang==='ar'?'الإجمالي':'TOTAL'}</span><strong>${escapeHTML(total)}</strong></div><div><span>${currentLang==='ar'?'تاريخ الطلب':'ORDER DATE'}</span><strong>${escapeHTML(date)}</strong></div><div><span>${currentLang==='ar'?'طريقة الدفع':'PAYMENT'}</span><strong>${currentLang==='ar'?'الدفع عند الاستلام':'Cash on delivery'}</strong></div></div><button type="button" class="track-refresh" onclick="refreshOrderTracking()">${currentLang==='ar'?'تحديث حالة الطلب ↻':'REFRESH STATUS ↻'}</button>`;
- $('trackingResult').innerHTML=content;$('trackingResult').classList.add('visible');
-}
-async function loadTrackingByToken(token,silent=false){
- const clean=String(token||'').trim();if(orderTrackingBusy)return;orderTrackingBusy=true;$('trackingError').textContent='';if(!silent)$('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'جارٍ تحميل حالة طلبك…':'Loading your order status…')+'</p>';
- if(!/^[a-f0-9]{64}$/i.test(clean)){orderTrackingBusy=false;$('trackingError').textContent=currentLang==='ar'?'رابط المتابعة غير صحيح. تواصل معانا على واتساب للمساعدة.':'This tracking link is invalid. Contact us on WhatsApp for help.';return;}
- try{const {data,error}=await storeDB.rpc('get_deyalo_order_tracking_by_token',{p_token:clean});if(error)throw error;const order=Array.isArray(data)?data[0]:data;if(!order||!order.id){$('trackingError').textContent=currentLang==='ar'?'الرابط غير صالح أو انتهت صلاحيته.':'This link is invalid or has expired.';return;}$('trackingResult').dataset.token=clean;const nextStatus=String(order.status||'new').toLowerCase();const changed=orderTrackingLastStatus && orderTrackingLastStatus!==nextStatus;orderTrackingLastStatus=nextStatus;renderTrackingResult(order);if(changed)showPremiumToast(currentLang==='ar'?'تم تحديث حالة طلبك تلقائيًا.':'Your order status has been updated.');}
- catch(e){console.error('Private tracking failed:',e);if(!silent)$('trackingError').textContent=currentLang==='ar'?'تعذر تحميل حالة الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.':'Unable to load your order. Try again or contact us on WhatsApp.';}
- finally{orderTrackingBusy=false;}
-}
-async function refreshOrderTracking(silent=true){const token=$('trackingResult').dataset.token||new URL(window.location.href).searchParams.get('track');if(token)await loadTrackingByToken(token,silent);}
+async function submitOrder(event){event.preventDefault();const form=$('checkoutForm');if(!form.reportValidity())return;const area=selectedShipping();if(!area){$('checkoutError').textContent='اختار المحافظة أولاً.';return;}const phone=$('customerPhone').value.trim().replace(/[\s-]/g,'');if(!/^(?:\+?20|0)?1[0125][0-9]{8}$/.test(phone)){$('checkoutError').textContent='من فضلك أدخل رقم موبايل مصري صحيح.';return;}const subtotal=bag.reduce((s,p)=>s+Number(p.price)*p.qty,0),shipping=Number(area.shipping_price),total=subtotal+shipping,details=bag.map(p=>(p.name_en||'Product')+' | اللون: '+p.color+' | المقاس: '+p.size+' × '+p.qty+' | '+money(p.price*p.qty)).join(' ; '),address='المحافظة: '+area.governorate+'\nالعنوان: '+$('streetAddress').value.trim()+'\nرقم بديل: '+$('customerPhoneAlt').value.trim()+'\nملاحظات: '+$('deliveryNotes').value.trim()+'\nالشحن: '+money(shipping)+'\nطريقة الدفع: الدفع عند الاستلام\nتفاصيل المنتجات: '+details,button=$('checkoutSubmit');button.disabled=true;button.textContent='جارٍ إرسال الطلب...';$('checkoutError').textContent='';try{const items=bag.map(p=>({product_id:p.id,color:p.color,size:p.size,quantity:p.qty}));const {data:order,error}=await storeDB.rpc('create_deyalo_order',{p_customer_name:$('customerName').value.trim(),p_phone:phone,p_address:address,p_total:total,p_items:items});if(error)throw error;bag=[];renderCart();form.reset();closeCheckout();loadStoreProducts();alert('تم استلام طلبك بنجاح. رقم الطلب: '+order.id+' — سنتواصل معك لتأكيده.');}catch(e){console.error(e);$('checkoutError').textContent='تعذر تسجيل الطلب: '+(e.message||e.details||e.hint||'خطأ غير معروف')+' — لم يتم تأكيد الطلب أو خصم المخزون.';}finally{button.disabled=!selectedShipping();button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';}}
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeTracking();closeOrderSuccess();closeCheckout();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
-
-$('orderSuccessModal').addEventListener('click',e=>{if(e.target===$('orderSuccessModal'))closeOrderSuccess();});
-$('trackingModal').addEventListener('click',e=>{if(e.target===$('trackingModal'))closeTracking();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 loadManagedSiteContent();loadStoreProducts();renderCart();
-const initialTrackToken=new URL(window.location.href).searchParams.get('track');if(initialTrackToken){setTimeout(()=>openTracking(),250);}
 </script>
 </body>
 </html>
