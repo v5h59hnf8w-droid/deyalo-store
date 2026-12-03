@@ -452,7 +452,7 @@ body[dir=rtl] .success-meta{text-align:right}
   <div class="success-mark" aria-hidden="true">✓</div>
   <div class="eyebrow" data-en="DEYALO — ORDER RECEIVED" data-ar="ديالو — تم استلام الطلب">DEYALO — ORDER RECEIVED</div>
   <h2 id="successTitle" data-en="Thank you. Your order is complete." data-ar="شكرًا لثقتك. تم استلام طلبك بنجاح.">Thank you. Your order is complete.</h2>
-  <p class="success-copy" data-en="Your order has been received successfully. Open your private tracking link below anytime. WhatsApp is our primary support channel; email is optional." data-ar="تم استلام طلبك بنجاح. افتح رابط المتابعة الخاص من الزر بالأسفل في أي وقت. واتساب هو وسيلة التواصل الأساسية، والبريد الإلكتروني اختياري.">Your order has been received successfully. Open your private tracking link below anytime. WhatsApp is our primary support channel; email is optional.</p>
+  <p class="success-copy" data-en="Your order has been received. Keep your private tracking link to see live status updates whenever our team changes your order status." data-ar="تم استلام طلبك بنجاح. احتفظ برابط المتابعة الخاص لمشاهدة تحديثات الحالة تلقائيًا كلما حدّث فريقنا طلبك.">Your order has been received. Keep your private tracking link to see live status updates whenever our team changes your order status.</p>
   <div class="success-meta"><div><span data-en="PAYMENT" data-ar="الدفع">PAYMENT</span><strong data-en="Cash on delivery" data-ar="الدفع عند الاستلام">Cash on delivery</strong></div><div><span data-en="TOTAL" data-ar="الإجمالي">الإجمالي</span><strong id="successOrderTotal">EGP 0</strong></div></div>
   <button class="premium-primary" type="button" onclick="openTrackingFromSuccess()" data-en="VIEW ORDER STATUS" data-ar="عرض حالة الطلب">VIEW ORDER STATUS</button>\n  <button class="premium-secondary" type="button" onclick="copyPrivateTrackingLink()" data-en="COPY PRIVATE TRACKING LINK" data-ar="نسخ رابط متابعة الطلب">COPY PRIVATE TRACKING LINK</button>
   <button class="premium-secondary" type="button" onclick="shareOrderOnWhatsApp()" data-en="CONTACT DEYALO ON WHATSAPP" data-ar="تواصل مع DeYalo على واتساب">CONTACT DEYALO ON WHATSAPP</button>
@@ -468,7 +468,7 @@ body[dir=rtl] .success-meta{text-align:right}
   <div id="trackingError" class="tracking-error" role="alert" aria-live="polite"></div>
   <div id="trackingResult" class="tracking-result visible" aria-live="polite"></div>
   <button type="button" class="premium-secondary" onclick="contactTrackingSupport()" data-en="NEED HELP? CONTACT US ON WHATSAPP" data-ar="محتاج مساعدة؟ تواصل معنا على واتساب">NEED HELP? CONTACT US ON WHATSAPP</button>
-  <div class="tracking-privacy" data-en="This private link is connected to your order. Keep it to yourself." data-ar="الرابط ده خاص بطلبك؛ احتفظ بيه وما تشاركوش مع حد.">This private link is connected to your order. Keep it to yourself.</div>
+  <div class="tracking-privacy" data-en="Your order status refreshes automatically while this page is open. Keep this private link to yourself." data-ar="حالة طلبك بتتحدث تلقائيًا والصفحة مفتوحة. احتفظ بالرابط الخاص وما تشاركوش مع حد.">Your order status refreshes automatically while this page is open. Keep this private link to yourself.</div>
  </div>
 </div>
 <div class="premium-toast" id="premiumToast" role="status" aria-live="polite"></div>
@@ -618,6 +618,7 @@ let lastSuccessfulOrderTotal=0;
 let lastSuccessfulTrackingToken='';
 let lastSuccessfulEmail='';
 const orderStatusStages=['new','confirmed','processing','shipped','delivered'];
+let orderTrackingPollTimer=null;let orderTrackingLastStatus='';let orderTrackingBusy=false;
 function statusText(status){
  const ar=currentLang==='ar';
  const labels={new:ar?'تم استلام الطلب':'Order received',confirmed:ar?'تم تأكيد الطلب':'Order confirmed',processing:ar?'قيد التجهيز':'Preparing your order',shipped:ar?'خرج للشحن':'Out for delivery',delivered:ar?'تم التسليم':'Delivered',cancelled:ar?'تم إلغاء الطلب':'Order cancelled'};
@@ -642,13 +643,25 @@ function closeOrderSuccess(){$('orderSuccessModal').classList.remove('open');$('
 function openTracking(){
  closeOrderSuccess();const token=new URL(window.location.href).searchParams.get('track');
  $('trackingError').textContent='';$('trackingModal').classList.add('open');$('trackingModal').setAttribute('aria-hidden','false');
- if(token)loadTrackingByToken(token);else $('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'افتح رابط المتابعة الخاص اللي وصلك بعد الطلب. لو محتاج مساعدة، تواصل معانا على واتساب.':'Open the private tracking link sent after checkout. Contact us on WhatsApp if you need help.')+'</p>';
+ if(token){loadTrackingByToken(token);startOrderTrackingAutoRefresh();}else {$('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'افتح رابط المتابعة الخاص اللي وصلك بعد الطلب. لو محتاج مساعدة، تواصل معانا على واتساب.':'Open the private tracking link sent after checkout. Contact us on WhatsApp if you need help.')+'</p>';}
 }
 function openTrackingFromSuccess(){
  if(!lastSuccessfulTrackingToken){showPremiumToast(currentLang==='ar'?'رابط المتابعة غير متاح حاليًا.':'Tracking link is not available.');return;}
  closeOrderSuccess();history.replaceState({},'',orderTrackingUrl(lastSuccessfulTrackingToken));openTracking();
 }
-function closeTracking(){$('trackingModal').classList.remove('open');$('trackingModal').setAttribute('aria-hidden','true');}
+function closeTracking(){$('trackingModal').classList.remove('open');$('trackingModal').setAttribute('aria-hidden','true');stopOrderTrackingAutoRefresh();}
+function startOrderTrackingAutoRefresh(){
+ stopOrderTrackingAutoRefresh();
+ orderTrackingPollTimer=setInterval(()=>{
+  if(document.visibilityState==='visible' && $('trackingModal').classList.contains('open')) refreshOrderTracking(true);
+ },10000);
+}
+function stopOrderTrackingAutoRefresh(){
+ if(orderTrackingPollTimer){clearInterval(orderTrackingPollTimer);orderTrackingPollTimer=null;}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible' && $('trackingModal')?.classList.contains('open')) refreshOrderTracking(true);
+});
 function contactTrackingSupport(){const msg=currentLang==='ar'?'مرحبًا DeYalo، أحتاج مساعدة في متابعة طلبي.':'Hello DeYalo, I need help tracking my order.';window.open('https://wa.me/201273156654?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');}
 function renderTrackingResult(order){
  const status=String(order.status||'new').toLowerCase(),date=order.created_at?new Date(order.created_at).toLocaleDateString(currentLang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'—',total=money(order.total_amount||0);
@@ -659,13 +672,14 @@ function renderTrackingResult(order){
  content+=`<div class="track-summary"><div><span>${currentLang==='ar'?'الإجمالي':'TOTAL'}</span><strong>${escapeHTML(total)}</strong></div><div><span>${currentLang==='ar'?'تاريخ الطلب':'ORDER DATE'}</span><strong>${escapeHTML(date)}</strong></div><div><span>${currentLang==='ar'?'طريقة الدفع':'PAYMENT'}</span><strong>${currentLang==='ar'?'الدفع عند الاستلام':'Cash on delivery'}</strong></div></div><button type="button" class="track-refresh" onclick="refreshOrderTracking()">${currentLang==='ar'?'تحديث حالة الطلب ↻':'REFRESH STATUS ↻'}</button>`;
  $('trackingResult').innerHTML=content;$('trackingResult').classList.add('visible');
 }
-async function loadTrackingByToken(token){
- const clean=String(token||'').trim();$('trackingError').textContent='';$('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'جارٍ تحميل حالة طلبك…':'Loading your order status…')+'</p>';
- if(!/^[a-f0-9]{64}$/i.test(clean)){$('trackingError').textContent=currentLang==='ar'?'رابط المتابعة غير صحيح. تواصل معانا على واتساب للمساعدة.':'This tracking link is invalid. Contact us on WhatsApp for help.';return;}
- try{const {data,error}=await storeDB.rpc('get_deyalo_order_tracking_by_token',{p_token:clean});if(error)throw error;const order=Array.isArray(data)?data[0]:data;if(!order||!order.id){$('trackingError').textContent=currentLang==='ar'?'الرابط غير صالح أو انتهت صلاحيته.':'This link is invalid or has expired.';return;}$('trackingResult').dataset.token=clean;renderTrackingResult(order);}
- catch(e){console.error('Private tracking failed:',e);$('trackingError').textContent=currentLang==='ar'?'تعذر تحميل حالة الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.':'Unable to load your order. Try again or contact us on WhatsApp.';}
+async function loadTrackingByToken(token,silent=false){
+ const clean=String(token||'').trim();if(orderTrackingBusy)return;orderTrackingBusy=true;$('trackingError').textContent='';if(!silent)$('trackingResult').innerHTML='<p>'+(currentLang==='ar'?'جارٍ تحميل حالة طلبك…':'Loading your order status…')+'</p>';
+ if(!/^[a-f0-9]{64}$/i.test(clean)){orderTrackingBusy=false;$('trackingError').textContent=currentLang==='ar'?'رابط المتابعة غير صحيح. تواصل معانا على واتساب للمساعدة.':'This tracking link is invalid. Contact us on WhatsApp for help.';return;}
+ try{const {data,error}=await storeDB.rpc('get_deyalo_order_tracking_by_token',{p_token:clean});if(error)throw error;const order=Array.isArray(data)?data[0]:data;if(!order||!order.id){$('trackingError').textContent=currentLang==='ar'?'الرابط غير صالح أو انتهت صلاحيته.':'This link is invalid or has expired.';return;}$('trackingResult').dataset.token=clean;const nextStatus=String(order.status||'new').toLowerCase();const changed=orderTrackingLastStatus && orderTrackingLastStatus!==nextStatus;orderTrackingLastStatus=nextStatus;renderTrackingResult(order);if(changed)showPremiumToast(currentLang==='ar'?'تم تحديث حالة طلبك تلقائيًا.':'Your order status has been updated.');}
+ catch(e){console.error('Private tracking failed:',e);if(!silent)$('trackingError').textContent=currentLang==='ar'?'تعذر تحميل حالة الطلب. حاول مرة أخرى أو تواصل معنا على واتساب.':'Unable to load your order. Try again or contact us on WhatsApp.';}
+ finally{orderTrackingBusy=false;}
 }
-async function refreshOrderTracking(){const token=$('trackingResult').dataset.token||new URL(window.location.href).searchParams.get('track');if(token)await loadTrackingByToken(token);}
+async function refreshOrderTracking(silent=true){const token=$('trackingResult').dataset.token||new URL(window.location.href).searchParams.get('track');if(token)await loadTrackingByToken(token,silent);}
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeTracking();closeOrderSuccess();closeCheckout();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 
