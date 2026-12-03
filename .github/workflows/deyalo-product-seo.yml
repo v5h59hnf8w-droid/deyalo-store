@@ -1,3 +1,4 @@
+
 name: DeYalo Product SEO Sync
 
 on:
@@ -9,8 +10,10 @@ on:
       - main
     paths:
       - ".github/workflows/deyalo-product-seo.yml"
+      - "index.html"
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -340,8 +343,6 @@ jobs:
               '<meta name="description" content="DeYalo — considered essentials, refined silhouettes and premium everyday clothing. Shop the collection and track your order.">';
             const canonical = '<link rel="canonical" href="https://deyalo.co/">';
 
-            // Add a homepage description when the current storefront has none.
-            // Do not require an exact description string: the live index.html may differ.
             if (!/<meta\s+name=["']description["']/i.test(html)) {
               if (!/<\/head>/i.test(html)) {
                 throw new Error("Homepage head closing tag not found. Storefront not modified.");
@@ -349,7 +350,6 @@ jobs:
               html = html.replace(/<\/head>/i, `  ${descriptionTag}\n</head>`);
             }
 
-            // Ensure there is a canonical link without duplicating an existing one.
             if (!/rel=["']canonical["']/i.test(html)) {
               if (!/<\/head>/i.test(html)) {
                 throw new Error("Homepage head closing tag not found. Storefront not modified.");
