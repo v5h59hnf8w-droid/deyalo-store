@@ -338,27 +338,6 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
 @media(max-width:760px){#app #view-dashboard .dash-main-grid,#app #view-dashboard .dash-lower-grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 
-
-<style id="deyalo-customer-care-styles">
-#view-customer-care .care-layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr);gap:14px}
-#view-customer-care .care-list{max-height:650px;overflow:auto}
-#view-customer-care .care-conversation{padding:14px;border-bottom:1px solid #eee;cursor:pointer}
-#view-customer-care .care-conversation:hover,#view-customer-care .care-conversation.active{background:#f5f5f5}
-#view-customer-care .care-conversation strong{display:block;font-size:12px}
-#view-customer-care .care-conversation small{display:block;color:#777;font-size:10px;margin-top:5px;line-height:1.7}
-#view-customer-care .care-chat{min-height:260px;max-height:430px;overflow:auto;padding:16px;background:#fafafa;display:grid;align-content:start;gap:10px}
-#view-customer-care .care-message{max-width:85%;padding:10px 12px;background:#fff;border:1px solid #e5e5e5;border-radius:10px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-#view-customer-care .care-message.agent{justify-self:start;background:#111;color:#fff;border-color:#111}
-#view-customer-care .care-message.customer{justify-self:end}
-#view-customer-care .care-message small{display:block;font-size:9px;opacity:.65;margin-top:5px}
-#view-customer-care .care-detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #eee}
-#view-customer-care .care-compose{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px}
-#view-customer-care .care-compose textarea{min-height:65px;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:10px;font:12px inherit}
-#view-customer-care .care-meta{font-size:11px;color:#777;line-height:1.9}
-#view-customer-care .care-empty{padding:30px;text-align:center;color:#888;font-size:12px}
-@media(max-width:760px){#view-customer-care .care-layout{grid-template-columns:1fr}#view-customer-care .care-list{max-height:330px}#view-customer-care .care-chat{max-height:360px}}
-</style>
-
 </head>
 <body>
 <div id="deyaloOrderNotice" role="status" aria-live="polite">
@@ -408,7 +387,6 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     <button data-view="products" id="navProducts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg></span><span class="nav-text">المنتجات</span></button>
     <button data-view="reviews" id="navReviews" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
     <button data-view="inventory" id="navInventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path></svg></span><span class="nav-text">المخزون</span></button>
-    <button data-view="customer-care" id="navCustomerCare"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"></path><path d="M8 9h8M8 12h5"></path></svg></span><span class="nav-text">خدمة العملاء</span></button>
     <button data-view="customers" id="navCustomers"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"></path></svg></span><span class="nav-text">العملاء</span></button>
     <div class="nav-label nav-group-label">النمو والتسويق</div>
     <button data-view="marketing" id="navMarketing"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h17"></path><path d="m7 14 4-4 3 2 6-7"></path><path d="M16 5h4v4"></path></svg></span><span class="nav-text">التسويق</span></button>
@@ -612,42 +590,6 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
      </div>
     </section>
 
-    <section class="view" id="view-customer-care">
-      <div class="stats">
-        <div class="stat"><div class="label">إجمالي المحادثات</div><div class="value" id="careTotal">0</div><div class="hint">كل المحادثات المسجلة</div></div>
-        <div class="stat"><div class="label">مفتوحة</div><div class="value" id="careOpen">0</div><div class="hint">تحتاج متابعة</div></div>
-        <div class="stat"><div class="label">قيد الانتظار</div><div class="value" id="carePending">0</div><div class="hint">بانتظار الرد</div></div>
-        <div class="stat"><div class="label">تم الحل</div><div class="value" id="careResolved">0</div><div class="hint">محادثات مغلقة</div></div>
-      </div>
-      <div class="panel" id="careNewPanel">
-        <div class="panel-head"><h2>بدء محادثة مع عميل</h2><span class="eyebrow">CUSTOMER CARE</span></div>
-        <div class="panel-body">
-          <div class="form-grid">
-            <div class="field"><label>اسم العميل *</label><input id="careCustomerName" placeholder="اسم العميل"></div>
-            <div class="field"><label>رقم الهاتف *</label><input id="careCustomerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-            <div class="field"><label>البريد الإلكتروني</label><input id="careCustomerEmail" type="email" placeholder="اختياري"></div>
-            <div class="field"><label>رقم الطلب (اختياري)</label><input id="careOrderId" placeholder="UUID الطلب"></div>
-            <div class="field"><label>قناة التواصل</label><select id="careChannel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="website">الموقع</option><option value="phone">الهاتف</option><option value="other">أخرى</option></select></div>
-            <div class="field"><label>موضوع المحادثة</label><input id="careSubject" placeholder="استفسار / شكوى / متابعة طلب"></div>
-          </div>
-          <div class="form-actions"><button class="btn" id="careCreateBtn" type="button">إنشاء المحادثة</button></div>
-          <div id="careCreateMsg" class="message" style="display:none"></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>صندوق محادثات العملاء</h2><div class="toolbar"><select id="careStatusFilter"><option value="">كل الحالات</option><option value="open">مفتوحة</option><option value="pending">قيد الانتظار</option><option value="resolved">تم الحل</option></select><button class="btn light" id="careRefreshBtn" type="button">تحديث</button></div></div>
-        <div class="care-layout" style="padding:14px">
-          <div class="care-list" id="careConversationList"><div class="care-empty">جارٍ تحميل المحادثات...</div></div>
-          <div class="panel" style="margin:0;min-width:0">
-            <div class="care-detail-head"><div><strong id="careActiveTitle">اختر محادثة</strong><div class="care-meta" id="careActiveMeta">تفاصيل العميل ستظهر هنا</div></div><div class="toolbar"><select id="careActiveStatus" disabled><option value="open">مفتوحة</option><option value="pending">قيد الانتظار</option><option value="resolved">تم الحل</option></select><a class="btn light" id="careWhatsAppLink" href="#" target="_blank" rel="noopener" style="display:none">فتح WhatsApp</a></div></div>
-            <div class="care-chat" id="careMessageList"><div class="care-empty">اختر محادثة لعرض الرسائل</div></div>
-            <div class="care-compose" id="careCompose"><textarea id="careMessageInput" placeholder="اكتب ملاحظة أو رسالة داخلية..."></textarea><button class="btn" id="careSendBtn" type="button">حفظ الرسالة</button></div>
-            <div id="careDetailMsg" class="message" style="display:none"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
      <section class="view" id="view-settings">
     <div class="panel"><div class="panel-head"><h2>مناطق الشحن والتوصيل</h2><span class="eyebrow">SHIPPING SETTINGS</span></div><div class="panel-body">
      <input id="shippingEditId" type="hidden"><div class="form-grid"><div class="field"><label>المحافظة / المنطقة</label><input id="shippingGovernorate" placeholder="القاهرة"></div><div class="field"><label>سعر الشحن بالجنيه</label><input id="shippingPrice" type="number" min="0" step="1" placeholder="60"></div><div class="field"><label>الحالة</label><select id="shippingActive"><option value="true">مفعّل</option><option value="false">متوقف</option></select></div></div>
@@ -660,7 +602,7 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
 
 <div class="floating-command" id="deyaloQuickCommand" role="search" aria-label="الانتقال السريع داخل لوحة التحكم">
   <span class="command-mark">D</span>
-  <input id="quickCommandInput" type="search" placeholder="انتقل بسرعة إلى خدمة العملاء أو المنتجات أو الطلبات أو المخزون..." autocomplete="off" aria-label="ابحث عن قسم في لوحة التحكم" />
+  <input id="quickCommandInput" type="search" placeholder="انتقل بسرعة إلى المنتجات أو الطلبات أو المخزون..." autocomplete="off" aria-label="ابحث عن قسم في لوحة التحكم" />
   <kbd>↵ انتقال</kbd>
 </div>
 </div>
@@ -879,8 +821,8 @@ $('loginBtn').onclick=async()=>{
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 function can(permission){return !!(teamAccess?.is_owner||teamAccess?.permissions?.[permission]===true);}
-function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';$('navCustomerCare').style.display=(owner||can('customer_care.view'))?'flex':'none';$('careNewPanel').style.display=can('customer_care.manage')?'block':'none';$('careCompose').style.display=can('customer_care.manage')?'grid':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');if(!can('orders.view')&&!can('products.view')){if(can('customer_care.view'))switchView('customer-care');else switchView('team');}}
-function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='customer-care'&&!can('customer_care.view'))return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء','customer-care':'خدمة العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();if(name==='customer-care'&&can('customer_care.view'))loadCustomerCare();}
+function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');if(!can('orders.view')&&!can('products.view'))switchView('team');}
+function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{switchView(b.dataset.view);if(b.dataset.view==='settings')loadShipping();});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
 async function refreshAll(){
@@ -1095,92 +1037,11 @@ $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=renderOrders;
 
 const permissionLabels={
  "products.view":"عرض المنتجات","products.create":"إضافة منتجات","products.edit":"تعديل المنتجات","products.delete":"حذف المنتجات",
- "orders.view":"عرض الطلبات","orders.edit":"تعديل الطلبات","inventory.view":"عرض المخزون","inventory.edit":"تعديل المخزون","shipping.manage":"إدارة الشحن","site_content.manage":"إدارة محتوى الموقع",
-  "customer_care.view":"عرض خدمة العملاء","customer_care.manage":"إدارة محادثات خدمة العملاء"
+ "orders.view":"عرض الطلبات","orders.edit":"تعديل الطلبات","inventory.view":"عرض المخزون","inventory.edit":"تعديل المخزون","shipping.manage":"إدارة الشحن","site_content.manage":"إدارة محتوى الموقع"
 };
 const permissionKeys=Object.keys(permissionLabels);
 function permissionChecks(containerId,values={}){$(containerId).innerHTML=permissionKeys.map(k=>`<label class="permission-item"><input type="checkbox" data-permission="${k}" ${values[k]===true?'checked':''}>${permissionLabels[k]}</label>`).join('');}
 function readPermissionChecks(containerId){const result={};$(containerId).querySelectorAll('[data-permission]').forEach(el=>result[el.dataset.permission]=el.checked);return result;}
-
-// Customer Care workspace: conversations and internal message log.
-let careRows=[],activeCareId=null,careMessages=[];
-const careStatusNames={open:'مفتوحة',pending:'قيد الانتظار',resolved:'تم الحل'};
-const careChannelNames={whatsapp:'WhatsApp',email:'Email',website:'الموقع',phone:'الهاتف',other:'أخرى'};
-function renderCareConversations(){
- const host=$('careConversationList');if(!host)return;
- const filter=$('careStatusFilter').value;
- const rows=careRows.filter(row=>!filter||row.status===filter);
- $('careTotal').textContent=careRows.length;
- $('careOpen').textContent=careRows.filter(x=>x.status==='open').length;
- $('carePending').textContent=careRows.filter(x=>x.status==='pending').length;
- $('careResolved').textContent=careRows.filter(x=>x.status==='resolved').length;
- host.innerHTML=rows.map(row=>`<div class="care-conversation ${String(row.id)===String(activeCareId)?'active':''}" data-care-id="${esc(row.id)}"><strong>${esc(row.customer_name)} · ${esc(row.subject||'بدون موضوع')}</strong><small>${esc(row.customer_phone)} · ${esc(careChannelNames[row.channel]||row.channel)}<br>${esc(careStatusNames[row.status]||row.status)} · ${esc(formatRecordDate(row.last_message_at||row.created_at))}</small></div>`).join('')||'<div class="care-empty">لا توجد محادثات في هذا التصنيف.</div>';
-}
-async function loadCustomerCare(){
- if(!can('customer_care.view'))return;
- $('careConversationList').innerHTML='<div class="care-empty">جارٍ تحميل المحادثات...</div>';
- const {data,error}=await db.from('customer_care_conversations').select('*').order('last_message_at',{ascending:false}).limit(150);
- if(error){$('careConversationList').innerHTML='<div class="care-empty">تعذر تحميل المحادثات: '+esc(error.message)+'</div>';return;}
- careRows=Array.isArray(data)?data:[];
- renderCareConversations();
- if(activeCareId&&careRows.some(x=>String(x.id)===String(activeCareId)))await openCareConversation(activeCareId);
- else if(careRows.length)await openCareConversation(careRows[0].id);
- else {activeCareId=null;$('careActiveTitle').textContent='لا توجد محادثات';$('careActiveMeta').textContent='ابدأ محادثة جديدة من النموذج بالأعلى.';$('careMessageList').innerHTML='<div class="care-empty">لا توجد رسائل بعد.</div>';$('careActiveStatus').disabled=true;$('careWhatsAppLink').style.display='none';}
-}
-async function openCareConversation(id){
- const row=careRows.find(x=>String(x.id)===String(id));if(!row)return;
- activeCareId=row.id;renderCareConversations();
- $('careActiveTitle').textContent=row.customer_name+' — '+(row.subject||'محادثة خدمة عملاء');
- $('careActiveMeta').textContent=row.customer_phone+' · '+(row.customer_email||'لا يوجد بريد')+' · '+(careChannelNames[row.channel]||row.channel);
- $('careActiveStatus').value=row.status;$('careActiveStatus').disabled=!can('customer_care.manage');
- const digits=String(row.customer_phone||'').replace(/\D/g,'').replace(/^0/,'20');
- $('careWhatsAppLink').href='https://wa.me/'+digits;$('careWhatsAppLink').style.display=row.customer_phone?'inline-flex':'none';
- $('careMessageList').innerHTML='<div class="care-empty">جارٍ تحميل الرسائل...</div>';
- const {data,error}=await db.from('customer_care_messages').select('*').eq('conversation_id',row.id).order('created_at',{ascending:true}).limit(500);
- if(error){$('careMessageList').innerHTML='<div class="care-empty">تعذر تحميل الرسائل: '+esc(error.message)+'</div>';return;}
- careMessages=Array.isArray(data)?data:[];
- $('careMessageList').innerHTML=careMessages.map(m=>`<div class="care-message ${m.sender_type==='agent'?'agent':(m.sender_type==='customer'?'customer':'')}">${esc(m.body)}<small>${esc(m.sender_type==='agent'?'فريق DeYalo':m.sender_type==='customer'?'العميل':'النظام')} · ${esc(formatRecordDate(m.created_at))}</small></div>`).join('')||'<div class="care-empty">لا توجد رسائل مسجلة لهذه المحادثة.</div>';
- $('careMessageList').scrollTop=$('careMessageList').scrollHeight;
-}
-$('careConversationList').addEventListener('click',e=>{const item=e.target.closest('[data-care-id]');if(item)openCareConversation(item.dataset.careId);});
-$('careRefreshBtn').onclick=loadCustomerCare;
-$('careStatusFilter').onchange=renderCareConversations;
-$('careCreateBtn').onclick=async()=>{
- if(!can('customer_care.manage'))return notice('careCreateMsg','ليس لديك صلاحية إنشاء محادثة.','error');
- const customer_name=$('careCustomerName').value.trim(),customer_phone=$('careCustomerPhone').value.trim(),customer_email=$('careCustomerEmail').value.trim()||null,orderRaw=$('careOrderId').value.trim(),channel=$('careChannel').value,subject=$('careSubject').value.trim()||null;
- if(!customer_name||!customer_phone)return notice('careCreateMsg','اسم العميل ورقم الهاتف مطلوبان.','error');
- const row={customer_name,customer_phone,customer_email,channel,subject,created_by:currentUser.id,assigned_to:currentUser.id};
- if(orderRaw)row.order_id=orderRaw;
- $('careCreateBtn').disabled=true;
- try{
-  const {data,error}=await db.from('customer_care_conversations').insert(row).select('*').single();
-  if(error)throw error;
-  ['careCustomerName','careCustomerPhone','careCustomerEmail','careOrderId','careSubject'].forEach(id=>$(id).value='');
-  notice('careCreateMsg','تم إنشاء المحادثة.','success');
-  await loadCustomerCare();await openCareConversation(data.id);
- }catch(e){notice('careCreateMsg','تعذر إنشاء المحادثة: '+e.message,'error');}
- finally{$('careCreateBtn').disabled=false;}
-};
-$('careSendBtn').onclick=async()=>{
- if(!can('customer_care.manage')||!activeCareId)return;
- const body=$('careMessageInput').value.trim();if(!body)return;
- $('careSendBtn').disabled=true;
- try{
-  const {error}=await db.from('customer_care_messages').insert({conversation_id:activeCareId,sender_type:'agent',body,created_by:currentUser.id});
-  if(error)throw error;
-  await db.from('customer_care_conversations').update({last_message_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',activeCareId);
-  $('careMessageInput').value='';await openCareConversation(activeCareId);await loadCustomerCare();
- }catch(e){notice('careDetailMsg','تعذر حفظ الرسالة: '+e.message,'error');}
- finally{$('careSendBtn').disabled=false;}
-};
-$('careActiveStatus').onchange=async()=>{
- if(!can('customer_care.manage')||!activeCareId)return;
- const status=$('careActiveStatus').value;
- const {error}=await db.from('customer_care_conversations').update({status,updated_at:new Date().toISOString()}).eq('id',activeCareId);
- if(error){notice('careDetailMsg','تعذر تحديث الحالة: '+error.message,'error');return;}
- const row=careRows.find(x=>String(x.id)===String(activeCareId));if(row)row.status=status;renderCareConversations();
-};
-
 const roleLabels={manager:'مدير',orders:'مسؤول الطلبات',inventory:'مسؤول المنتجات والمخزون',custom:'صلاحيات مخصصة'};
 function rolePermissions(role){if(role==='manager')return Object.fromEntries(permissionKeys.map(k=>[k,true]));if(role==='orders')return Object.fromEntries(permissionKeys.map(k=>[k,k.startsWith('orders.')]));if(role==='inventory')return Object.fromEntries(permissionKeys.map(k=>[k,k.startsWith('inventory.')||k==='products.view']));return {};}
 function syncTeamRoleFields(){ $('invitePermissionsWrap').style.display=$('teamRole').value==='custom'?'block':'none'; $('inviteManagerPasswordWrap').style.display=$('teamRole').value==='manager'?'block':'none'; $('editPermissionsWrap').style.display=$('editTeamRole').value==='custom'?'block':'none'; $('editManagerPasswordWrap').style.display=$('editTeamRole').value==='manager'?'block':'none';}
