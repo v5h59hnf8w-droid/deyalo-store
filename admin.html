@@ -408,6 +408,7 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     <button data-view="products" id="navProducts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg></span><span class="nav-text">المنتجات</span></button>
     <button data-view="reviews" id="navReviews" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
     <button data-view="inventory" id="navInventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path></svg></span><span class="nav-text">المخزون</span></button>
+    <button data-view="customer-care" id="navCustomerCare"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"></path><path d="M8 9h8M8 12h5"></path></svg></span><span class="nav-text">خدمة العملاء</span></button>
     <button data-view="customers" id="navCustomers"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"></path></svg></span><span class="nav-text">العملاء</span></button>
     <div class="nav-label nav-group-label">النمو والتسويق</div>
     <button data-view="marketing" id="navMarketing"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h17"></path><path d="m7 14 4-4 3 2 6-7"></path><path d="M16 5h4v4"></path></svg></span><span class="nav-text">التسويق</span></button>
@@ -609,6 +610,42 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
        <div id="reviewsAdminList"><div class="empty">جارٍ تحميل التقييمات…</div></div>
       </div>
      </div>
+    </section>
+
+    <section class="view" id="view-customer-care">
+      <div class="stats">
+        <div class="stat"><div class="label">إجمالي المحادثات</div><div class="value" id="careTotal">0</div><div class="hint">كل المحادثات المسجلة</div></div>
+        <div class="stat"><div class="label">مفتوحة</div><div class="value" id="careOpen">0</div><div class="hint">تحتاج متابعة</div></div>
+        <div class="stat"><div class="label">قيد الانتظار</div><div class="value" id="carePending">0</div><div class="hint">بانتظار الرد</div></div>
+        <div class="stat"><div class="label">تم الحل</div><div class="value" id="careResolved">0</div><div class="hint">محادثات مغلقة</div></div>
+      </div>
+      <div class="panel" id="careNewPanel">
+        <div class="panel-head"><h2>بدء محادثة مع عميل</h2><span class="eyebrow">CUSTOMER CARE</span></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field"><label>اسم العميل *</label><input id="careCustomerName" placeholder="اسم العميل"></div>
+            <div class="field"><label>رقم الهاتف *</label><input id="careCustomerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+            <div class="field"><label>البريد الإلكتروني</label><input id="careCustomerEmail" type="email" placeholder="اختياري"></div>
+            <div class="field"><label>رقم الطلب (اختياري)</label><input id="careOrderId" placeholder="UUID الطلب"></div>
+            <div class="field"><label>قناة التواصل</label><select id="careChannel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="website">الموقع</option><option value="phone">الهاتف</option><option value="other">أخرى</option></select></div>
+            <div class="field"><label>موضوع المحادثة</label><input id="careSubject" placeholder="استفسار / شكوى / متابعة طلب"></div>
+          </div>
+          <div class="form-actions"><button class="btn" id="careCreateBtn" type="button">إنشاء المحادثة</button></div>
+          <div id="careCreateMsg" class="message" style="display:none"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>صندوق محادثات العملاء</h2><div class="toolbar"><select id="careStatusFilter"><option value="">كل الحالات</option><option value="open">مفتوحة</option><option value="pending">قيد الانتظار</option><option value="resolved">تم الحل</option></select><button class="btn light" id="careRefreshBtn" type="button">تحديث</button></div></div>
+        <div class="care-layout" style="padding:14px">
+          <div class="care-list" id="careConversationList"><div class="care-empty">جارٍ تحميل المحادثات...</div></div>
+          <div class="panel" style="margin:0;min-width:0">
+            <div class="care-detail-head"><div><strong id="careActiveTitle">اختر محادثة</strong><div class="care-meta" id="careActiveMeta">تفاصيل العميل ستظهر هنا</div></div><div class="toolbar"><select id="careActiveStatus" disabled><option value="open">مفتوحة</option><option value="pending">قيد الانتظار</option><option value="resolved">تم الحل</option></select><a class="btn light" id="careWhatsAppLink" href="#" target="_blank" rel="noopener" style="display:none">فتح WhatsApp</a></div></div>
+            <div class="care-chat" id="careMessageList"><div class="care-empty">اختر محادثة لعرض الرسائل</div></div>
+            <div class="care-compose" id="careCompose"><textarea id="careMessageInput" placeholder="اكتب ملاحظة أو رسالة داخلية..."></textarea><button class="btn" id="careSendBtn" type="button">حفظ الرسالة</button></div>
+            <div id="careDetailMsg" class="message" style="display:none"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
      <section class="view" id="view-settings">
