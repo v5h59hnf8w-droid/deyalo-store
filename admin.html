@@ -1132,9 +1132,39 @@ window.deleteSiteContent=async id=>{if(!can('site_content.manage'))return alert(
 
 
 
-renderVariantEditor();
-showLoginMode(new URLSearchParams(location.search).get('login')==='privileged'?'privileged':'staff');
-boot();
+// Safe startup: a non-critical UI initializer must never prevent authentication.
+(function startDeYaloAdmin(){
+ const showStartupError=(label,error)=>{
+  console.error('DeYalo admin startup:',label,error);
+  const msg=document.getElementById('loginMsg');
+  if(msg){
+   const detail=error&&error.message?error.message:String(error||'خطأ غير معروف');
+   msg.textContent=label+' — '+detail;
+   msg.className='message error';
+   msg.style.display='block';
+  }
+ };
+ window.addEventListener('error',event=>{
+  const msg=document.getElementById('loginMsg');
+  if(msg && msg.textContent==='يتم تحميل النظام...'){
+   showStartupError('خطأ JavaScript أثناء تشغيل لوحة التحكم',event.message||event.error);
+  }
+ });
+ window.addEventListener('unhandledrejection',event=>{
+  const msg=document.getElementById('loginMsg');
+  if(msg && msg.textContent==='يتم تحميل النظام...'){
+   showStartupError('فشل تشغيل أحد أجزاء لوحة التحكم',event.reason);
+  }
+ });
+ try{renderVariantEditor();}catch(error){showStartupError('تعذر تجهيز محرر المتغيرات، سيتم متابعة تشغيل الدخول',error);}
+ try{showLoginMode(new URLSearchParams(location.search).get('login')==='privileged'?'privileged':'staff');}
+ catch(error){showStartupError('تعذر تجهيز شاشة الدخول، سيتم متابعة الاتصال',error);}
+ if(!window.__deyaloBootStarted){
+  window.__deyaloBootStarted=true;
+  try{boot();}
+  catch(error){showStartupError('تعذر بدء الاتصال بقاعدة البيانات',error);}
+ }
+})();
 
 const mobileMenuBtn=$('mobileMenuBtn'),sidebarScrim=$('sidebarScrim'),mobileSidebar=document.querySelector('.sidebar');
 function closeMobileSidebar(){mobileSidebar?.classList.remove('mobile-open');sidebarScrim?.classList.remove('visible');}
