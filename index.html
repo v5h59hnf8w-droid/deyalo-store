@@ -387,116 +387,67 @@ header > .brand small{display:none}
 
 </style>
 
-<style id="deyalo-account-gate">
-.account-modal{position:fixed;inset:0;z-index:1000;display:none;color:#111111}
-.account-modal.open{display:block}
-.account-backdrop{position:absolute;inset:0;background:rgba(4,18,34,.48)}
-.account-panel{position:absolute;right:0;top:0;height:100%;width:min(520px,100%);overflow:auto;background:#fff;padding:30px clamp(22px,5vw,48px) 38px;box-shadow:-12px 0 40px rgba(4,30,58,.12)}
-.account-panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e4e8;padding-bottom:20px}
-.account-kicker{font-size:10px;letter-spacing:.2em;color:#66717e}
-.account-close{border:0;background:none;color:#111111;font-size:34px;font-weight:200;line-height:1}
-.account-panel h2{font:38px Georgia,serif;margin:38px 0 8px;color:#111111}
-.account-intro{font-size:13px;color:#66717e;line-height:1.7;margin:0 0 30px}
-.account-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d0d0d0;margin-bottom:30px}
-.account-tabs button{border:0;background:#fff;padding:16px 8px;color:#66717e;font-size:12px;letter-spacing:.12em}
-.account-tabs button.active{color:#111111;border-bottom:2px solid #111111}
-.account-form{display:grid;gap:10px}
-.account-form label{font-size:10px;letter-spacing:.12em;color:#526173;margin-top:12px}
-.account-form input{height:48px;border:0;border-bottom:1px solid #aeb7c1;padding:0 2px;color:#111111;background:#fff;border-radius:0}
-.account-submit{height:54px;margin-top:22px;letter-spacing:.14em;font-size:12px}
-.account-text-action{border:0;background:none;color:#111111;text-decoration:underline;font-size:11px;letter-spacing:.08em;padding:15px}
-.account-legal{font-size:11px;color:#74808d;line-height:1.6}
-.account-status{font-size:12px;line-height:1.6;color:#111111;margin-top:20px}
-.account-member-links{border-top:1px solid #d0d0d0}
-.account-member-links button{width:100%;display:flex;justify-content:space-between;padding:20px 0;background:#fff;border:0;border-bottom:1px solid #d0d0d0;color:#111111;text-align:left;letter-spacing:.1em;font-size:12px}
-.account-profile-view{padding:20px 0;color:#66717e;font-size:13px;line-height:1.7}
-.account-signout{width:100%}
-@media(max-width:700px){
- .deyalo-newsletter{grid-template-columns:1fr;padding:42px 5vw;gap:22px}
- .deyalo-newsletter-copy h3{font-size:27px}
- .deyalo-newsletter-form button{width:112px}
- .newsletter-message{grid-column:1}
- .deyalo-footer-accordions summary{padding:23px 5vw}
- .account-panel{width:100%;padding-top:22px}
- .account-panel h2{font-size:34px;margin-top:30px}
- .account-header-btn{display:none}
-}
+<style id="deyalo-refined-ui">
+/* DeYalo wordmark: retain monochrome geometric lettering, improve legibility */
+header > .brand{font-family:'Josefin Sans','Century Gothic',sans-serif;font-size:34px;font-weight:500;letter-spacing:-.055em;line-height:1;color:#080808;opacity:1}
+header > .brand small{display:none}
+@media(max-width:720px){header > .brand{font-size:29px;font-weight:500;letter-spacing:-.055em}}
 
-
-/* DeYalo pre-checkout sign-in — refined white / signature navy */
-.account-modal{z-index:1200;background:#fff;color:#111111;overflow:auto}
-.account-modal.open{display:block}
-.account-backdrop{display:none}
-.account-panel{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;max-height:none;overflow:visible;background:#fff;padding:0 clamp(22px,4.7vw,58px) 64px;box-shadow:none}
-.account-panel-head{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:0;padding:0;border-bottom:1px solid rgba(4,30,58,.16)}
-.account-brand-word{font:34px Georgia,'Times New Roman',serif;letter-spacing:.09em;color:#111111;text-transform:none}
-.account-close{font:34px/1 Arial,sans-serif;color:#111111;padding:8px 0 8px 16px}
-.account-content{width:min(760px,100%);margin:0 auto;padding:30px 0 0}
-.account-panel h2{font:clamp(42px,6vw,54px)/1.08 Georgia,'Times New Roman',serif;font-weight:400;text-align:center;margin:16px 0 27px;color:#111111}
-.account-promise{text-align:center;font-size:clamp(11px,1.7vw,14px);font-weight:700;letter-spacing:.055em;margin:0 0 34px;color:#111111}
-.account-intro{text-align:center;font-size:14px;color:#777e86;margin:0 0 28px;line-height:1.6}
-.account-join-link{display:inline;padding:0;border:0;background:none;color:#65717e;text-decoration:underline;text-underline-offset:3px}
+/* Compact, responsive pre-checkout customer gate */
+.account-modal{position:fixed;inset:0;z-index:1200;display:none;overflow-y:auto;padding:18px 14px;background:rgba(0,0,0,.48);color:#111}
+.account-modal.open{display:flex;align-items:center;justify-content:center}
+.account-backdrop{position:fixed;inset:0;display:block;background:transparent}
+.account-panel{position:relative;z-index:1;width:min(100%,500px);height:auto;min-height:0;max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#111;padding:24px clamp(22px,5vw,42px) 26px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
+.account-panel-head{height:48px;display:flex;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid #e6e6e6;padding:0 0 12px}
+.account-brand-word{display:block;margin-right:auto;color:#111;font-family:'Josefin Sans','Century Gothic',sans-serif;font-size:26px;font-weight:500;letter-spacing:-.045em;text-decoration:none}
+.account-close{border:0;background:none;color:#111;font:300 29px/1 Arial,sans-serif;padding:4px 0 4px 14px}
+.account-content{width:100%;max-width:390px;margin:0 auto;padding:16px 0 0}
+.account-panel h2{font:400 clamp(32px,5vw,42px)/1.05 Georgia,'Times New Roman',serif;text-align:center;color:#111;margin:7px 0 12px}
+.account-promise{text-align:center;font-size:9px;line-height:1.5;font-weight:600;letter-spacing:.12em;color:#222;margin:0 0 12px}
+.account-intro{text-align:center;font-size:12px;line-height:1.5;color:#666;margin:0 0 16px}
+.account-join-link{border:0;background:none;color:#111;text-decoration:underline;text-underline-offset:3px;padding:0;font:inherit}
 .account-tabs{display:none}
-.account-form{display:grid;gap:18px}
-.account-form input{height:62px;border:1px solid #c8cbd0;background:transparent;border-radius:0;padding:0 18px;color:#111111;font-size:15px;letter-spacing:.13em;outline:none}
-.account-form input::placeholder{color:#767b81;opacity:1}
-.account-form input:focus{border-color:#111111;box-shadow:0 0 0 1px #111111}
-.account-remember-row{display:flex;justify-content:space-between;gap:14px;align-items:center;color:#7b8187;font-size:11px;letter-spacing:.12em;margin:2px 0 4px}
-.account-submit{height:64px;margin:0;background:#111111!important;color:#fff!important;border:1px solid #111111!important;border-radius:0;font-size:13px;letter-spacing:.19em;font-weight:400}
-.account-submit:hover{background:#0b2c4c!important}
-.account-text-action{justify-self:start;background:none;border:0;color:#66717e;text-decoration:underline;padding:8px 0;font-size:11px;letter-spacing:.1em}
-.account-status{font-size:12px;line-height:1.6;margin:12px 0 0;text-align:center;color:#111111;min-height:18px}
-.guest-checkout-block{margin-top:8px}
-.guest-divider{height:1px;background:#cdd1d6;margin:32px 0 25px}
-.guest-checkout-block h3{font:clamp(34px,5vw,46px)/1.1 Georgia,'Times New Roman',serif;font-weight:400;text-align:center;margin:0 0 26px;color:#111111}
+.account-form{display:grid;gap:10px}
+.account-form label:not(.sr-only){font-size:10px;letter-spacing:.1em;color:#444}
+.account-form input{width:100%;height:46px;border:1px solid #d2d2d2;border-radius:0;background:#fff;color:#111;padding:0 13px;font-size:13px;letter-spacing:.04em;outline:none}
+.account-form input::placeholder{color:#777;opacity:1}
+.account-form input:focus{border-color:#111;box-shadow:0 0 0 1px #111}
+.account-remember-row{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#777;font-size:9px;letter-spacing:.035em;margin:0 0 1px}
+.account-submit{width:100%;min-height:46px;margin:2px 0 0;background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:0;font-size:10px;letter-spacing:.13em;font-weight:500;padding:10px 12px}
+.account-submit:hover{background:#292929!important}
+.account-text-action{justify-self:center;border:0;background:none;color:#555;text-decoration:underline;padding:7px 0 0;font-size:10px;letter-spacing:.06em}
+.account-status{font-size:11px;line-height:1.45;margin:7px 0 0;text-align:center;color:#111;min-height:0;overflow-wrap:anywhere}
+.google-auth-btn{width:100%;height:46px;margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;border:1px solid #cfcfcf;color:#111;font-size:10px;letter-spacing:.11em;font-weight:600}
+.google-auth-btn svg{width:19px;height:19px;flex:0 0 19px}
+.google-auth-btn:active{background:#f5f5f5}
+.guest-checkout-block{margin-top:12px}
+.guest-divider{height:1px;background:#dedede;margin:15px 0 13px}
+.guest-checkout-block h3{font:400 27px/1.1 Georgia,'Times New Roman',serif;text-align:center;color:#111;margin:0 0 13px}
 .guest-submit{width:100%}
-.account-member-links{margin:25px 0}
-.account-member-links button{padding:20px 0;border-color:#d9dde2}
-.account-profile-view{color:#66717e}
+.account-member-links{margin:15px 0;border-top:1px solid #dedede}
+.account-member-links button{width:100%;display:flex;justify-content:space-between;padding:13px 0;background:#fff;border:0;border-bottom:1px solid #dedede;color:#111;text-align:left;letter-spacing:.08em;font-size:10px}
+.account-profile-view{padding:14px 0;color:#555;font-size:12px;line-height:1.65}
 .account-signout{width:100%}
 @media(max-width:600px){
- .account-panel{padding:0 20px 48px}
- .account-panel-head{height:76px}
- .account-brand-word{font-size:30px}
- .account-content{padding-top:30px}
- .account-panel h2{font-size:45px;margin:12px 0 26px}
- .account-promise{font-size:11px;line-height:1.55;margin-bottom:30px}
- .account-intro{font-size:13px;margin-bottom:28px}
- .account-form{gap:16px}
- .account-form input{height:60px;font-size:13px;padding:0 15px}
- .account-remember-row{font-size:9px;letter-spacing:.08em}
- .account-submit{height:60px;font-size:12px}
- .guest-divider{margin:28px 0 22px}
- .guest-checkout-block h3{font-size:38px}
+ .account-modal{padding:12px}
+ .account-panel{width:min(100%,440px);max-height:88dvh;padding:18px 20px 20px}
+ .account-panel-head{height:40px;padding-bottom:9px}
+ .account-brand-word{font-size:24px}
+ .account-content{padding-top:13px}
+ .account-panel h2{font-size:34px;margin:5px 0 9px}
+ .account-promise{font-size:8px;margin-bottom:9px}
+ .account-intro{font-size:11px;margin-bottom:12px}
+ .account-form{gap:8px}
+ .account-form input{height:43px;font-size:12px;padding:0 12px}
+ .account-remember-row{font-size:8px}
+ .account-submit,.google-auth-btn{height:43px;min-height:43px;font-size:9px}
+ .google-auth-btn{margin-top:9px}
+ .account-status{font-size:10px;margin-top:5px}
+ .guest-checkout-block{margin-top:8px}
+ .guest-divider{margin:11px 0 10px}
+ .guest-checkout-block h3{font-size:24px;margin-bottom:10px}
 }
-
-
-/* Strict DeYalo palette: signature navy + white */
-.announcement{background:#111111!important;color:#fff!important}
-.account-modal,.account-panel{background:#fff!important;color:#111111!important}
-.account-panel-head{border-color:rgba(4,30,58,.18)!important}
-.account-intro,.account-remember-row,.account-text-action,.account-join-link{color:rgba(4,30,58,.72)!important}
-.account-form input{background:#fff!important;color:#111111!important;border-color:rgba(4,30,58,.32)!important}
-.account-form input::placeholder{color:rgba(4,30,58,.62)!important}
-.guest-divider{background:rgba(4,30,58,.22)!important}
-.google-auth-btn{width:100%;height:62px;margin:18px 0 4px;display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border:1px solid #111111;color:#111111;font-size:12px;letter-spacing:.14em;font-weight:600}
-.google-auth-btn svg{width:23px;height:23px;flex:0 0 23px}
-.google-auth-btn:active{background:#f7f9fc}
-.account-brand-word{color:#111111!important;text-align:left!important;margin-right:auto}
-.account-close{color:#111111!important}
-
-
-/* Monochrome DeYalo account gate */
-.account-modal{color:#111!important}
-.account-backdrop{background:rgba(0,0,0,.48)!important}
-.account-panel{background:#fff!important;color:#111!important}
-.account-panel h2,.guest-checkout-block h3{color:#111!important}
-.account-promise,.account-submit,.google-auth-btn{color:#111!important}
-.account-submit{background:#111!important;color:#fff!important;border-color:#111!important}
-.google-auth-btn{background:#fff!important;border-color:#d0d0d0!important}
-.account-brand-word,.account-close,.account-member-links button{color:#111!important}
-.account-form input{border-color:#c9c9c9!important;color:#111!important}
-.guest-divider{border-color:#c9c9c9!important}
+@media(max-height:680px){.account-panel{max-height:94dvh;padding-top:14px;padding-bottom:14px}.account-content{padding-top:9px}.account-panel h2{font-size:30px;margin:4px 0 7px}.account-promise{margin-bottom:7px}.account-intro{margin-bottom:9px}.guest-divider{margin:9px 0}.guest-checkout-block h3{font-size:22px;margin-bottom:8px}}
 </style>
 </head>
 <body>
