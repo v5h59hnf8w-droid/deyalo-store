@@ -38,6 +38,25 @@ footer{background:#000;color:#fff;padding:55px 6vw 28px}.footgrid{display:grid;g
 .tracking-box h2{font:32px Georgia,serif;font-weight:400;margin:0 0 12px}
 .tracking-result{margin:20px 0;padding:18px;background:#f5f4f1;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
 .tracking-close{width:100%;padding:15px;background:#171715;color:#fff;border:0;font-size:10px;letter-spacing:.15em}
+/* DeYalo order journey — visual shipment timeline */
+.tracking-result{padding:20px;background:#f7f6f3}
+.tracking-meta{display:grid;gap:9px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #e5e2dc}
+.tracking-meta div{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:12px}
+.tracking-meta strong{font-weight:600;color:#171715}
+.tracking-journey{display:grid;gap:0;direction:rtl;text-align:right}
+.tracking-step{position:relative;display:grid;grid-template-columns:34px 1fr;gap:12px;min-height:76px}
+.tracking-step:not(:last-child):before{content:"";position:absolute;right:16px;top:34px;bottom:0;width:1px;background:#d8d5ce}
+.tracking-step.done:not(:last-child):before{background:#171715}
+.tracking-step-icon{z-index:1;width:34px;height:34px;border:1px solid #d8d5ce;border-radius:50%;display:grid;place-items:center;background:#fff;color:#999;font-size:14px}
+.tracking-step.done .tracking-step-icon{background:#171715;border-color:#171715;color:#fff}
+.tracking-step.current .tracking-step-icon{border:2px solid #171715;color:#171715;font-weight:bold}
+.tracking-step-copy{padding:2px 0 20px}
+.tracking-step-copy strong{display:block;font-size:13px;font-weight:600;color:#aaa}
+.tracking-step.done .tracking-step-copy strong,.tracking-step.current .tracking-step-copy strong{color:#171715}
+.tracking-step-copy small{display:block;margin-top:5px;color:#999;font-size:10px;line-height:1.6}
+.tracking-step.current .tracking-step-copy small{color:#777}
+.tracking-cancelled{padding:14px;background:#f2e9e7;color:#7d3028;font-size:12px;line-height:1.7;text-align:center}
+@media(max-width:520px){.tracking-box{padding:25px 18px}.tracking-result{padding:16px}.tracking-meta div{font-size:11px}}
 
 body[dir=rtl]{font-family:Tahoma,Arial,sans-serif}body[dir=rtl] .hero-copy,body[dir=rtl] .section-head,body[dir=rtl] .manifesto,body[dir=rtl] footer{text-align:right}body[dir=rtl] .drawer{right:auto;left:0;text-align:right}body[dir=rtl] .drawer-top,body[dir=rtl] .cartline,body[dir=rtl] .total,body[dir=rtl] .footgrid{direction:rtl}body[dir=rtl] .announcement{letter-spacing:0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:60px 5vw}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-tools input{grid-column:1/-1}}
@@ -657,7 +676,27 @@ async function loadOrderTracking(token,showModal=true){
   if(!data){$('trackingResult').textContent='لم يتم العثور على طلب بهذا الرابط. تأكد من استخدام رابط التتبع الصحيح.';return;}
   const created=data.created_at?new Date(data.created_at):null;
   const dateText=created&&!Number.isNaN(created.getTime())?created.toLocaleString('ar-EG'):'—';
-  $('trackingResult').innerHTML='<strong>رقم الطلب:</strong> '+escapeHTML(data.id||'—')+'<br><strong>الحالة:</strong> '+escapeHTML(statusLabel(data.status))+'<br><strong>تاريخ الطلب:</strong> '+escapeHTML(dateText)+'<br><strong>الإجمالي:</strong> '+escapeHTML(money(data.total_amount));
+  const status=String(data.status||'new').toLowerCase();
+  const steps=[
+   {key:'new',title:'تم استلام الطلب',desc:'تم تسجيل طلبك بنجاح',icon:'✓'},
+   {key:'confirmed',title:'تم تأكيد الطلب',desc:'تمت مراجعة وتأكيد بيانات الطلب',icon:'✓'},
+   {key:'processing',title:'جاري تجهيز الطلب',desc:'يتم تجهيز منتجاتك وتغليفها بعناية',icon:'✦'},
+   {key:'shipped',title:'تم شحن الطلب',desc:'طلبك خرج مع شركة الشحن',icon:'↗'},
+   {key:'delivered',title:'تم التسليم',desc:'نتمنى أن تستمتع باختيارك من DeYalo',icon:'✓'}
+  ];
+  const cancelled=status==='cancelled';
+  const activeIndex=steps.findIndex(step=>step.key===status);
+  const progressIndex=activeIndex<0?(status==='new'?0:0):activeIndex;
+  const journey=cancelled
+   ? '<div class="tracking-cancelled"><strong>تم إلغاء الطلب</strong><br>لو محتاج مساعدة بخصوص طلبك، تواصل مع فريق DeYalo.</div>'
+   : '<div class="tracking-journey">'+steps.map((step,index)=>{
+      const done=index<progressIndex||(status==='delivered'&&index===progressIndex);
+      const current=index===progressIndex&&status!=='delivered';
+      const cls=done?'done':(current?'current':'');
+      const icon=done?'✓':step.icon;
+      return '<div class="tracking-step '+cls+'"><div class="tracking-step-icon">'+icon+'</div><div class="tracking-step-copy"><strong>'+step.title+(current?' <span style="font-size:9px;font-weight:400;color:#8a704b">— المرحلة الحالية</span>':'')+'</strong><small>'+step.desc+'</small></div></div>';
+     }).join('')+'</div>';
+  $('trackingResult').innerHTML='<div class="tracking-meta"><div><strong>رقم الطلب</strong><span>'+escapeHTML(data.id||'—')+'</span></div><div><strong>تاريخ الطلب</strong><span>'+escapeHTML(dateText)+'</span></div><div><strong>الإجمالي</strong><span>'+escapeHTML(money(data.total_amount))+'</span></div></div>'+journey;
  }catch(error){console.error('Order tracking unavailable:',error);$('trackingResult').textContent='تعذر تحميل حالة الطلب حاليًا. حاول فتح رابط التتبع مرة أخرى.';}
 }
 function openTrackingFromUrl(){
