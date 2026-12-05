@@ -393,7 +393,7 @@ body.menu-open{overflow:hidden}
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
 <div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-box"><div class="order-success-mark" aria-hidden="true">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><div class="order-tracking-link" id="successTrackingActions" hidden><a id="successTrackingLink" href="#">TRACK YOUR ORDER</a><a id="successWhatsAppLink" class="whatsapp-track" href="#" target="_blank" rel="noopener noreferrer">SHARE TRACKING ON WHATSAPP</a><button type="button" onclick="copyTrackingLink()">COPY PRIVATE TRACKING LINK</button></div><button class="order-success-close" type="button" onclick="closeOrderSuccess()">CONTINUE SHOPPING</button></div></div>
 <div class="modal" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle"><div class="tracking-box"><div class="eyebrow">DEYALO — ORDER TRACKING</div><h2 id="trackingTitle">Order status</h2><div class="tracking-result" id="trackingResult" role="status" aria-live="polite">Loading your order…</div><button class="tracking-close" type="button" onclick="closeTrackingModal()">CLOSE</button></div></div>
-<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-grid"><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>AREA / المنطقة</label><select id="shippingArea" required disabled><option value="">Choose area</option></select></div></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
+<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>EMAIL ADDRESS / البريد الإلكتروني</label><input id="customerEmail" name="customer_email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-grid"><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>AREA / المنطقة</label><select id="shippingArea" required disabled><option value="">Choose area</option></select></div></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
 <script>
 const STORE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const STORE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
@@ -693,9 +693,35 @@ async function submitOrder(event){
    p_request_id:checkoutRequestId
   });
   if(error)throw error;
+
+  // The order is already created successfully at this point.
+  // Email delivery is separate and must not turn a valid order into a failed checkout.
+  let confirmationEmailSent=false;
+  if(order?.tracking_token){
+   try{
+    const {data:emailResult,error:emailError}=await storeDB.functions.invoke('send-order-confirmation',{
+     body:{
+      tracking_token:order.tracking_token,
+      phone,
+      email:$('customerEmail').value.trim()
+     }
+    });
+    confirmationEmailSent=!emailError&&emailResult?.sent===true;
+    if(!confirmationEmailSent)console.error('DeYalo confirmation email was not sent:',emailError||emailResult);
+   }catch(emailError){
+    console.error('DeYalo confirmation email request failed:',emailError);
+   }
+  }
+
   checkoutRequestId=null;checkoutRequestFingerprint='';bag=[];renderCart();form.reset();closeCheckout();loadStoreProducts();
   $('successOrderNumber').textContent='ORDER REFERENCE: '+String(order?.id||'Received');
   $('successOrderTotal').textContent=order&&order.total!=null?'الإجمالي: '+money(order.total):'تم تسجيل طلبك بنجاح.';
+  const emailNotice=document.createElement('p');
+  emailNotice.style.cssText='font-size:12px;line-height:1.7;color:#777;margin:8px 0 14px';
+  emailNotice.textContent=confirmationEmailSent
+   ? 'تم إرسال تأكيد الطلب ورابط التتبع إلى بريدك الإلكتروني.'
+   : 'تم استلام طلبك بنجاح. تعذر إرسال البريد الإلكتروني حاليًا، وطلبك محفوظ.';
+  $('successOrderTotal').insertAdjacentElement('afterend',emailNotice);
   const trackingActions=$('successTrackingActions');
   if(order?.tracking_token&&/^[a-f0-9]{64}$/i.test(String(order.tracking_token))){
    currentTrackingUrl=buildTrackingUrl(order.tracking_token);
