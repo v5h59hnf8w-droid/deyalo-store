@@ -360,6 +360,20 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
 </style>
 
 <meta name="deyalo-admin-build" content="customer-care-integrated-2026-12-04">
+<style id="deyalo-inventory-history-styles">
+#view-inventory-history .inventory-history-filters{align-items:end;margin-bottom:12px}
+#view-inventory-history .inventory-history-filters>input{flex:1 1 210px;min-width:190px}
+#view-inventory-history .inventory-history-filters>select{flex:0 1 220px;min-width:180px}
+#view-inventory-history .movement-date-filter{display:flex;align-items:center;gap:7px;color:#777;font-size:11px;white-space:nowrap}
+#view-inventory-history .movement-date-filter input{min-width:135px;border:1px solid #dedede;border-radius:8px;padding:9px 10px;background:#fff;color:#111;font:11px inherit}
+#view-inventory-history .inventory-history-table{min-width:1050px}
+#view-inventory-history .movement-positive{font-weight:700;direction:ltr;color:#27633d}
+#view-inventory-history .movement-negative{font-weight:700;direction:ltr;color:#9a3939}
+#view-inventory-history .movement-neutral{font-weight:700;direction:ltr}
+#view-inventory-history .movement-order{font:10px "DM Sans",Arial;direction:ltr}
+#view-inventory-history .movement-notes{max-width:230px;white-space:normal;line-height:1.6;color:#777}
+@media(max-width:700px){#view-inventory-history .inventory-history-filters{display:grid;grid-template-columns:1fr 1fr}#view-inventory-history .inventory-history-filters>input,#view-inventory-history .inventory-history-filters>select{grid-column:1/-1;width:100%;min-width:0}#view-inventory-history .movement-date-filter{justify-content:space-between}#view-inventory-history .movement-date-filter input{min-width:0;width:100px}}
+</style>
 </head>
 <body>
 <div id="deyaloOrderNotice" role="status" aria-live="polite">
@@ -410,6 +424,7 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     <button data-view="products" id="navProducts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg></span><span class="nav-text">المنتجات</span></button>
     <button data-view="reviews" id="navReviews" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
     <button data-view="inventory" id="navInventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path></svg></span><span class="nav-text">المخزون</span></button>
+    <button data-view="inventory-history" id="navInventoryHistory" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg></span><span class="nav-text">سجل حركات المخزون</span></button>
     <button data-view="customers" id="navCustomers"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"></path></svg></span><span class="nav-text">العملاء</span></button>
     <div class="nav-label nav-group-label">النمو والتسويق</div>
     <button data-view="marketing" id="navMarketing"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h17"></path><path d="m7 14 4-4 3 2 6-7"></path><path d="M16 5h4v4"></path></svg></span><span class="nav-text">التسويق</span></button>
@@ -468,6 +483,45 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
   </section>
 
   <section class="view" id="view-inventory"><div class="stats"><div class="stat"><div class="label">إجمالي المتغيرات</div><div class="value" id="inventoryVariants">—</div><div class="hint">لون ومقاس مسجل</div></div><div class="stat"><div class="label">إجمالي القطع</div><div class="value" id="inventoryUnits">—</div><div class="hint">المخزون الفعلي</div></div><div class="stat"><div class="label">مخزون منخفض</div><div class="value" id="inventoryLow">—</div><div class="hint">20 قطعة أو أقل</div></div><div class="stat"><div class="label">نفد المخزون</div><div class="value" id="inventoryOut">—</div><div class="hint">متغيرات غير متاحة</div></div></div><div class="panel"><div class="panel-head"><h2>المخزون حسب اللون والمقاس</h2><div class="toolbar"><input id="inventorySearch" placeholder="ابحث عن منتج أو لون أو مقاس"></div></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>اللون</th><th>المقاس</th><th>الكمية</th><th>الحالة</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div></section>
+  <section class="view" id="view-inventory-history">
+   <div class="stats">
+    <div class="stat"><div class="label">الحركات المعروضة</div><div class="value" id="movementCount">—</div><div class="hint">ضمن آخر 300 حركة محمّلة</div></div>
+    <div class="stat"><div class="label">إجمالي الزيادات</div><div class="value" id="movementIncoming">—</div><div class="hint">وحدات موجبة في النتائج</div></div>
+    <div class="stat"><div class="label">إجمالي النقص</div><div class="value" id="movementOutgoing">—</div><div class="hint">وحدات سالبة في النتائج</div></div>
+    <div class="stat"><div class="label">صافي التغيير</div><div class="value" id="movementNet">—</div><div class="hint">الزيادات ناقص النقص</div></div>
+   </div>
+   <div class="panel">
+    <div class="panel-head">
+     <div><h2>سجل حركات المخزون</h2><div class="team-note">سجل تاريخي للقراءة فقط — لا يمكن تعديل الحركات أو حذفها من لوحة الإدارة.</div></div>
+     <button class="btn small light" id="inventoryHistoryRefresh">تحديث السجل</button>
+    </div>
+    <div class="panel-body">
+     <div class="toolbar inventory-history-filters">
+      <input id="movementSearch" type="search" placeholder="ابحث عن منتج أو لون أو مقاس أو رقم طلب">
+      <select id="movementTypeFilter">
+       <option value="">كل أنواع الحركات</option>
+       <option value="sale">بيع</option>
+       <option value="cancellation_return">إرجاع بسبب إلغاء طلب</option>
+       <option value="initial_stock">مخزون افتتاحي</option>
+       <option value="manual_adjustment">تعديل يدوي</option>
+       <option value="purchase">شراء / توريد</option>
+       <option value="customer_return">مرتجع عميل</option>
+       <option value="transfer_in">تحويل وارد</option>
+       <option value="transfer_out">تحويل صادر</option>
+      </select>
+      <label class="movement-date-filter">من <input id="movementDateFrom" type="date"></label>
+      <label class="movement-date-filter">إلى <input id="movementDateTo" type="date"></label>
+     </div>
+     <div id="inventoryHistoryStatus" class="team-note" aria-live="polite">يعرض النظام أحدث 300 حركة متاحة حسب صلاحيتك.</div>
+    </div>
+    <div class="table-wrap">
+     <table class="inventory-history-table">
+      <thead><tr><th>التاريخ</th><th>المنتج</th><th>اللون / المقاس</th><th>نوع الحركة</th><th>التغيير</th><th>قبل</th><th>بعد</th><th>رقم الطلب</th><th>ملاحظات</th></tr></thead>
+      <tbody id="inventoryHistoryTable"><tr><td colspan="9" class="empty">اضغط تحديث السجل لتحميل الحركات.</td></tr></tbody>
+     </table>
+    </div>
+   </div>
+  </section>
   <section class="view" id="view-customers"><div class="stats"><div class="stat"><div class="label">إجمالي العملاء</div><div class="value" id="customerCount">—</div><div class="hint">أرقام هاتف فريدة</div></div><div class="stat"><div class="label">عملاء متكررون</div><div class="value" id="repeatCustomers">—</div><div class="hint">أكثر من طلب</div></div><div class="stat"><div class="label">إجمالي الطلبات</div><div class="value" id="customerOrders">—</div><div class="hint">طلبات مسجلة</div></div><div class="stat"><div class="label">متوسط الطلب</div><div class="value" id="customerAov">—</div><div class="hint">جنيه مصري</div></div></div><div class="panel"><div class="panel-head"><h2>قاعدة العملاء</h2><div class="toolbar"><input id="customerSearch" placeholder="ابحث بالاسم أو الهاتف"></div></div><div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>عدد الطلبات</th><th>إجمالي الإنفاق</th><th>آخر طلب</th></tr></thead><tbody id="customersTable"></tbody></table></div></div></section>
   <section class="view" id="view-discounts"><div class="panel"><div class="panel-head"><h2>العروض والخصومات</h2><span class="eyebrow">SALES & PROMOTIONS</span></div><div class="panel-body"><div class="module-intro">إدارة عروض Sale وكوبونات الخصم من مكان واحد. التفعيل الفعلي ينتظر إضافة جداول الخصومات وربط حسابها الآمن بعملية الطلب.</div><div class="module-grid"><div class="module-card"><div class="module-kicker">01 / SALE</div><h3>أسعار التخفيض</h3><p>خصومات على منتج أو مجموعة أو المتجر بالكامل مع وقت بداية ونهاية.</p><span class="module-status">ضمن خطة التنفيذ</span></div><div class="module-card"><div class="module-kicker">02 / COUPONS</div><h3>كوبونات الخصم</h3><p>نسبة أو مبلغ ثابت، حد أدنى للطلب، مدة صلاحية وحد استخدام.</p><span class="module-status">ضمن خطة التنفيذ</span></div><div class="module-card"><div class="module-kicker">03 / AUTOMATIC</div><h3>خصومات تلقائية</h3><p>قواعد خصم تلقائية على المنتجات أو سلة التسوق.</p><span class="module-status">مرحلة لاحقة</span></div></div><div class="message">لن يتم قبول قيمة الخصم من المتصفح وحده. حساب السعر والتحقق من الكوبون يجب أن يتم داخل قاعدة البيانات لحماية أسعار المتجر.</div></div></div></section>
   <section class="view" id="view-analytics"><div class="stats"><div class="stat"><div class="label">مبيعات الطلبات المسلّمة</div><div class="value" id="analyticsRevenue">—</div><div class="hint">subtotal للطلبات التي تم تسليمها فقط</div></div><div class="stat"><div class="label">متوسط الطلب</div><div class="value" id="analyticsAov">—</div><div class="hint">لكل طلب</div></div><div class="stat"><div class="label">طلبات مفتوحة</div><div class="value" id="analyticsOpen">—</div><div class="hint">غير مكتملة أو ملغاة</div></div><div class="stat"><div class="label">منتجات نشطة</div><div class="value" id="analyticsActive">—</div><div class="hint">ظاهرة في المتجر</div></div></div><div class="panel"><div class="panel-head"><h2>الطلبات حسب الحالة</h2><span class="eyebrow">ORDER OVERVIEW</span></div><div class="panel-body"><div id="statusAnalytics" class="analytics-bars"></div></div></div><div class="panel"><div class="panel-head"><h2>كتالوج المنتجات</h2></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون المسجل</th></tr></thead><tbody id="analyticsProducts"></tbody></table></div></div></section>
@@ -880,8 +934,8 @@ $('loginBtn').onclick=async()=>{
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 function can(permission){return !!(teamAccess?.is_owner||teamAccess?.permissions?.[permission]===true);}
-function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';$('navCustomerCare').style.display=(owner||can('customer_care.view'))?'flex':'none'; $('navCustomerCare').setAttribute('aria-label','فتح قسم خدمة العملاء');$('careNewPanel').style.display=(owner||can('customer_care.manage'))?'block':'none';$('careCompose').style.display=(owner||can('customer_care.manage'))?'grid':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');if(!can('orders.view')&&!can('products.view')){if(can('customer_care.view'))switchView('customer-care');else switchView('team');}}
-function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='customer-care'&&!(teamAccess?.is_owner||can('customer_care.view')))return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء','customer-care':'خدمة العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();if(name==='customer-care'&&(teamAccess?.is_owner||can('customer_care.view')))loadCustomerCare();}
+function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';$('navCustomerCare').style.display=(owner||can('customer_care.view'))?'flex':'none';$('navCustomerCare').setAttribute('aria-label','فتح قسم خدمة العملاء');$('careNewPanel').style.display=(owner||can('customer_care.manage'))?'block':'none';$('careCompose').style.display=(owner||can('customer_care.manage'))?'grid':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');$('navInventoryHistory').style.display=can('inventory.view')?'flex':'none';if(!can('orders.view')&&!can('products.view')){if(can('inventory.view'))switchView('inventory-history');else if(can('customer_care.view'))switchView('customer-care');else if(owner)switchView('team');}}
+function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='customer-care'&&!(teamAccess?.is_owner||can('customer_care.view')))return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(name==='inventory-history'&&!can('inventory.view'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;const target=$('view-'+name);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون','inventory-history':'سجل حركات المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء','customer-care':'خدمة العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();if(name==='customer-care'&&(teamAccess?.is_owner||can('customer_care.view')))loadCustomerCare();if(name==='inventory-history'&&can('inventory.view'))loadInventoryHistory();}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{switchView(b.dataset.view);if(b.dataset.view==='settings')loadShipping();});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
 async function refreshAll(){
@@ -894,6 +948,7 @@ async function refreshAll(){
  renderDashboard();
  renderLowStockAlerts();renderInventory();renderCustomers();renderAnalytics();
  if(teamAccess?.is_owner&&$('view-team').classList.contains('active'))await loadTeam();
+ if($('view-inventory-history')?.classList.contains('active')&&can('inventory.view'))await loadInventoryHistory();
 }
 async function loadInventory(){
  if(!(can('inventory.view')||can('products.view')))return;
@@ -929,6 +984,96 @@ function renderInventory(){
  const q=($('inventorySearch')?.value||'').trim().toLowerCase(),filtered=rows.filter(x=>{const p=products.find(y=>String(y.id)===String(x.product_id));return [p?.name_ar,p?.name_en,x.color,x.size].join(' ').toLowerCase().includes(q);});
  if($('inventoryTable'))$('inventoryTable').innerHTML=filtered.map(x=>{const p=products.find(y=>String(y.id)===String(x.product_id)),qty=Number(x.quantity)||0;return `<tr><td>${esc(p?.name_ar||p?.name_en||'منتج')}</td><td>${esc(x.color||'—')}</td><td>${esc(x.size||'—')}</td><td><strong>${qty}</strong></td><td><span class="badge ${qty<=5?'red':qty<=20?'':'green'}">${qty<=0?'نفد':qty<=5?'حرج':qty<=20?'منخفض':'متاح'}</span></td></tr>`;}).join('')||'<tr><td colspan="5" class="empty">لا توجد نتائج.</td></tr>';
 }
+const movementTypeLabels={
+ sale:'بيع',
+ cancellation_return:'إرجاع بسبب إلغاء طلب',
+ initial_stock:'مخزون افتتاحي',
+ manual_adjustment:'تعديل يدوي',
+ purchase:'شراء / توريد',
+ customer_return:'مرتجع عميل',
+ transfer_in:'تحويل وارد',
+ transfer_out:'تحويل صادر'
+};
+let inventoryMovementRows=[];
+const inventoryMovementLimit=300;
+let inventoryHistoryLoaded=false;
+async function loadInventoryHistory(){
+ const body=$('inventoryHistoryTable'),status=$('inventoryHistoryStatus');
+ if(!can('inventory.view')){
+  if(body)body.innerHTML='<tr><td colspan="9" class="empty">ليس لديك صلاحية عرض سجل حركات المخزون.</td></tr>';
+  if(status)status.textContent='الوصول إلى هذا السجل يتطلب صلاحية inventory.view.';
+  return;
+ }
+ if(body)body.innerHTML='<tr><td colspan="9" class="empty">جارٍ تحميل سجل الحركات...</td></tr>';
+ if(status)status.textContent='جارٍ تحميل أحدث الحركات...';
+ const {data,error}=await db.from('inventory_movements')
+  .select('id,inventory_id,product_id,product_name,color,size,movement_type,quantity_change,stock_before,stock_after,order_id,actor_user_id,notes,created_at')
+  .order('created_at',{ascending:false})
+  .order('id',{ascending:false})
+  .limit(inventoryMovementLimit);
+ if(error){
+  inventoryMovementRows=[];
+  inventoryHistoryLoaded=false;
+  if(body)body.innerHTML=`<tr><td colspan="9" class="empty">تعذر تحميل سجل الحركات: ${esc(error.message)}</td></tr>`;
+  if(status)status.textContent='فشل تحميل السجل. تحقق من اتصالك وصلاحية inventory.view.';
+  ['movementCount','movementIncoming','movementOutgoing','movementNet'].forEach(id=>{if($(id))$(id).textContent='—';});
+  return;
+ }
+ inventoryMovementRows=Array.isArray(data)?data:[];
+ inventoryHistoryLoaded=true;
+ renderInventoryHistory();
+ if(status)status.textContent=`تم تحميل ${inventoryMovementRows.length} حركة كحد أقصى من أحدث الحركات. السجل للقراءة فقط.`;
+}
+function renderInventoryHistory(){
+ const body=$('inventoryHistoryTable');
+ if(!body)return;
+ if(!can('inventory.view')){
+  body.innerHTML='<tr><td colspan="9" class="empty">ليس لديك صلاحية عرض سجل حركات المخزون.</td></tr>';
+  return;
+ }
+ const query=($('movementSearch')?.value||'').trim().toLocaleLowerCase('ar');
+ const type=$('movementTypeFilter')?.value||'';
+ const from=$('movementDateFrom')?.value||'';
+ const to=$('movementDateTo')?.value||'';
+ const filtered=inventoryMovementRows.filter(row=>{
+  if(type&&row.movement_type!==type)return false;
+  const dateKey=row.created_at?localDateKey(new Date(row.created_at)):'';
+  if(from&&dateKey<from)return false;
+  if(to&&dateKey>to)return false;
+  const haystack=[row.product_name,row.color,row.size,row.order_id,row.notes,row.movement_type,row.actor_user_id].join(' ').toLocaleLowerCase('ar');
+  return !query||haystack.includes(query);
+ });
+ const incoming=filtered.reduce((sum,row)=>sum+Math.max(0,Number(row.quantity_change)||0),0);
+ const outgoing=filtered.reduce((sum,row)=>sum+Math.max(0,-(Number(row.quantity_change)||0)),0);
+ const net=incoming-outgoing;
+ if($('movementCount'))$('movementCount').textContent=money(filtered.length);
+ if($('movementIncoming'))$('movementIncoming').textContent=money(incoming);
+ if($('movementOutgoing'))$('movementOutgoing').textContent=money(outgoing);
+ if($('movementNet'))$('movementNet').textContent=(net>0?'+':'')+money(net);
+ if(!inventoryHistoryLoaded){
+  body.innerHTML='<tr><td colspan="9" class="empty">اضغط تحديث السجل لتحميل الحركات.</td></tr>';
+  return;
+ }
+ body.innerHTML=filtered.map(row=>{
+  const change=Number(row.quantity_change)||0;
+  const changeClass=change>0?'movement-positive':change<0?'movement-negative':'movement-neutral';
+  const changeText=(change>0?'+':'')+String(change);
+  const typeLabel=movementTypeLabels[row.movement_type]||row.movement_type||'—';
+  const order=row.order_id?String(row.order_id):'—';
+  return `<tr>
+   <td>${esc(formatRecordDate(row.created_at))}</td>
+   <td><strong>${esc(row.product_name||'منتج')}</strong></td>
+   <td>${esc(row.color||'—')} / ${esc(row.size||'—')}</td>
+   <td><span class="badge">${esc(typeLabel)}</span></td>
+   <td class="${changeClass}">${esc(changeText)}</td>
+   <td>${esc(row.stock_before)}</td>
+   <td>${esc(row.stock_after)}</td>
+   <td class="movement-order" title="${esc(order)}">${esc(order==='—'?'—':order.slice(0,8)+'…')}</td>
+   <td><div class="movement-notes">${esc(row.notes||'—')}</div></td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="9" class="empty">لا توجد حركات تطابق الفلاتر الحالية.</td></tr>';
+}
+
 function getCustomerRows(){const map=new Map();orders.forEach(o=>{const k=String(o.phone||'').trim()||('order:'+o.id);if(!map.has(k))map.set(k,{name:o.customer_name||'—',phone:o.phone||'—',orders:0,total:0,last:o.created_at||null});const c=map.get(k);c.orders++;if(String(o.status||'').toLowerCase()==='delivered')c.total+=Number(o.subtotal||0);if(o.created_at&&(!c.last||new Date(o.created_at)>new Date(c.last)))c.last=o.created_at;if(c.name==='—'&&o.customer_name)c.name=o.customer_name;});return [...map.values()].sort((a,b)=>b.total-a.total);}
 function renderCustomers(){const rows=getCustomerRows(),delivered=deliveredOrders(),total=delivered.reduce((n,o)=>n+Number(o.subtotal||0),0);if(!ordersLoaded){if($('customerCount'))$('customerCount').textContent='—';if($('repeatCustomers'))$('repeatCustomers').textContent='—';if($('customerOrders'))$('customerOrders').textContent='—';if($('customerAov'))$('customerAov').textContent='—';return;}if($('customerCount'))$('customerCount').textContent=rows.length;if($('repeatCustomers'))$('repeatCustomers').textContent=rows.filter(x=>x.orders>1).length;if($('customerOrders'))$('customerOrders').textContent=orders.length;if($('customerAov'))$('customerAov').textContent=money(delivered.length?total/delivered.length:0);const q=($('customerSearch')?.value||'').trim().toLowerCase(),list=rows.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q));if($('customersTable'))$('customersTable').innerHTML=list.map(c=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td>${c.orders}</td><td>${money(c.total)} ج.م</td><td>${c.last?new Date(c.last).toLocaleDateString('ar-EG'):'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد بيانات عملاء حتى الآن.</td></tr>';}
 function renderAnalytics(){const delivered=deliveredOrders(),revenue=delivered.reduce((n,o)=>n+Number(o.subtotal||0),0),open=orders.filter(o=>!['delivered','cancelled'].includes(String(o.status||'').toLowerCase())).length;if(!ordersLoaded){if($('analyticsRevenue'))$('analyticsRevenue').textContent='—';if($('analyticsAov'))$('analyticsAov').textContent='—';if($('analyticsOpen'))$('analyticsOpen').textContent='—';return;}if($('analyticsRevenue'))$('analyticsRevenue').textContent=money(revenue);if($('analyticsAov'))$('analyticsAov').textContent=money(delivered.length?revenue/delivered.length:0);if($('analyticsOpen'))$('analyticsOpen').textContent=open;if($('analyticsActive'))$('analyticsActive').textContent=products.filter(p=>p.is_active).length;const labels={new:'جديد',confirmed:'تم التأكيد',processing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي'},counts={};orders.forEach(o=>counts[o.status||'new']=(counts[o.status||'new']||0)+1);const max=Math.max(1,...Object.values(counts));if($('statusAnalytics'))$('statusAnalytics').innerHTML=Object.entries(labels).map(([k,v])=>`<div class="analytics-row"><span>${v}</span><div class="analytics-track"><div class="analytics-fill" style="width:${(counts[k]||0)/max*100}%"></div></div><strong>${counts[k]||0}</strong></div>`).join('');if($('analyticsProducts'))$('analyticsProducts').innerHTML=products.slice(0,10).map(p=>`<tr><td>${esc(p.name_ar||p.name_en)}</td><td>${esc(p.category||'—')}</td><td>${money(p.price)} ج.م</td><td>${esc(p.stock??'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد منتجات.</td></tr>';}
@@ -1210,6 +1355,9 @@ window.removeTeamMember=async id=>{if(!confirm('إزالة هذا العضو م�
 permissionChecks('invitePermissions',{});syncTeamRoleFields();
 
 $('inventorySearch').oninput=renderInventory;$('customerSearch').oninput=renderCustomers;
+$('inventoryHistoryRefresh').onclick=loadInventoryHistory;
+['movementSearch','movementTypeFilter','movementDateFrom','movementDateTo'].forEach(id=>$(id)?.addEventListener('input',renderInventoryHistory));
+$('movementTypeFilter')?.addEventListener('change',renderInventoryHistory);
 $('saveShipping').onclick=async()=>{if(!can('shipping.manage')){notice('shippingMsg','ليس لديك صلاحية إدارة الشحن.','error');return;}const governorate=$('shippingGovernorate').value.trim(),shipping_price=Number($('shippingPrice').value),is_active=$('shippingActive').value==='true',id=$('shippingEditId').value;if(!governorate||$('shippingPrice').value===''||!Number.isFinite(shipping_price)||shipping_price<0){notice('shippingMsg','راجع اسم المنطقة وسعر الشحن.','error');return;}const row={governorate,shipping_price,is_active};const {error}=id?await db.from('shipping_areas').update(row).eq('id',id):await db.from('shipping_areas').insert(row);if(error)notice('shippingMsg','تعذر حفظ المنطقة: '+error.message,'error');else{notice('shippingMsg','تم حفظ منطقة الشحن.','success');clearShipping();await loadShipping();}};
 $('clearShipping').onclick=clearShipping;
 
