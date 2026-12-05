@@ -4,14 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#041E3A">
-<meta name="description" content="DeYalo — considered menswear, refined silhouettes and quiet distinction. Discover the collection.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
 <title>DeYalo — The Art of Everyday Elegance</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--ink:#041E3A;--paper:#fff;--muted:#66717e;--line:#dfe3e8;--soft:#f4f6f8;--navy:#041E3A}
+:root{--ink:#080808;--paper:#fff;--muted:#777;--line:#e8e8e8;--soft:#f6f6f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.announcement{background:#041E3A;color:#fff;text-align:center;padding:10px;font-size:10px;letter-spacing:.16em}
+.announcement{background:#000;color:#fff;text-align:center;padding:10px;font-size:10px;letter-spacing:.16em}
 header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:8}
 .brand{font:29px Georgia,serif;letter-spacing:.11em}.brand small{display:block;font:8px Arial;letter-spacing:.35em;text-align:center;margin-top:3px}
 nav{display:flex;gap:28px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.actions{display:flex;align-items:center;gap:16px;font-size:11px}.textbtn,.menu-btn{border:0;background:none;padding:8px}.menu-btn{display:none;font-size:21px}
@@ -207,20 +209,20 @@ footer{padding:76px 7vw 30px;background:#171715}
 
 
 
-/* Mobile header: centered wordmark, utility controls grouped on the left */
+/* Mobile header: DeYalo wordmark aligned left, utilities aligned right */
 @media(max-width:720px){
   header{
     display:grid;
-    grid-template-columns:1fr auto 1fr;
+    grid-template-columns:auto 1fr;
     align-items:center;
     padding:0 14px;
     column-gap:8px;
   }
   header>.brand{
-    grid-column:2;
+    grid-column:1;
     grid-row:1;
-    justify-self:center;
-    text-align:center;
+    justify-self:start;
+    text-align:left;
     white-space:nowrap;
     font-family:"Bodoni 72","Didot","Times New Roman",serif;
     font-size:27px;
@@ -229,16 +231,16 @@ footer{padding:76px 7vw 30px;background:#171715}
     line-height:1;
   }
   header>.brand small{
-    text-align:center;
+    text-align:left;
     font-family:Arial,Helvetica,sans-serif;
     font-size:6px;
     letter-spacing:.38em;
     margin-top:5px;
   }
   header>.actions{
-    grid-column:1;
+    grid-column:2;
     grid-row:1;
-    justify-self:start;
+    justify-self:end;
     display:flex;
     align-items:center;
     gap:3px;
@@ -372,520 +374,30 @@ body.menu-open{overflow:hidden}
 }
 
 
-
-/* ============================================================
-   DEYALO — SIGNATURE LUXURY ART DIRECTION
-   Additive presentation layer. Store logic and Supabase calls remain intact.
-   ============================================================ */
-:root{
- --ink:#171612;
- --paper:#f7f5ef;
- --muted:#827d72;
- --line:#dfdbd1;
- --soft:#eeebe3;
- --deyalo-gold:#b49a70;
- --deyalo-cream:#e9e2d4;
- --deyalo-dark:#171612;
- --deyalo-deep:#222019;
+/* Header wordmark lettering: geometric, fine-stroke style based on the supplied reference */
+header > .brand{
+  font-family:'Josefin Sans','Century Gothic',sans-serif;
+  font-size:34px;
+  font-weight:300;
+  letter-spacing:-.075em;
+  line-height:1;
 }
-html{scroll-padding-top:96px;background:var(--paper)}
-body{background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:#b49a70;color:#171612}
-a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--deyalo-gold)!important;outline-offset:3px}
-.announcement{min-height:34px;display:flex;align-items:center;justify-content:center;background:var(--deyalo-dark);color:#ddd5c5;padding:10px 16px;font-size:8px;letter-spacing:.3em;text-transform:uppercase}
-header{height:86px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;padding:0 6.5vw;background:rgba(247,245,239,.97);border-bottom:1px solid rgba(180,154,112,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(28,25,19,.035)}
-header>.brand{justify-self:start;font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:34px;font-weight:400;letter-spacing:.2em;color:#1a1915;line-height:1}
-header>.brand small{font-family:Arial,sans-serif;font-size:7px;letter-spacing:.42em;color:#8e8068;margin-top:8px}
-header>nav{justify-self:center;gap:38px;font-size:8px;letter-spacing:.23em;color:#514d44}
-header>nav a{position:relative;padding:8px 0}
-header>nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--deyalo-gold);transition:right .3s ease}
-header>nav a:hover:after{right:0}
-header>.actions{justify-self:end;gap:18px;font-size:9px;letter-spacing:.16em}
-header .textbtn{padding:9px 2px;color:#37342d;font-size:8px;letter-spacing:.17em}
-header .textbtn:last-child{border-bottom:1px solid var(--deyalo-gold)}
-.menu-btn{color:var(--ink)}
-.hero{min-height:min(86vh,890px);background:#27251f;align-items:flex-end;isolation:isolate}
-.hero:before{background:linear-gradient(90deg,rgba(14,13,11,.66) 0%,rgba(14,13,11,.28) 48%,rgba(14,13,11,.04) 100%),linear-gradient(0deg,rgba(13,12,10,.3),transparent 45%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90') center 34%/cover;transform:scale(1.015);animation:deyaloHeroReveal 1.2s ease-out both}
-.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(232,220,194,.24);pointer-events:none;z-index:0}
-.hero-copy{z-index:1;max-width:900px;padding:0 9.5vw 10vh}
-.hero-copy:before{content:"DEYALO  /  COLLECTION Nº 01";display:block;margin-bottom:27px;color:#d3c4a8;font:8px Arial,sans-serif;letter-spacing:.34em}
-.hero .eyebrow{font-size:8px;letter-spacing:.34em;color:#d8cbb4}
-.hero h1{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-weight:400;font-size:clamp(72px,10vw,142px);line-height:.86;letter-spacing:-.055em;max-width:850px;margin:18px 0 24px;text-shadow:0 5px 35px rgba(0,0,0,.14)}
-.hero p{max-width:390px;color:#e2ded5;font-family:"Times New Roman",Georgia,serif;font-size:16px;line-height:1.85;letter-spacing:.015em}
-.hero .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:29px;padding:0 31px;border:1px solid rgba(218,198,163,.8);background:rgba(24,22,18,.12);color:#f5f0e7;font:8px Arial,sans-serif;letter-spacing:.25em;transition:background .25s,color .25s,border-color .25s}
-.hero .cta:hover{background:#e7ddca;border-color:#e7ddca;color:#1b1914}
-.signature-band{display:grid;grid-template-columns:minmax(190px,.8fr) 2fr;gap:5vw;align-items:center;padding:42px 7vw 45px;background:#1a1915;color:#f1ece2;border-top:1px solid rgba(180,154,112,.25);border-bottom:1px solid rgba(180,154,112,.25)}
-.signature-lead{max-width:280px}
-.signature-overline{display:block;color:#b9a27e;font-size:8px;letter-spacing:.28em}
-.signature-lead p{margin:13px 0 0;font:20px/1.35 "Times New Roman",Georgia,serif;color:#f2eee6}
-.signature-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
-.signature-pillar{min-width:0;display:grid;gap:10px;padding-left:20px;border-left:1px solid rgba(180,154,112,.42)}
-.signature-pillar>span{color:#ae9670;font:italic 15px Georgia,serif}
-.signature-pillar strong{font:8px Arial,sans-serif;font-weight:400;letter-spacing:.19em;color:#f1ece2}
-.signature-pillar small{font:12px/1.6 "Times New Roman",Georgia,serif;color:#aaa397}
-#collection.section{padding:108px 7vw 116px;background:#f7f5ef}
-#collection .section-head{align-items:flex-end;margin-bottom:38px}
-#collection .section-head>div:first-child{max-width:680px}
-#collection .section-head .eyebrow{font-size:8px;letter-spacing:.3em;color:#9c8662}
-#collection h2{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.045em;color:#201e19;margin:13px 0 12px}
-#collection .sub{font:14px/1.8 "Times New Roman",Georgia,serif;color:#817c72}
-#collection .section-head>.tag{font-size:8px;letter-spacing:.22em;color:#a2947b;padding-bottom:8px}
-.catalog-tools{grid-template-columns:minmax(220px,1fr) 190px 190px;gap:14px;margin:0 0 31px;padding:15px 17px;background:#efede6;border:1px solid #e6e1d6}
-.catalog-tools input,.catalog-tools select{min-height:47px;padding:13px 8px;border:0;border-bottom:1px solid #c9c1b2;background:transparent;color:#27241e;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.catalog-tools input::placeholder{color:#8c877c;opacity:1}
-.catalog-tools input:focus,.catalog-tools select:focus{border-color:#9e8358}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
-.product{min-width:0;position:relative;cursor:pointer}
-.photo{aspect-ratio:3/4;background:#eae7df;overflow:hidden}
-.photo:after{content:"";position:absolute;inset:0;border:1px solid rgba(42,37,28,.035);pointer-events:none}
-.photo img{filter:saturate(.88);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
-.product:hover .photo img{transform:scale(1.045);filter:saturate(1)}
-.quick{left:10px;right:10px;bottom:10px;min-height:43px;padding:13px 10px;background:rgba(247,245,239,.96);border:1px solid rgba(180,154,112,.5);color:#24211b;font-size:8px;letter-spacing:.2em;opacity:.96;transform:translateY(0);transition:background .25s,color .25s,border-color .25s}
-.quick:hover{background:#1b1915;border-color:#1b1915;color:#f5f0e7}
-.details{align-items:flex-start;padding:17px 1px 6px;gap:12px}
-.details h3{font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.25;color:#25221c;margin:0 0 7px}
-.details .tag{font-size:8px;letter-spacing:.18em;color:#938a7b}
-.details .price{white-space:nowrap;padding-top:2px;color:#4d463a;font-size:10px;letter-spacing:.12em}
-.store-message{font-size:11px;color:#8e877a;line-height:1.8}
-.manifesto{position:relative;overflow:hidden;padding:126px 8vw 132px;background:#e9e5dc;text-align:center;border-top:1px solid #ded8cc;border-bottom:1px solid #ded8cc}
-.manifesto:before,.manifesto:after{content:"";position:absolute;left:50%;width:1px;height:38px;background:#b49a70;transform:translateX(-50%)}
-.manifesto:before{top:0}.manifesto:after{bottom:0}
-.manifesto .eyebrow{font-size:8px;letter-spacing:.32em;color:#927b57}
-.manifesto h2{max-width:1000px;margin:22px auto 24px;font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:clamp(47px,6.8vw,90px);line-height:.98;letter-spacing:-.05em;color:#24221c}
-.manifesto p{font:15px/1.95 "Times New Roman",Georgia,serif;color:#706a5f;max-width:760px}
-.manifesto p:last-child{color:#796449!important;font-size:12px!important;letter-spacing:.2em!important;text-transform:uppercase}
-footer{padding:76px 7vw 28px;background:#171612;color:#eee9df;border-top:1px solid rgba(180,154,112,.28)}
-.footgrid{grid-template-columns:minmax(0,2fr) minmax(150px,1fr);gap:40px}
-.footbrand{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:45px;letter-spacing:.19em;color:#f3eee4}
-.footnote{font:13px/2 "Times New Roman",Georgia,serif;color:#aaa397;max-width:380px}
-.foothead{font-size:8px;letter-spacing:.28em;color:#b49a70;text-transform:uppercase}
-.footlinks{gap:16px;font-size:10px;letter-spacing:.11em;color:#c3bdb1}
-.footlinks a{transition:color .2s}.footlinks a:hover{color:#e0c9a3}
-.copyright{border-color:rgba(180,154,112,.32);margin-top:48px;padding-top:20px;color:#8e887d;font-size:8px;letter-spacing:.2em}
-/* The shopping surfaces share the same considered material language. */
-.product-detail{background:#f7f5ef;color:#201e19}
-.product-detail .detail-top{background:rgba(247,245,239,.97);border-color:#e3ded3;padding:21px 6vw}
-.product-detail .brand{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;letter-spacing:.17em}
-.detail-back{font-size:8px!important;letter-spacing:.17em;color:#6e675b}
-.detail-layout{max-width:1440px;gap:7vw;padding:46px 7vw 65px}
-.detail-image{background:#eae7df}
-.detail-info h2{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:clamp(38px,4vw,58px);line-height:1.02;color:#24211a}
-.detail-price{font-size:14px;letter-spacing:.11em;color:#74664f}
-.detail-description{font-family:"Times New Roman",Georgia,serif;color:#777165}
-.detail-add,.checkout,.checkout-submit{background:#1b1915!important;color:#f4efe6!important;border:1px solid #1b1915!important;min-height:54px;font-size:8px!important;letter-spacing:.22em!important;transition:background .2s,color .2s!important}
-.detail-add:hover,.checkout:hover,.checkout-submit:hover{background:#b49a70!important;border-color:#b49a70!important;color:#171612!important}
-.detail-add:disabled,.checkout-submit:disabled{opacity:.48;cursor:not-allowed}
-.detail-color.selected{border-color:#b49a70!important}
-.detail-size.selected{background:#1b1915!important;border-color:#1b1915!important;color:#f5f0e7!important}
-.variant-note{font-size:11px;color:#857e71;line-height:1.7}
-.overlay{background:rgba(20,18,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.drawer{background:#f8f6f0;padding:30px 27px}
-.drawer-top{border-color:#e2ddd2}
-.drawer h2{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;font-size:34px;color:#201e19}
-.cartline{border-color:#e2ddd2}
-.cartline h4{font-family:"Times New Roman",Georgia,serif;color:#2a2721}
-.total{border-color:#d8d1c4;color:#302b22}
-.modal{background:rgba(19,17,13,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.modalbox,.order-success-box,.tracking-box{background:#f7f5ef;border:1px solid rgba(180,154,112,.38);box-shadow:0 25px 90px rgba(0,0,0,.22)}
-.modalbox h2,.order-success-box h2,.tracking-box h2{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;color:#24211b}
-.modalbox p{color:#7c766b}
-.checkout-field label{color:#7d7568;letter-spacing:.13em}
-.checkout-field input,.checkout-field select,.checkout-field textarea{border-color:#ded8cc;background:#fcfbf8;color:#26231d;border-radius:0}
-.checkout-field input:focus,.checkout-field select:focus,.checkout-field textarea:focus{border-color:#b49a70}
-.checkout-summary,.tracking-result{background:#eeebe3;color:#2b2821}
-.order-success-number{background:#eeebe3}
-.order-success-mark{border-color:#b49a70;color:#93764e}
-.order-success-close,.tracking-close{background:#1b1915;color:#f4efe6;border-color:#1b1915}
-.order-tracking-link a,.order-tracking-link button{border-color:#b49a70;color:#2b271f;background:transparent}
-.order-tracking-link a.whatsapp-track{background:#1b1915;color:#f4efe6}
-.mobile-nav{background:#f6f3ec;color:#201e19}
-.menu-topbar{border-color:#ddd6c9}
-.menu-topbar button,.menu-topbar a{color:#29251e}
-.menu-categories a{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;color:#29251e}
-.menu-tile img{filter:saturate(.85)}
-.menu-tile span{font-size:8px;letter-spacing:.17em;color:#736b5d}
-.menu-editorial a{border-color:#ddd6c9}
-.menu-editorial span,.menu-editorial i{color:#a28b67}
-.menu-social{color:#81796c}
-.social-dock-wrap{border-color:rgba(180,154,112,.3)}
-.social-dock{border-color:rgba(180,154,112,.3)}
-.social-app{border-color:rgba(180,154,112,.3)}
-.social-app-icon{color:#c5ad87}
-.social-app-name{color:#e9e2d5}
-.social-app-handle{color:#9e978a}
-.store-experience{border-color:rgba(180,154,112,.32)}
-.store-experience-head h3,.store-review-form-wrap h4{font-family:"Bodoni MT",Didot,"Times New Roman",Georgia,serif}
-.store-rating-stars,.store-review-card .store-review-stars{color:#c5aa7d}
-.store-review-card{border-color:rgba(180,154,112,.25);background:rgba(255,255,255,.025)}
-.store-review-form input,.store-review-form select,.store-review-form textarea{border-color:rgba(214,197,164,.35)}
-.store-review-form button{border-color:#d7c6a6;background:#d7c6a6;color:#211e18}
-.store-review-form button:hover{background:transparent;color:#f4efe6}
-@keyframes deyaloHeroReveal{from{transform:scale(1.055);filter:brightness(.82)}to{transform:scale(1.015);filter:brightness(1)}}
-@media(max-width:1100px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 16px}
- header{padding:0 4vw}
- header>nav{gap:24px}
- .signature-band{padding-left:5vw;padding-right:5vw}
-}
-@media(max-width:760px){
- header{height:72px;grid-template-columns:1fr auto 1fr;padding:0 14px;gap:7px}
- header>.brand{font-size:25px;letter-spacing:.16em}
- header>.brand small{font-size:6px;letter-spacing:.35em;margin-top:6px}
- header>nav{display:none}
- header>.actions{gap:8px}
- header .textbtn{font-size:7px;padding:6px 3px;letter-spacing:.1em}
- header>.actions .menu-btn{display:inline-block;padding:6px 5px;font-size:18px}
- .hero{min-height:78svh;min-height:78vh}
- .hero:after{inset:10px}
- .hero:before{background:linear-gradient(0deg,rgba(13,12,10,.72) 0%,rgba(13,12,10,.25) 57%,rgba(13,12,10,.06) 100%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1200&q=85') center 34%/cover}
- .hero-copy{padding:0 7vw 9vh}
- .hero-copy:before{font-size:7px;letter-spacing:.24em;margin-bottom:22px}
- .hero h1{font-size:clamp(60px,15vw,92px);line-height:.9;margin:17px 0 20px}
- .hero p{font-size:14px;max-width:320px;line-height:1.8}
- .hero .cta{min-height:50px;padding:0 24px;margin-top:22px}
- .signature-band{grid-template-columns:1fr;gap:25px;padding:34px 7vw 38px}
- .signature-lead{max-width:100%}
- .signature-lead p{font-size:19px}
- .signature-pillars{gap:12px}
- .signature-pillar{padding-left:12px;gap:8px}
- .signature-pillar strong{font-size:7px;letter-spacing:.1em;line-height:1.5}
- .signature-pillar small{font-size:11px;line-height:1.5}
- #collection.section{padding:76px 5vw 82px}
- #collection .section-head{align-items:flex-start;gap:14px;flex-direction:column;margin-bottom:26px}
- #collection h2{font-size:clamp(45px,12vw,62px)}
- #collection .section-head>.tag{padding:0}
- .catalog-tools{grid-template-columns:1fr 1fr;gap:8px;padding:11px;margin-bottom:24px}
- .catalog-tools input{grid-column:1/-1}
- .catalog-tools input,.catalog-tools select{min-height:43px;font-size:8px;padding:11px 5px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 11px}
- .quick{left:5px;right:5px;bottom:5px;min-height:39px;padding:10px 4px;font-size:7px;letter-spacing:.12em}
- .details{padding:12px 0 5px;gap:6px}
- .details h3{font-size:14px;line-height:1.3}
- .details .tag{font-size:7px;letter-spacing:.13em}
- .details .price{font-size:9px;letter-spacing:.04em}
- .manifesto{padding:88px 7vw 94px}
- .manifesto h2{font-size:clamp(43px,11vw,62px);line-height:1.01}
- .manifesto p{font-size:14px}
- footer{padding:56px 6vw 25px}
- .footgrid{grid-template-columns:1fr 1fr;gap:28px 18px}
- .footgrid>div:first-child{grid-column:1/-1}
- .footbrand{font-size:39px}
- .detail-layout{grid-template-columns:1fr;padding:18px 5vw 48px;gap:15px}
- .detail-image{aspect-ratio:4/4.5;max-height:65vh}
- .detail-info{padding-top:3px}
- .detail-info h2{font-size:39px}
- .product-detail .detail-top{padding:17px 5vw}
- .drawer{padding:23px 18px}
- .modal{padding:10px}
- .modalbox{padding:22px 16px;max-height:95vh}
- .store-review-fields{grid-template-columns:1fr}
- .store-experience-head h3{font-size:35px}
- .copyright{font-size:7px;letter-spacing:.13em;gap:9px}
-}
-@media(max-width:390px){
- .signature-pillars{gap:8px}
- .signature-pillar{padding-left:8px}
- .signature-pillar strong{font-size:6.5px}
- .signature-pillar small{font-size:10px}
- .details{flex-direction:column}
- .details .price{padding-top:0}
- .actions{gap:3px}
-}
-[dir="rtl"] .signature-pillar{border-left:0;border-right:1px solid rgba(180,154,112,.42);padding-left:0;padding-right:20px}
-[dir="rtl"] header>nav a:after{left:auto;right:0}
-[dir="rtl"] .catalog-tools{text-align:right}
-[dir="rtl"] .hero-copy{text-align:right}
-@media(max-width:760px){[dir="rtl"] .signature-pillar{padding-right:12px}}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-
-
-/* ============================================================
-   DEYALO — STRICT MONOCHROME BRAND SYSTEM
-   Core identity: black, white and neutral greys only.
-   ============================================================ */
-:root{
- --ink:#080808!important;
- --paper:#ffffff!important;
- --muted:#737373!important;
- --line:#e5e5e5!important;
- --soft:#f4f4f4!important;
- --deyalo-gold:#111111!important;
- --deyalo-cream:#f2f2f2!important;
- --deyalo-dark:#050505!important;
- --deyalo-deep:#171717!important;
-}
-html,body{background:#fff!important;color:#080808!important}
-::selection{background:#111!important;color:#fff!important}
-:focus-visible{outline-color:#111!important}
-.announcement{background:#050505!important;color:#fff!important}
-header{background:rgba(255,255,255,.97)!important;border-color:#e5e5e5!important;box-shadow:0 8px 28px rgba(0,0,0,.035)!important}
-header>.brand,header>.brand small,header>nav,header>.actions,header .textbtn,.menu-btn{color:#080808!important}
-header>nav a:after{background:#111!important}
-header .textbtn:last-child{border-color:#111!important}
-.hero{background:#050505!important}
-.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.30) 48%,rgba(0,0,0,.06) 100%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%),url('https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2200&q=90') center 34%/cover!important}
-.hero:after{border-color:rgba(255,255,255,.28)!important}
-.hero-copy:before,.hero .eyebrow{color:#e5e5e5!important}
-.hero p{color:#eee!important}
-.hero .cta{border-color:#fff!important;background:rgba(0,0,0,.16)!important;color:#fff!important}
-.hero .cta:hover{background:#fff!important;border-color:#fff!important;color:#000!important}
-.signature-band{background:#080808!important;color:#fff!important;border-color:#333!important}
-.signature-overline,.signature-pillar>span{color:#bdbdbd!important}
-.signature-lead p,.signature-pillar strong{color:#fff!important}
-.signature-pillar{border-color:#555!important}
-.signature-pillar small{color:#bdbdbd!important}
-#collection.section{background:#fff!important}
-#collection .section-head .eyebrow,#collection .section-head>.tag{color:#666!important}
-#collection h2{color:#080808!important}
-#collection .sub{color:#737373!important}
-.catalog-tools{background:#f5f5f5!important;border-color:#e5e5e5!important}
-.catalog-tools input,.catalog-tools select{background:transparent!important;color:#111!important;border-color:#bdbdbd!important}
-.catalog-tools input::placeholder{color:#777!important}
-.catalog-tools input:focus,.catalog-tools select:focus{border-color:#111!important}
-.photo{background:#f0f0f0!important}
-.quick{background:rgba(255,255,255,.97)!important;border-color:#bbb!important;color:#111!important}
-.quick:hover{background:#050505!important;border-color:#050505!important;color:#fff!important}
-.details h3,.details .price{color:#111!important}
-.details .tag,.store-message{color:#777!important}
-.manifesto{background:#f2f2f2!important;border-color:#e5e5e5!important}
-.manifesto:before,.manifesto:after{background:#111!important}
-.manifesto .eyebrow,.manifesto h2,.manifesto p,.manifesto p:last-child{color:#111!important}
-footer{background:#050505!important;color:#fff!important;border-color:#333!important}
-.footbrand{color:#fff!important}.footnote,.footlinks{color:#bdbdbd!important}.foothead{color:#fff!important}
-.footlinks a:hover{color:#fff!important}
-.copyright{border-color:#444!important;color:#999!important}
-.product-detail{background:#fff!important;color:#111!important}
-.product-detail .detail-top{background:rgba(255,255,255,.98)!important;border-color:#e5e5e5!important}
-.detail-back,.detail-info h2,.detail-price,.detail-description{color:#111!important}
-.detail-image{background:#f2f2f2!important}
-.detail-add,.checkout,.checkout-submit{background:#050505!important;color:#fff!important;border-color:#050505!important}
-.detail-add:hover,.checkout:hover,.checkout-submit:hover{background:#333!important;border-color:#333!important;color:#fff!important}
-.detail-color.selected{border-color:#111!important}
-.detail-size.selected{background:#050505!important;border-color:#050505!important;color:#fff!important}
-.variant-note,.detail-stock{color:#737373!important}
-.overlay{background:rgba(0,0,0,.65)!important}
-.drawer{background:#fff!important}.drawer-top,.cartline{border-color:#e5e5e5!important}.drawer h2,.cartline h4,.total{color:#111!important}
-.modal{background:rgba(0,0,0,.72)!important}
-.modalbox,.order-success-box,.tracking-box{background:#fff!important;border:1px solid #d9d9d9!important}
-.modalbox h2,.order-success-box h2,.tracking-box h2{color:#080808!important}
-.modalbox p,.checkout-field label{color:#666!important}
-.checkout-field input,.checkout-field select,.checkout-field textarea{border-color:#ddd!important;background:#fff!important;color:#111!important}
-.checkout-field input:focus,.checkout-field select:focus,.checkout-field textarea:focus{border-color:#111!important}
-.checkout-summary,.tracking-result,.order-success-number{background:#f2f2f2!important;color:#111!important}
-.order-success-mark{border-color:#111!important;color:#111!important}
-.order-success-close,.tracking-close{background:#050505!important;color:#fff!important;border-color:#050505!important}
-.order-tracking-link a,.order-tracking-link button{border-color:#111!important;color:#111!important;background:#fff!important}
-.order-tracking-link a.whatsapp-track{background:#050505!important;color:#fff!important}
-.mobile-nav{background:#fff!important;color:#111!important;border-color:#e5e5e5!important}
-.menu-topbar{border-color:#ddd!important}.menu-topbar button,.menu-topbar a,.menu-categories a{color:#111!important}
-.menu-editorial a{border-color:#ddd!important}.menu-editorial span,.menu-editorial i,.menu-social{color:#666!important}
-.social-dock-wrap,.social-dock,.social-app{border-color:#555!important}
-.social-app-icon,.social-app-name{color:#fff!important}
-@media(max-width:760px){
- header{background:#fff!important}
- .signature-band{grid-template-columns:1fr!important;gap:25px!important}
- .signature-pillars{gap:12px!important}
- #collection.section{padding:72px 5vw 82px!important}
- .catalog-tools{background:#f5f5f5!important}
-}
-
-
-/* DeYalo signature: white canvas, deep navy typography */
-body{color:#041E3A;background:#fff}
-header{background:#fff;color:#041E3A;border-bottom:1px solid #e3e6ea}
-.brand,.footbrand{color:#041E3A}
-.announcement{background:#041E3A;color:#fff}
-nav a,.actions,.textbtn{color:#041E3A}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #041E3A;outline-offset:3px}
-.mobile-nav{background:#f5f6f7;color:#041E3A}
-.mobile-nav a,.menu-icon,.menu-close{color:#041E3A}
-.menu-categories a{font-family:Georgia,serif;color:#041E3A}
-.menu-social{color:#041E3A}
-.hero .eyebrow,.eyebrow{color:#041E3A}
-button.primary,.primary-btn,.checkout-btn,.account-submit{background:#041E3A!important;color:#fff!important;border:1px solid #041E3A!important}
-button.primary:hover,.primary-btn:hover,.checkout-btn:hover,.account-submit:hover{background:#0a2b4d!important}
-.product-card,.product-info,.modal,.cart-modal{color:#041E3A}
-input,select,textarea{accent-color:#041E3A}
-footer{background:#fff;color:#041E3A;border-top:1px solid #dfe3e8}
-footer a{color:#041E3A}
-.foothead,.copyright{color:#041E3A}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.deyalo-newsletter{padding:58px 5vw 48px;border-bottom:1px solid #dfe3e8;display:grid;grid-template-columns:1fr minmax(300px,1.2fr);gap:12px 5vw;align-items:end}
-.deyalo-newsletter-copy .eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700}
-.deyalo-newsletter-copy h3{font:30px Georgia,serif;margin:12px 0;color:#041E3A}
-.deyalo-newsletter-copy p{font-size:13px;color:#66717e;line-height:1.7;margin:0;max-width:460px}
-.deyalo-newsletter-form{display:flex;min-height:58px}
-.deyalo-newsletter-form input{flex:1;min-width:0;border:1px solid #aeb7c1;padding:0 18px;font-size:14px;letter-spacing:.06em;color:#041E3A}
-.deyalo-newsletter-form button{width:150px;border:1px solid #041E3A;background:#041E3A;color:#fff;letter-spacing:.12em;font-size:12px}
-.newsletter-message{grid-column:2;margin:0;font-size:12px;color:#041E3A}
-.deyalo-footer-accordions{border-bottom:1px solid #dfe3e8}
-.deyalo-footer-accordions details{border-bottom:1px solid #dfe3e8}
-.deyalo-footer-accordions details:last-child{border-bottom:0}
-.deyalo-footer-accordions summary{list-style:none;cursor:pointer;padding:25px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;color:#041E3A}
-.deyalo-footer-accordions summary::-webkit-details-marker{display:none}
-.deyalo-footer-accordions summary span{font-size:22px;font-weight:300}
-.deyalo-footer-accordions details[open] summary span{transform:rotate(45deg)}
-.footer-accordion-links{padding:0 5vw 24px;display:grid;gap:15px}
-.footer-accordion-links a{font-size:13px;color:#596777}
-.deyalo-footer-social{display:flex;justify-content:center;gap:26px;padding:38px 20px;border-bottom:1px solid #dfe3e8}
-.deyalo-footer-social a{width:38px;height:38px;border:1px solid #041E3A;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#041E3A}
-.account-header-btn{font-size:10px;letter-spacing:.12em}
-.account-modal{position:fixed;inset:0;z-index:1000;display:none;color:#041E3A}
-.account-modal.open{display:block}
-.account-backdrop{position:absolute;inset:0;background:rgba(4,18,34,.48)}
-.account-panel{position:absolute;right:0;top:0;height:100%;width:min(520px,100%);overflow:auto;background:#fff;padding:30px clamp(22px,5vw,48px) 38px;box-shadow:-12px 0 40px rgba(4,30,58,.12)}
-.account-panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e4e8;padding-bottom:20px}
-.account-kicker{font-size:10px;letter-spacing:.2em;color:#66717e}
-.account-close{border:0;background:none;color:#041E3A;font-size:34px;font-weight:200;line-height:1}
-.account-panel h2{font:38px Georgia,serif;margin:38px 0 8px;color:#041E3A}
-.account-intro{font-size:13px;color:#66717e;line-height:1.7;margin:0 0 30px}
-.account-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #dfe3e8;margin-bottom:30px}
-.account-tabs button{border:0;background:#fff;padding:16px 8px;color:#66717e;font-size:12px;letter-spacing:.12em}
-.account-tabs button.active{color:#041E3A;border-bottom:2px solid #041E3A}
-.account-form{display:grid;gap:10px}
-.account-form label{font-size:10px;letter-spacing:.12em;color:#526173;margin-top:12px}
-.account-form input{height:48px;border:0;border-bottom:1px solid #aeb7c1;padding:0 2px;color:#041E3A;background:#fff;border-radius:0}
-.account-submit{height:54px;margin-top:22px;letter-spacing:.14em;font-size:12px}
-.account-text-action{border:0;background:none;color:#041E3A;text-decoration:underline;font-size:11px;letter-spacing:.08em;padding:15px}
-.account-legal{font-size:11px;color:#74808d;line-height:1.6}
-.account-status{font-size:12px;line-height:1.6;color:#041E3A;margin-top:20px}
-.account-member-links{border-top:1px solid #dfe3e8}
-.account-member-links button{width:100%;display:flex;justify-content:space-between;padding:20px 0;background:#fff;border:0;border-bottom:1px solid #dfe3e8;color:#041E3A;text-align:left;letter-spacing:.1em;font-size:12px}
-.account-profile-view{padding:20px 0;color:#66717e;font-size:13px;line-height:1.7}
-.account-signout{width:100%}
-@media(max-width:700px){
- .deyalo-newsletter{grid-template-columns:1fr;padding:42px 5vw;gap:22px}
- .deyalo-newsletter-copy h3{font-size:27px}
- .deyalo-newsletter-form button{width:112px}
- .newsletter-message{grid-column:1}
- .deyalo-footer-accordions summary{padding:23px 5vw}
- .account-panel{width:100%;padding-top:22px}
- .account-panel h2{font-size:34px;margin-top:30px}
- .account-header-btn{display:none}
-}
-
-
-/* DeYalo pre-checkout sign-in — refined white / signature navy */
-.account-modal{z-index:1200;background:#fff;color:#041E3A;overflow:auto}
-.account-modal.open{display:block}
-.account-backdrop{display:none}
-.account-panel{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;max-height:none;overflow:visible;background:#fff;padding:0 clamp(22px,4.7vw,58px) 64px;box-shadow:none}
-.account-panel-head{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:0;padding:0;border-bottom:1px solid rgba(4,30,58,.16)}
-.account-brand-word{font:34px Georgia,'Times New Roman',serif;letter-spacing:.09em;color:#041E3A;text-transform:none}
-.account-close{font:34px/1 Arial,sans-serif;color:#041E3A;padding:8px 0 8px 16px}
-.account-content{width:min(760px,100%);margin:0 auto;padding:30px 0 0}
-.account-panel h2{font:clamp(42px,6vw,54px)/1.08 Georgia,'Times New Roman',serif;font-weight:400;text-align:center;margin:16px 0 27px;color:#041E3A}
-.account-promise{text-align:center;font-size:clamp(11px,1.7vw,14px);font-weight:700;letter-spacing:.055em;margin:0 0 34px;color:#041E3A}
-.account-intro{text-align:center;font-size:14px;color:#777e86;margin:0 0 28px;line-height:1.6}
-.account-join-link{display:inline;padding:0;border:0;background:none;color:#65717e;text-decoration:underline;text-underline-offset:3px}
-.account-tabs{display:none}
-.account-form{display:grid;gap:18px}
-.account-form input{height:62px;border:1px solid #c8cbd0;background:transparent;border-radius:0;padding:0 18px;color:#041E3A;font-size:15px;letter-spacing:.13em;outline:none}
-.account-form input::placeholder{color:#767b81;opacity:1}
-.account-form input:focus{border-color:#041E3A;box-shadow:0 0 0 1px #041E3A}
-.account-remember-row{display:flex;justify-content:space-between;gap:14px;align-items:center;color:#7b8187;font-size:11px;letter-spacing:.12em;margin:2px 0 4px}
-.account-submit{height:64px;margin:0;background:#041E3A!important;color:#fff!important;border:1px solid #041E3A!important;border-radius:0;font-size:13px;letter-spacing:.19em;font-weight:400}
-.account-submit:hover{background:#0b2c4c!important}
-.account-text-action{justify-self:start;background:none;border:0;color:#66717e;text-decoration:underline;padding:8px 0;font-size:11px;letter-spacing:.1em}
-.account-status{font-size:12px;line-height:1.6;margin:12px 0 0;text-align:center;color:#041E3A;min-height:18px}
-.guest-checkout-block{margin-top:8px}
-.guest-divider{height:1px;background:#cdd1d6;margin:32px 0 25px}
-.guest-checkout-block h3{font:clamp(34px,5vw,46px)/1.1 Georgia,'Times New Roman',serif;font-weight:400;text-align:center;margin:0 0 26px;color:#041E3A}
-.guest-submit{width:100%}
-.account-member-links{margin:25px 0}
-.account-member-links button{padding:20px 0;border-color:#d9dde2}
-.account-profile-view{color:#66717e}
-.account-signout{width:100%}
-@media(max-width:600px){
- .account-panel{padding:0 20px 48px}
- .account-panel-head{height:76px}
- .account-brand-word{font-size:30px}
- .account-content{padding-top:30px}
- .account-panel h2{font-size:45px;margin:12px 0 26px}
- .account-promise{font-size:11px;line-height:1.55;margin-bottom:30px}
- .account-intro{font-size:13px;margin-bottom:28px}
- .account-form{gap:16px}
- .account-form input{height:60px;font-size:13px;padding:0 15px}
- .account-remember-row{font-size:9px;letter-spacing:.08em}
- .account-submit{height:60px;font-size:12px}
- .guest-divider{margin:28px 0 22px}
- .guest-checkout-block h3{font-size:38px}
-}
-
-
-/* Strict DeYalo palette: signature navy + white */
-.announcement{background:#041E3A!important;color:#fff!important}
-.account-modal,.account-panel{background:#fff!important;color:#041E3A!important}
-.account-panel-head{border-color:rgba(4,30,58,.18)!important}
-.account-intro,.account-remember-row,.account-text-action,.account-join-link{color:rgba(4,30,58,.72)!important}
-.account-form input{background:#fff!important;color:#041E3A!important;border-color:rgba(4,30,58,.32)!important}
-.account-form input::placeholder{color:rgba(4,30,58,.62)!important}
-.guest-divider{background:rgba(4,30,58,.22)!important}
-.google-auth-btn{width:100%;height:62px;margin:18px 0 4px;display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border:1px solid #041E3A;color:#041E3A;font-size:12px;letter-spacing:.14em;font-weight:600}
-.google-auth-btn svg{width:23px;height:23px;flex:0 0 23px}
-.google-auth-btn:active{background:#f7f9fc}
-.account-brand-word{color:#041E3A!important;text-align:left!important;margin-right:auto}
-.account-close{color:#041E3A!important}
-
-
-/* DeYalo final header + lighter royal blue palette */
-:root{--ink:#0B3158;--paper:#FFFFFF;--muted:#45617D;--line:#DCE5EE;--soft:#F7FAFD;--navy:#0B3158}
-html,body{background:#FFFFFF!important;color:#0B3158!important}
-body{ -webkit-font-smoothing:antialiased}
-.announcement{background:#0B3158!important;color:#FFFFFF!important}
-.deyalo-main-header{height:86px!important;padding:0 6.8vw!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:24px!important;background:#FFFFFF!important;border-bottom:1px solid #E4EBF2!important}
-.deyalo-main-header .brand{justify-self:start!important;color:#0B3158!important;font-family:Georgia,'Times New Roman',serif!important;font-size:32px!important;font-weight:400!important;letter-spacing:.19em!important;text-transform:none!important;white-space:nowrap}
-.deyalo-main-header .brand small{display:none!important}
-.deyalo-main-header nav{justify-self:center!important;display:flex!important;gap:30px!important;color:#0B3158!important}
-.deyalo-main-header nav a{color:#0B3158!important;font-size:9px!important;letter-spacing:.15em!important}
-.deyalo-header-actions{justify-self:end!important;display:flex!important;align-items:center!important;gap:23px!important}
-.header-icon{position:relative;width:31px;height:36px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:#0B3158!important}
-.header-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-.header-icon.menu-btn{display:grid!important;font-size:0!important}
-.bag-count{position:absolute;right:-8px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:50%;background:#0B3158;color:#fff;font:10px/17px Arial;text-align:center}
-.deyalo-main-header .mobile-nav{display:none}
-button.primary,.primary-btn,.checkout-btn,.account-submit{background:#0B3158!important;border-color:#0B3158!important;color:#FFFFFF!important}
-button.primary:hover,.primary-btn:hover,.checkout-btn:hover,.account-submit:hover{background:#16416C!important}
-.account-modal,.account-panel{background:#FFFFFF!important;color:#0B3158!important}
-.account-brand-word,.account-panel h2,.account-promise,.account-close{color:#0B3158!important}
-.account-form input{background:#FFFFFF!important;color:#0B3158!important;border-color:#B9C9D9!important}
-.account-form input::placeholder{color:#617B96!important}
-.account-intro,.account-remember-row,.account-text-action,.account-join-link{color:#45617D!important}
-.google-auth-btn{background:#FFFFFF!important;color:#0B3158!important;border-color:#0B3158!important}
-.guest-divider,.account-panel-head{border-color:#DCE5EE!important}
-footer{background:#FFFFFF!important;color:#0B3158!important}
-footer a,.brand,.menu-categories a{color:#0B3158!important}
-@media(max-width:720px){
- .deyalo-main-header{height:74px!important;padding:0 5vw!important;grid-template-columns:1fr auto!important;gap:10px!important}
- .deyalo-main-header nav{display:none!important}
- .deyalo-main-header .brand{font-size:29px!important;letter-spacing:.16em!important}
- .deyalo-header-actions{gap:16px!important}
- .deyalo-main-header .mobile-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#FFFFFF!important;color:#0B3158!important;border-bottom:1px solid #DCE5EE!important;padding:20px 5vw!important}
- .deyalo-main-header .mobile-nav.open{display:grid!important;gap:20px!important}
-}
+header > .brand small{display:none}
+@media(max-width:720px){header > .brand{font-size:29px;letter-spacing:-.075em}}
 
 </style>
 </head>
 <body>
 <div class="announcement" id="announcement">Delivery across Egypt — Cash on Delivery available</div>
-<header class="deyalo-main-header">
- <a class="brand" href="#" aria-label="DeYalo home">DeYalo</a>
+<header>
+ <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
  <nav><a href="#collection" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><a href="#footer" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
- <div class="actions deyalo-header-actions">
-  <button class="header-icon search-icon" type="button" aria-label="Search products" onclick="document.getElementById('productSearch').focus();document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/></svg></button>
-  <button class="header-icon bag-icon" type="button" aria-label="Shopping bag" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="count">0</span></button>
-  <button class="header-icon menu-btn" id="menuToggle" type="button" aria-label="Open menu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
- </div>
+ <div class="actions"><button class="menu-btn" id="menuToggle" aria-label="Open menu" onclick="toggleMenu()">☰</button><button class="textbtn" onclick="setLang()">EN / AR</button><button class="textbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div>
  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
   <div class="menu-topbar">
     <a href="#collection" onclick="toggleMenu(false)" class="menu-bag" data-en="BAG (0)" data-ar="الحقيبة (0)">BAG (0)</a>
     <button class="menu-icon" aria-label="Search" onclick="toggleMenu(false);document.getElementById('productSearch').focus()">⌕</button>
-    <button class="menu-icon" aria-label="Account" onclick="toggleMenu(false);openAccountModal()">♙</button>
+    <button class="menu-icon" aria-label="Account" onclick="toggleMenu(false)">♙</button>
     <button class="menu-close" aria-label="Close menu" onclick="toggleMenu(false)">×</button>
   </div>
   <div class="menu-categories">
@@ -895,58 +407,38 @@ footer a,.brand,.menu-categories a{color:#0B3158!important}
     <a href="#story" onclick="toggleMenu(false)" data-en="OUR WORLD" data-ar="عالم ديالو">OUR WORLD</a>
   </div>
   <div class="menu-featured">
-    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">DISCOVER THE COLLECTION</a>
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=850&q=85" alt="DeYalo menswear">
+      <span data-en="THE NEW EDIT" data-ar="التشكيلة الجديدة">THE NEW EDIT</span>
+    </a>
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=850&q=85" alt="DeYalo collection">
+      <span data-en="THE COLLECTION" data-ar="المجموعة">THE COLLECTION</span>
+    </a>
+    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=850&q=85" alt="DeYalo essentials">
+      <span data-en="EVERYDAY ESSENTIALS" data-ar="أساسيات يومية">EVERYDAY ESSENTIALS</span>
+    </a>
   </div>
-  <button class="menu-icon" onclick="toggleMenu(false);openAccountModal()">ACCOUNT / SIGN IN</button>
- </div>
+  <div class="menu-editorial">
+    <a href="#collection" onclick="toggleMenu(false)"><span>01</span><b data-en="LATEST ARRIVALS" data-ar="أحدث القطع">LATEST ARRIVALS</b><i>↗</i></a>
+    <a href="#collection" onclick="toggleMenu(false)"><span>02</span><b data-en="BESTSELLERS" data-ar="الأكثر طلباً">BESTSELLERS</b><i>↗</i></a>
+    <a href="#story" onclick="toggleMenu(false)"><span>03</span><b data-en="THE DEYALO PHILOSOPHY" data-ar="فلسفة ديالو">THE DEYALO PHILOSOPHY</b><i>↗</i></a>
+    <a href="#footer" onclick="toggleMenu(false)"><span>04</span><b data-en="CONTACT & SUPPORT" data-ar="التواصل والدعم">CONTACT & SUPPORT</b><i>↗</i></a>
+  </div>
+  <div class="menu-social"><a href="https://www.instagram.com/deeyyallo/" target="_blank">INSTAGRAM</a><a href="https://wa.me/201273156654" target="_blank">WHATSAPP</a><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
+</div>
 </header>
 <main>
 <div id="siteSlot-hero"></div><section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroEyebrow">DeYalo — Collection 01</div><h1 id="heroTitle">The art of<br>less.</h1><p id="heroText">Considered essentials. Refined silhouettes. A quieter expression of confidence.</p><a class="cta" href="#collection" id="heroButton">Discover the collection</a></div></section>
-<div id="siteSlot-after-hero"></div>
-<section class="signature-band" aria-label="The DeYalo signature">
- <div class="signature-lead">
-  <span class="signature-overline" data-en="THE DEYALO SIGNATURE" data-ar="بصمة ديالو">THE DEYALO SIGNATURE</span>
-  <p data-en="A considered wardrobe. A distinct point of view." data-ar="خزانة مختارة بعناية. وهوية لها حضورها الخاص.">A considered wardrobe. A distinct point of view.</p>
- </div>
- <div class="signature-pillars">
-  <div class="signature-pillar"><span>01</span><strong data-en="INTENTIONAL FORM" data-ar="تصميم مقصود">INTENTIONAL FORM</strong><small data-en="Clean lines. Confident proportions." data-ar="خطوط نقية. وتناسق واثق.">Clean lines. Confident proportions.</small></div>
-  <div class="signature-pillar"><span>02</span><strong data-en="QUIET DETAIL" data-ar="تفاصيل هادئة">QUIET DETAIL</strong><small data-en="Nothing added without a reason." data-ar="لا شيء زائد بلا معنى.">Nothing added without a reason.</small></div>
-  <div class="signature-pillar"><span>03</span><strong data-en="ENDURING STYLE" data-ar="أناقة تدوم">ENDURING STYLE</strong><small data-en="Made to feel right, beyond a moment." data-ar="اختيارات تتجاوز صيحات اللحظة.">Made to feel right, beyond a moment.</small></div>
- </div>
-</section>
-<section class="section" id="collection">
+<div id="siteSlot-after-hero"></div><section class="section" id="collection">
  <div class="section-head"><div><div class="eyebrow" id="collectionEyebrow">Selected pieces</div><h2 id="collectionTitle">The Collection</h2><div class="sub" id="collectionSub">A study in form, fabric and everyday elegance.</div></div><div class="tag">Collection 01 / 2026</div></div>
  <div class="catalog-tools"><input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select><select id="sortProducts" aria-label="Sort products"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
  <div class="grid" id="products"><p class="store-message">Loading collection...</p></div><div class="store-message" id="storeMessage"></div>
 </section>
-<div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">Luxury is not what you show. It is what you choose.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is an Egyptian-Turkish fashion brand bringing together creative vision and refined craftsmanship. We design premium clothing defined by clean aesthetics, understated elegance, and meticulous attention to detail.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px">Quietly Refined. Naturally Distinct.</p></section>
+<div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">An Egyptian-Turkish fashion brand.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is an Egyptian-Turkish fashion brand bringing together creative vision and refined craftsmanship. We design premium clothing defined by clean aesthetics, understated elegance, and meticulous attention to detail.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px">Quietly Refined. Naturally Distinct.</p></section>
 <div id="siteSlot-before-footer"></div></main>
 <footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">An Egyptian-Turkish fashion brand creating premium clothing through clean aesthetics, understated elegance and refined craftsmanship.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a></div></div></div>
-
-
-<section class="deyalo-newsletter">
-  <div class="deyalo-newsletter-copy">
-    <span class="eyebrow">THE DEYALO LETTER</span>
-    <h3>Stay close to what matters.</h3>
-    <p>Receive collection news, considered edits and private updates from DeYalo.</p>
-  </div>
-  <form id="deyaloNewsletterForm" class="deyalo-newsletter-form">
-    <label class="sr-only" for="deyaloNewsletterEmail">Email address</label>
-    <input id="deyaloNewsletterEmail" type="email" placeholder="ENTER EMAIL ADDRESS" required autocomplete="email">
-    <button type="submit">SUBMIT</button>
-  </form>
-  <p class="newsletter-message" id="deyaloNewsletterMessage" role="status"></p>
-</section>
-<section class="deyalo-footer-accordions" aria-label="Footer navigation">
-  <details><summary>CUSTOMER SERVICE <span>＋</span></summary><div class="footer-accordion-links"><a href="https://wa.me/201273156654" target="_blank" rel="noopener">Contact DeYalo</a><a href="#footer">Shipping & Delivery</a><a href="#footer">Returns & Exchanges</a><a href="#footer">Order Tracking</a></div></details>
-  <details><summary>ABOUT DEYALO <span>＋</span></summary><div class="footer-accordion-links"><a href="#story">Our Philosophy</a><a href="#collection">The Collection</a><a href="#footer">Our Standards</a></div></details>
-  <details><summary>YOUR ACCOUNT <span>＋</span></summary><div class="footer-accordion-links"><a href="#" onclick="openAccountModal();return false">Sign In / Register</a><a href="#" onclick="openAccountModal();return false">Account Details</a><a href="#" onclick="openAccountModal();return false">Your Orders</a></div></details>
-  <details><summary>MORE FROM DEYALO <span>＋</span></summary><div class="footer-accordion-links"><a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/201273156654" target="_blank" rel="noopener">WhatsApp</a></div></details>
-</section>
-<div class="deyalo-footer-social">
-  <a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-  <a href="https://wa.me/201273156654" target="_blank" rel="noopener" aria-label="WhatsApp">◌</a>
-</div>
 
 <section class="store-experience" id="customer-experiences" aria-live="polite">
  <div class="store-experience-head">
@@ -1235,46 +727,7 @@ async function loadCheckoutAreas(){
  gov.onchange=populateShippingAreas;
  areaSelect.onchange=renderCheckoutSummary;
 }
-let checkoutGatePending=false;
-async function openCheckout(){
- if(!bag.length)return;
- closeCart();
- try{
-  const {data:{session},error}=await storeDB.auth.getSession();
-  if(error)throw error;
-  if(session){openCheckoutForm(session.user);return;}
-  checkoutGatePending=true;
-  openAccountModal();
- }catch(error){
-  console.error('Could not check customer session:',error);
-  checkoutGatePending=true;
-  openAccountModal();
- }
-}
-async function openCheckoutForm(user=null){
- if(!bag.length)return;
- $('checkoutModal').classList.add('open');
- $('checkoutError').textContent='';
- $('checkoutSubmit').disabled=true;
- if(user){
-  const meta=user.user_metadata||{};
-  if(!$('customerName').value)$('customerName').value=meta.full_name||'';
-  if(!$('customerPhone').value)$('customerPhone').value=meta.phone||'';
-  if(!$('customerEmail').value)$('customerEmail').value=user.email||'';
- }
- try{await loadCheckoutAreas();renderCheckoutSummary();}
- catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات والمناطق وأسعار الشحن: '+(e.message||e);console.error(e);}
-}
-function continueAsGuest(){
- checkoutGatePending=false;
- closeAccountModal(false);
- openCheckoutForm(null);
-}
-function continueAsAccountCheckout(){
- checkoutGatePending=false;
- closeAccountModal(false);
- storeDB.auth.getUser().then(({data})=>openCheckoutForm(data?.user||null));
-}
+async function openCheckout(){if(!bag.length)return;closeCart();$('checkoutModal').classList.add('open');$('checkoutError').textContent='';$('checkoutSubmit').disabled=true;try{await loadCheckoutAreas();renderCheckoutSummary();}catch(e){$('checkoutError').textContent='تعذر تحميل المحافظات والمناطق وأسعار الشحن: '+(e.message||e);console.error(e);}}
 function closeCheckout(){$('checkoutModal').classList.remove('open');}
 function closeOrderSuccess(){$('orderSuccessModal').classList.remove('open');}
 function closeTrackingModal(){$('trackingModal').classList.remove('open');}
@@ -1457,265 +910,7 @@ function bindStoreReviewForm(){
  });
 }
 
-
-// DeYalo customer accounts — Supabase Auth
-let deyaloAccountView='signin';
-function openAccountModal(){
- const modal=document.getElementById('accountModal');
- if(!modal)return;
- modal.classList.add('open');modal.setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
- refreshDeYaloAccount();
-}
-function closeAccountModal(cancelCheckout=true){
- const modal=document.getElementById('accountModal');
- if(!modal)return;
- modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
- document.body.style.overflow='';
- if(cancelCheckout)checkoutGatePending=false;
-}
-function showAccountForm(view){
- deyaloAccountView=view;
- const signIn=document.getElementById('accountSignInForm');
- const register=document.getElementById('accountRegisterForm');
- signIn.hidden=view!=='signin';register.hidden=view!=='register';
- document.getElementById('accountSignInTab').classList.toggle('active',view==='signin');
- document.getElementById('accountRegisterTab').classList.toggle('active',view==='register');
- const title=document.getElementById('accountModalTitle');
- const promise=document.getElementById('accountPromise');
- const joinCopy=document.getElementById('accountJoinCopy');
- if(title)title.textContent=view==='register'?'Join DeYalo':'Sign in';
- if(promise)promise.textContent=view==='register'?'CREATE YOUR DEYALO CUSTOMER ACCOUNT':'SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE';
- if(joinCopy)joinCopy.innerHTML=view==='register'?'Already a member? <button class="account-join-link" type="button" onclick="showAccountForm(\'signin\')">Sign in.</button>':'Not a member? <button class="account-join-link" type="button" onclick="showAccountForm(\'register\')">Join Today.</button>';
- document.getElementById('accountStatus').textContent='';
-}
-function accountMessage(message,isError=false){
- const el=document.getElementById('accountStatus');
- if(el){el.textContent=message;el.style.color=isError?'#9b2c2c':'#041E3A';}
-}
-async function refreshDeYaloAccount(){
- try{
-  const {data:{session},error}=await storeDB.auth.getSession();
-  if(error)throw error;
-  document.getElementById('accountSignedOut').hidden=!!session;
-  document.getElementById('accountSignedIn').hidden=!session;
-  if(session){
-   const user=session.user;
-   const name=user.user_metadata?.full_name||'Welcome back.';
-   document.getElementById('accountWelcomeTitle').textContent=name==='Welcome back.'?name:'Welcome, '+name.split(' ')[0]+'.';
-   document.getElementById('accountUserEmail').textContent=user.email||'';
-  }else{showAccountForm('signin');}
- }catch(error){accountMessage(error.message||'Unable to load your account.',true);}
-}
-const deyaloOtpState={signin:false,register:false};
-async function requestDeYaloCode(mode){
- const isRegister=mode==='register';
- const emailInput=document.getElementById(isRegister?'accountRegisterEmail':'accountSignInEmail');
- const email=emailInput.value.trim();
- if(!email){accountMessage('Enter your email address first.',true);return;}
- let options={shouldCreateUser:isRegister};
- if(isRegister){
-  const fullName=document.getElementById('accountFullName').value.trim();
-  const phone=document.getElementById('accountRegisterPhone').value.trim();
-  if(!fullName||!phone){accountMessage('Please enter your name and mobile number.',true);return;}
-  options.data={full_name:fullName,phone};
- }
- accountMessage('Sending your secure 6-digit code…');
- try{
-  const {error}=await storeDB.auth.signInWithOtp({email,options});
-  if(error)throw error;
-  deyaloOtpState[mode]=true;
-  const wrap=document.getElementById(isRegister?'accountRegisterCodeWrap':'accountSignInCodeWrap');
-  const code=document.getElementById(isRegister?'accountRegisterCode':'accountSignInCode');
-  wrap.hidden=false;code.required=true;
-  document.getElementById(isRegister?'accountRegisterSubmit':'accountSignInSubmit').textContent='VERIFY CODE & CONTINUE';
-  accountMessage('A 6-digit code has been sent to '+email+'. Enter it here to continue.');
-  code.focus();
- }catch(error){
-  accountMessage(error.message||'We could not send the code. Please check your email and try again.',true);
- } 
-}
-async function verifyDeYaloCode(mode){
- const isRegister=mode==='register';
- const email=document.getElementById(isRegister?'accountRegisterEmail':'accountSignInEmail').value.trim();
- const token=document.getElementById(isRegister?'accountRegisterCode':'accountSignInCode').value.trim();
- if(!/^\\d{6}$/.test(token)){accountMessage('Enter the 6-digit code from your email.',true);return;}
- accountMessage('Verifying your code…');
- try{
-  const {error}=await storeDB.auth.verifyOtp({email,token,type:'email'});
-  if(error)throw error;
-  accountMessage('Your email is verified. Welcome to DeYalo.');
-  await refreshDeYaloAccount();
-  if(checkoutGatePending){checkoutGatePending=false;closeAccountModal(false);const {data:{user}}=await storeDB.auth.getUser();openCheckoutForm(user||null);}
- }catch(error){accountMessage(error.message||'The code is invalid or expired. Request a new code.',true);}
-}
-document.getElementById('accountSignInForm')?.addEventListener('submit',async event=>{
- event.preventDefault();
- const mode='signin';
- const button=document.getElementById('accountSignInSubmit');button.disabled=true;
- try{
-  if(deyaloOtpState[mode])await verifyDeYaloCode(mode);
-  else await requestDeYaloCode(mode);
- }finally{button.disabled=false;}
-});
-document.getElementById('accountRegisterForm')?.addEventListener('submit',async event=>{
- event.preventDefault();
- const mode='register';
- const button=document.getElementById('accountRegisterSubmit');button.disabled=true;
- try{
-  if(deyaloOtpState[mode])await verifyDeYaloCode(mode);
-  else await requestDeYaloCode(mode);
- }finally{button.disabled=false;}
-});
-async function resendDeYaloCode(mode){
- if(!deyaloOtpState[mode]){await requestDeYaloCode(mode);return;}
- await requestDeYaloCode(mode);
-}
-
-async function signInWithGoogle(){
- accountMessage('Connecting securely with Google…');
- try{
-  const {error}=await storeDB.auth.signInWithOAuth({
-   provider:'google',
-   options:{redirectTo:window.location.origin+window.location.pathname+'?account=google'}
-  });
-  if(error)throw error;
- }catch(error){
-  accountMessage(error.message||'Google sign-in is not available yet. Please use email verification.',true);
- }
-}
-
-async function signOutDeYalo(){
- try{const {error}=await storeDB.auth.signOut();if(error)throw error;accountMessage('You have signed out.');await refreshDeYaloAccount();}
- catch(error){accountMessage(error.message||'Sign out failed.',true);}
-}
-function showAccountProfile(){
- const box=document.getElementById('accountProfileView');
- document.getElementById('accountOrdersView').hidden=true;
- box.hidden=false;
- storeDB.auth.getUser().then(({data})=>{
-  const user=data?.user;
-  const meta=user?.user_metadata||{};
-  box.innerHTML='<strong>NAME</strong><br>'+escapeHTML(meta.full_name||'—')+
-   '<br><br><strong>EMAIL</strong><br>'+escapeHTML(user?.email||'—')+
-   '<br><br><strong>MOBILE</strong><br>'+escapeHTML(meta.phone||'—');
- });
-}
-function showAccountOrders(){
- document.getElementById('accountProfileView').hidden=true;
- document.getElementById('accountOrdersView').hidden=false;
-}
-storeDB.auth.onAuthStateChange((_event,_session)=>{
- const modal=document.getElementById('accountModal');
- if(modal?.classList.contains('open'))refreshDeYaloAccount();
-});
-document.getElementById('deyaloNewsletterForm')?.addEventListener('submit',event=>{
- event.preventDefault();
- const email=document.getElementById('deyaloNewsletterEmail').value.trim();
- const message=document.getElementById('deyaloNewsletterMessage');
- const subject=encodeURIComponent('DeYalo Newsletter Subscription');
- const body=encodeURIComponent('Please add this email to the DeYalo newsletter: '+email);
- window.location.href='mailto:hello@deyalo.co?subject='+subject+'&body='+body;
- message.textContent='Your email app will open to complete the subscription.';
-});
-
-
-if(new URLSearchParams(location.search).get('preview')==='checkout-access'){
- document.addEventListener('DOMContentLoaded',()=>{
-  const modal=document.getElementById('accountModal');
-  if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
- });
-}
-
-if(new URLSearchParams(location.search).get('account')==='google'){
- document.addEventListener('DOMContentLoaded',async()=>{
-  const modal=document.getElementById('accountModal');
-  if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
-  await refreshDeYaloAccount();
-  const {data:{user}}=await storeDB.auth.getUser();
-  if(user&&checkoutGatePending){checkoutGatePending=false;openCheckoutForm(user);}
- });
-}
 loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();bindStoreReviewForm();loadStoreReviews();
 </script>
-
-<div class="account-modal" id="accountModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
- <div class="account-backdrop" onclick="closeAccountModal()"></div>
- <section class="account-panel">
-  <div class="account-panel-head">
-   <a class="account-brand-word" href="#" onclick="closeAccountModal();return false" aria-label="DeYalo home">DeYalo</a>
-   <button type="button" class="account-close" onclick="closeAccountModal()" aria-label="Close">×</button>
-  </div>
-  <div class="account-content">
-   <div id="accountSignedOut">
-    <h2 id="accountModalTitle">Sign in</h2>
-    <p class="account-promise" id="accountPromise">SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE</p>
-    <p class="account-intro" id="accountJoinCopy">Not a member? <button class="account-join-link" type="button" onclick="showAccountForm('register')">Join Today.</button></p>
-    <div class="account-tabs">
-     <button type="button" class="active" id="accountSignInTab" onclick="showAccountForm('signin')">SIGN IN</button>
-     <button type="button" id="accountRegisterTab" onclick="showAccountForm('register')">REGISTER</button>
-    </div>
-    <form id="accountSignInForm" class="account-form">
-     <label class="sr-only" for="accountSignInEmail">Email address</label>
-     <input id="accountSignInEmail" type="email" autocomplete="email" placeholder="* EMAIL" required>
-     <div id="accountSignInCodeWrap" hidden>
-      <label class="sr-only" for="accountSignInCode">6-digit email code</label>
-      <input id="accountSignInCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="* 6-DIGIT CODE">
-     </div>
-     <div class="account-remember-row"><span>Secure sign in with your email</span><span>* Required</span></div>
-     <button class="account-submit" type="submit" id="accountSignInSubmit">SEND SIGN-IN CODE</button>
-     <button class="account-text-action" type="button" onclick="resendDeYaloCode('signin')">RESEND CODE</button>
-    </form>
-    <form id="accountRegisterForm" class="account-form" hidden>
-     <label class="sr-only" for="accountFullName">Full name</label>
-     <input id="accountFullName" type="text" autocomplete="name" placeholder="* FULL NAME" required minlength="2" maxlength="80">
-     <label class="sr-only" for="accountRegisterEmail">Email address</label>
-     <input id="accountRegisterEmail" type="email" autocomplete="email" placeholder="* EMAIL ADDRESS" required>
-     <label class="sr-only" for="accountRegisterPhone">Mobile phone</label>
-     <input id="accountRegisterPhone" type="tel" autocomplete="tel" placeholder="* MOBILE PHONE" required minlength="7" maxlength="25">
-     <div id="accountRegisterCodeWrap" hidden>
-      <label class="sr-only" for="accountRegisterCode">6-digit email code</label>
-      <input id="accountRegisterCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="* 6-DIGIT CODE">
-     </div>
-     <div class="account-remember-row"><span>We’ll verify your email with a one-time code</span><span>* Required</span></div>
-     <button class="account-submit" type="submit" id="accountRegisterSubmit">CREATE ACCOUNT</button>
-    </form>
-
-    <button type="button" class="google-auth-btn" onclick="signInWithGoogle()">
-     <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/>
-      <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/>
-      <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/>
-      <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/>
-     </svg>
-     <span>CONTINUE WITH GOOGLE</span>
-    </button>
-
-    <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
-   </div>
-   <div id="accountSignedIn" hidden>
-    <h2 id="accountWelcomeTitle">Welcome back.</h2>
-    <p class="account-intro" id="accountUserEmail"></p>
-    <div class="account-member-links">
-     <button type="button" onclick="showAccountProfile()">ACCOUNT DETAILS <span>→</span></button>
-     <button type="button" onclick="showAccountOrders()">YOUR ORDERS <span>→</span></button>
-    </div>
-    <div id="accountProfileView" class="account-profile-view" hidden></div>
-    <div id="accountOrdersView" class="account-profile-view" hidden>
-     <p>Your DeYalo orders will appear here when your orders are linked to your customer account.</p>
-    </div>
-    <button class="account-submit" type="button" onclick="continueAsAccountCheckout()">CONTINUE TO CHECKOUT</button>
-    <button class="account-text-action" type="button" onclick="signOutDeYalo()">SIGN OUT</button>
-    <p class="account-status" id="accountStatusSignedIn" role="status" aria-live="polite"></p>
-   </div>
-   <div class="guest-checkout-block">
-    <div class="guest-divider"></div>
-    <h3>Guest Checkout</h3>
-    <button class="account-submit guest-submit" type="button" onclick="continueAsGuest()">CONTINUE AS GUEST</button>
-   </div>
-  </div>
- </section>
-</div>
-
 </body>
 </html>
