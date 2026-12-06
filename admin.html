@@ -143,15 +143,6 @@ body{background:#f5f5f5;color:#111}
 .review-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .review-status{display:inline-flex;padding:5px 9px;border:1px solid var(--line);font-size:11px}
 
-
-/* Store-wide experience review moderation */
-.store-review-admin-card{border:1px solid var(--line);background:#fff;padding:18px;margin:12px 0;border-radius:8px}
-.store-review-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.store-review-admin-stars{letter-spacing:2px;color:#8b7048}
-.store-review-admin-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:12px 0;color:#333}
-.store-review-admin-meta{font-size:11px;color:var(--muted);line-height:1.9;margin-top:8px}
-.store-review-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-
 </style>
 
 <style id="deyalo-shopify-rebuild-2026">
@@ -382,7 +373,8 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
 #view-inventory-history .movement-order{font:10px "DM Sans",Arial;direction:ltr}
 #view-inventory-history .movement-notes{max-width:230px;white-space:normal;line-height:1.6;color:#777}
 @media(max-width:700px){#view-inventory-history .inventory-history-filters{display:grid;grid-template-columns:1fr 1fr}#view-inventory-history .inventory-history-filters>input,#view-inventory-history .inventory-history-filters>select{grid-column:1/-1;width:100%;min-width:0}#view-inventory-history .movement-date-filter{justify-content:space-between}#view-inventory-history .movement-date-filter input{min-width:0;width:100px}}
-@media(max-width:700px){#view-inventory .table-wrap{overflow:visible}#view-inventory .table-wrap table{min-width:0!important;width:100%!important;border-collapse:separate!important;border-spacing:0 9px!important}#view-inventory .table-wrap thead{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}#view-inventory .table-wrap tbody{display:block;width:100%}#view-inventory .table-wrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0 0 9px;padding:8px 12px;background:#fff;border:1px solid #e7e7e7;border-radius:11px;box-shadow:0 2px 8px #00000008}#view-inventory .table-wrap tbody td{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;padding:9px 0;border-bottom:1px solid #eee!important;white-space:normal;text-align:right;font-size:11px;overflow-wrap:anywhere}#view-inventory .table-wrap tbody td:before{content:attr(data-label);color:#888;font-size:10px;flex:0 0 auto}#view-inventory .table-wrap tbody td:first-child{grid-column:1/-1;font-weight:700;font-size:12px}#view-inventory .table-wrap tbody td:last-child{border-bottom:0!important}#view-inventory .table-wrap tbody td.empty{grid-column:1/-1;justify-content:center;border:0!important;padding:18px}}
+
+.product-media-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.product-media-preview img,.product-media-preview video{width:82px;height:96px;object-fit:cover;border:1px solid #e5e5e5;border-radius:7px;background:#f4f4f4}.product-media-preview video{height:82px}
 </style>
 </head>
 <body>
@@ -432,7 +424,7 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
     <button data-view="orders" id="navOrders"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10l3 3v15H4V3z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg></span><span class="nav-text">الطلبات</span></button>
     <button data-view="customer-care" id="navCustomerCare"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"></path><path d="M8 9h8M8 12h5"></path></svg></span><span class="nav-text">خدمة العملاء</span></button>
     <button data-view="products" id="navProducts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"></path></svg></span><span class="nav-text">المنتجات</span></button>
-    <button data-view="reviews" id="navReviews"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
+    <button data-view="reviews" id="navReviews" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span class="nav-text">تقييمات العملاء</span></button>
     <button data-view="inventory" id="navInventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3.5 7.8 12 12l8.5-4.2M12 12v9"></path></svg></span><span class="nav-text">المخزون</span></button>
     <button data-view="inventory-history" id="navInventoryHistory" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg></span><span class="nav-text">سجل حركات المخزون</span></button>
     <button data-view="customers" id="navCustomers"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7.5" r="3.5"></circle><path d="M17 4.5a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20"></path></svg></span><span class="nav-text">العملاء</span></button>
@@ -572,8 +564,9 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
        <div class="variant-summary" id="variantSummary">أضف الألوان والمقاسات لإنشاء المتغيرات تلقائيًا.</div>
        <div class="variant-table-wrap" id="variantTableWrap" style="display:none"><div class="variant-table-title"><strong>Variants</strong><span id="variantCount">0 variants</span></div><div class="table-wrap"><table class="variant-table"><thead><tr><th>اللون</th><th>المقاس</th><th>الكمية</th></tr></thead><tbody id="variantRowsEditor"></tbody></table></div></div>
       </div>
-      <div class="field wide"><label>صورة المنتج من الموبايل</label><input id="productImageFile" type="file" accept="image/*"><small>اختار صورة من الصور أو الكاميرا. الحد الأقصى 15MB.</small><div id="productImagePreviewWrap" style="display:none;margin-top:8px"><img id="productImagePreview" style="width:110px;height:130px;object-fit:cover;border-radius:8px" alt="معاينة صورة المنتج"></div><label style="margin-top:8px">أو رابط صورة (اختياري)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
-      <div class="field wide"><label>فيديو المنتج من الموبايل (اختياري)</label><input id="productVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime"><small>الحد الأقصى 150MB. يظهر الفيديو داخل صفحة المنتج.</small><div id="productVideoPreviewWrap" style="display:none;margin-top:8px"><video id="productVideoPreview" controls playsinline style="width:100%;max-width:260px;max-height:180px;border-radius:8px"></video></div></div>
+      <div class="field wide"><label>الصورة الرئيسية للمنتج</label><input id="productImageFile" type="file" accept="image/*"><small>الصورة الرئيسية التي تظهر في كارت المنتج. الحد الأقصى 15MB.</small><div id="productImagePreviewWrap" style="display:none;margin-top:8px"><img id="productImagePreview" style="width:110px;height:130px;object-fit:cover;border-radius:8px" alt="معاينة صورة المنتج"></div><label style="margin-top:8px">أو رابط الصورة الرئيسية (اختياري)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
+      <div class="field wide"><label>معرض صور المنتج — حتى 10 صور إجمالًا</label><input id="productGalleryFiles" type="file" accept="image/*" multiple><small>يمكنك اختيار عدة صور مرة واحدة. الصور الجديدة تُضاف إلى معرض المنتج الحالي. الحد الأقصى 15MB للصورة.</small><div id="productGalleryPreview" class="product-media-preview"></div></div>
+      <div class="field wide"><label>فيديوهات المنتج — متعددة</label><input id="productVideoFiles" type="file" accept="video/mp4,video/webm,video/quicktime" multiple><small>يمكن إضافة أكثر من فيديو. الحد الأقصى 150MB لكل فيديو.</small><div id="productVideoPreviewWrap" style="display:none;margin-top:8px"><div id="productVideoPreviewList" class="product-media-preview"></div></div></div>
       <div class="field"><label>حالة المنتج</label><select id="isActive"><option value="true">ظاهر في المتجر</option><option value="false">مخفي</option></select></div>
      </div>
      <div class="form-actions"><button class="btn" id="saveProduct">حفظ المنتج</button><button class="btn light" id="clearProduct">إلغاء</button></div>
@@ -673,19 +666,6 @@ body{font-family:"IBM Plex Sans Arabic","DM Sans",Arial,sans-serif!important}
         <span class="sub" id="reviewsCount" aria-live="polite"></span>
        </div>
        <div id="reviewsAdminList"><div class="empty">جارٍ تحميل التقييمات…</div></div>
-      </div>
-     </div>
-     <div class="panel">
-      <div class="panel-head"><h2>تقييمات تجربة DeYalo بالكامل</h2><span class="eyebrow">STORE EXPERIENCE</span></div>
-      <div class="panel-body">
-       <p class="sub">تقييم عام يشمل جودة المنتجات والتغليف والشحن وخدمة العملاء والتجربة الكاملة. لن يظهر أي تقييم قبل موافقتك.</p>
-       <div class="review-admin-toolbar">
-        <label for="storeReviewStatusFilter">عرض</label>
-        <select id="storeReviewStatusFilter"><option value="all">كل التقييمات</option><option value="pending">بانتظار الموافقة</option><option value="approved">المنشورة</option><option value="rejected">المرفوضة / المخفية</option></select>
-        <button class="btn light" type="button" id="refreshStoreReviewsBtn">تحديث تقييمات التجربة</button>
-        <span class="sub" id="storeReviewsAdminCount" aria-live="polite"></span>
-       </div>
-       <div id="storeReviewsAdminList"><div class="empty">جارٍ تحميل تقييمات التجربة…</div></div>
       </div>
      </div>
     </section>
@@ -827,78 +807,6 @@ async function updateReviewStatus(reviewId,nextStatus,button){
  notice('globalMsg',messages[nextStatus],'success');
 }
 
-
-// Owner-only moderation for store-wide customer experience reviews.
-let storeReviewAdminRows=[];
-let storeReviewAdminBound=false;
-
-function bindStoreReviewAdminControls(){
- if(storeReviewAdminBound)return;
- const host=$('storeReviewsAdminList');
- $('refreshStoreReviewsBtn').addEventListener('click',loadStoreExperienceReviews);
- $('storeReviewStatusFilter').addEventListener('change',renderStoreExperienceReviews);
- host.addEventListener('click',event=>{
-  const button=event.target.closest('[data-store-review-id][data-store-review-status]');
-  if(!button)return;
-  moderateStoreExperienceReview(button.dataset.storeReviewId,button.dataset.storeReviewStatus,button);
- });
- storeReviewAdminBound=true;
-}
-
-async function loadStoreExperienceReviews(){
- const host=$('storeReviewsAdminList');
- if(!host||!teamAccess?.is_owner)return;
- bindStoreReviewAdminControls();
- host.innerHTML='<div class="empty">جارٍ تحميل تقييمات التجربة…</div>';
- const {data,error}=await db.rpc('get_store_reviews_for_admin');
- if(error){
-  host.innerHTML='<div class="message error">تعذر تحميل تقييمات التجربة: '+esc(error.message)+'<br>شغّل ملف SQL الخاص بتقييمات تجربة DeYalo ثم حدّث الصفحة.</div>';
-  $('storeReviewsAdminCount').textContent='';
-  return;
- }
- storeReviewAdminRows=Array.isArray(data)?data:[];
- renderStoreExperienceReviews();
-}
-
-function renderStoreExperienceReviews(){
- const host=$('storeReviewsAdminList');if(!host)return;
- const filter=$('storeReviewStatusFilter')?.value||'all';
- const statusOf=row=>row.moderation_status||'pending';
- const all=storeReviewAdminRows;
- const pending=all.filter(row=>statusOf(row)==='pending').length;
- const approved=all.filter(row=>statusOf(row)==='approved').length;
- const rejected=all.filter(row=>statusOf(row)==='rejected').length;
- $('storeReviewsAdminCount').textContent=all.length+' إجمالي · '+pending+' بانتظار الموافقة · '+approved+' منشور · '+rejected+' مخفي';
- const rows=all.filter(row=>filter==='all'||statusOf(row)===filter);
- if(!rows.length){host.innerHTML='<div class="empty">لا توجد تقييمات في هذا التصنيف.</div>';return;}
- host.innerHTML=rows.map(row=>{
-  const rating=Math.max(1,Math.min(5,Number(row.rating)||0));
-  const status=statusOf(row);
-  const statusLabel=status==='approved'?'منشور':(status==='rejected'?'مرفوض / مخفي':'بانتظار الموافقة');
-  let actions='';
-  if(status==='pending')actions='<button type="button" class="btn" data-store-review-id="'+esc(row.id)+'" data-store-review-status="approved">موافقة ونشر</button><button type="button" class="btn light" data-store-review-id="'+esc(row.id)+'" data-store-review-status="rejected">رفض التقييم</button>';
-  else if(status==='approved')actions='<button type="button" class="btn light" data-store-review-id="'+esc(row.id)+'" data-store-review-status="rejected">إخفاء التقييم</button>';
-  else actions='<button type="button" class="btn light" data-store-review-id="'+esc(row.id)+'" data-store-review-status="pending">إعادة للمراجعة</button>';
-  return '<article class="store-review-admin-card"><div class="store-review-admin-head"><strong>'+esc(row.reviewer_name||'—')+'</strong><span class="store-review-admin-stars">'+'★'.repeat(rating)+'☆'.repeat(5-rating)+'</span><span class="review-status">'+statusLabel+'</span></div>'+
-   '<div class="store-review-admin-meta">البريد: '+esc(row.reviewer_email||'—')+'<br>تاريخ الإرسال: '+esc(formatRecordDate(row.created_at))+'</div>'+
-   '<p class="store-review-admin-text">'+esc(row.review_text||'')+'</p><div class="store-review-admin-actions">'+actions+'</div></article>';
- }).join('');
-}
-
-async function moderateStoreExperienceReview(reviewId,nextStatus,button){
- if(!teamAccess?.is_owner||!reviewId||!['pending','approved','rejected'].includes(nextStatus))return;
- const oldText=button?.textContent;
- if(button){button.disabled=true;button.textContent='جارٍ الحفظ…';}
- const {error}=await db.rpc('moderate_store_review',{p_review_id:reviewId,p_status:nextStatus});
- if(error){
-  if(button){button.disabled=false;button.textContent=oldText||'حفظ';}
-  notice('globalMsg','تعذر تحديث تقييم التجربة: '+error.message,'error');return;
- }
- await loadStoreExperienceReviews();
- notice('globalMsg',nextStatus==='approved'?'تم نشر تقييم تجربة العميل.':(nextStatus==='rejected'?'تم إخفاء التقييم.':'تمت إعادة التقييم للمراجعة.'),'success');
-}
-
-
 const SUPABASE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const SUPABASE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
 let db=null,products=[],orders=[],inventoryRows=[],teamMembers=[],currentUser=null,teamAccess=null,ordersLoaded=false;
@@ -1028,10 +936,9 @@ $('loginBtn').onclick=async()=>{
 };
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
-function isStoreOwner(){return teamAccess?.is_owner===true||['owner','ceo'].includes(String(teamAccess?.role||'').toLowerCase());}
-function can(permission){return !!(isStoreOwner()||teamAccess?.permissions?.[permission]===true);}
-function applyAccessUI(){const owner=isStoreOwner();$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';$('navCustomerCare').style.display=(owner||can('customer_care.view'))?'flex':'none';$('navCustomerCare').setAttribute('aria-label','فتح قسم خدمة العملاء');$('careNewPanel').style.display=(owner||can('customer_care.manage'))?'block':'none';$('careCompose').style.display=(owner||can('customer_care.manage'))?'grid':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');$('navInventoryHistory').style.display=can('inventory.view')?'flex':'none';if(!can('orders.view')&&!can('products.view')){if(can('inventory.view'))switchView('inventory-history');else if(can('customer_care.view'))switchView('customer-care');else if(owner)switchView('team');}}
-function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='customer-care'&&!(teamAccess?.is_owner||can('customer_care.view')))return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(name==='inventory-history'&&!can('inventory.view'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;const target=$('view-'+name);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون','inventory-history':'سجل حركات المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء','customer-care':'خدمة العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner){loadReviews();loadStoreExperienceReviews();}if(name==='customer-care'&&(teamAccess?.is_owner||can('customer_care.view')))loadCustomerCare();if(name==='inventory-history'&&can('inventory.view'))loadInventoryHistory();}
+function can(permission){return !!(teamAccess?.is_owner||teamAccess?.permissions?.[permission]===true);}
+function applyAccessUI(){const owner=!!teamAccess?.is_owner;$('navContent').style.display=can('site_content.manage')?'flex':'none';$('navTeam').style.display=owner?'flex':'none';$('navSettings').style.display=(owner||can('shipping.manage'))?'flex':'none';$('navOrders').style.display=can('orders.view')?'flex':'none';$('navProducts').style.display=can('products.view')?'flex':'none';$('navReviews').style.display=owner?'flex':'none';$('navCustomerCare').style.display=(owner||can('customer_care.view'))?'flex':'none';$('navCustomerCare').setAttribute('aria-label','فتح قسم خدمة العملاء');$('careNewPanel').style.display=(owner||can('customer_care.manage'))?'block':'none';$('careCompose').style.display=(owner||can('customer_care.manage'))?'grid':'none';['navInventory','navCustomers','navDiscounts','navAnalytics','navMarketing'].forEach(id=>$(id).style.display=(owner||can('products.view')||can('orders.view'))?'flex':'none');$('navInventoryHistory').style.display=can('inventory.view')?'flex':'none';if(!can('orders.view')&&!can('products.view')){if(can('inventory.view'))switchView('inventory-history');else if(can('customer_care.view'))switchView('customer-care');else if(owner)switchView('team');}}
+function switchView(name){if(name==='reviews'&&!teamAccess?.is_owner)return;if(name==='customer-care'&&!(teamAccess?.is_owner||can('customer_care.view')))return;if(name==='content'&&!can('site_content.manage'))return;if(name==='team'&&!teamAccess?.is_owner)return;if(name==='products'&&!can('products.view'))return;if(name==='orders'&&!can('orders.view'))return;if(name==='settings'&&!teamAccess?.is_owner&&!can('shipping.manage'))return;if(name==='inventory-history'&&!can('inventory.view'))return;if(['inventory','customers','discounts','analytics','marketing'].includes(name)&&!(teamAccess?.is_owner||can('products.view')||can('orders.view')))return;const target=$('view-'+name);if(!target)return;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',content:'محرر الموقع',orders:'الطلبات',team:'فريق العمل والصلاحيات',settings:'الإعدادات',inventory:'المخزون','inventory-history':'سجل حركات المخزون',customers:'العملاء',discounts:'العروض والكوبونات',analytics:'التحليلات',marketing:'التسويق',reviews:'تقييمات العملاء','customer-care':'خدمة العملاء'})[name]||'DeYalo';if(name==='reviews'&&teamAccess?.is_owner)loadReviews();if(name==='customer-care'&&(teamAccess?.is_owner||can('customer_care.view')))loadCustomerCare();if(name==='inventory-history'&&can('inventory.view'))loadInventoryHistory();}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{switchView(b.dataset.view);if(b.dataset.view==='settings')loadShipping();});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchView(b.dataset.goto));
 $('refreshBtn').onclick=refreshAll;
 async function refreshAll(){
@@ -1078,7 +985,7 @@ function renderInventory(){
  const rows=inventoryRows||[],low=rows.filter(x=>Number(x.quantity)<=20),out=rows.filter(x=>Number(x.quantity)<=0),units=rows.reduce((n,x)=>n+Math.max(0,Number(x.quantity)||0),0);
  if($('inventoryVariants'))$('inventoryVariants').textContent=rows.length;if($('inventoryUnits'))$('inventoryUnits').textContent=money(units);if($('inventoryLow'))$('inventoryLow').textContent=low.length;if($('inventoryOut'))$('inventoryOut').textContent=out.length;
  const q=($('inventorySearch')?.value||'').trim().toLowerCase(),filtered=rows.filter(x=>{const p=products.find(y=>String(y.id)===String(x.product_id));return [p?.name_ar,p?.name_en,x.color,x.size].join(' ').toLowerCase().includes(q);});
- if($('inventoryTable'))$('inventoryTable').innerHTML=filtered.map(x=>{const p=products.find(y=>String(y.id)===String(x.product_id)),qty=Number(x.quantity)||0;return `<tr><td data-label="المنتج">${esc(p?.name_ar||p?.name_en||'منتج')}</td><td data-label="اللون">${esc(x.color||'—')}</td><td data-label="المقاس">${esc(x.size||'—')}</td><td data-label="الكمية"><strong>${qty}</strong></td><td data-label="الحالة"><span class="badge ${qty<=5?'red':qty<=20?'':'green'}">${qty<=0?'نفد':qty<=5?'حرج':qty<=20?'منخفض':'متاح'}</span></td></tr>`;}).join('')||'<tr><td colspan="5" class="empty">لا توجد نتائج.</td></tr>';
+ if($('inventoryTable'))$('inventoryTable').innerHTML=filtered.map(x=>{const p=products.find(y=>String(y.id)===String(x.product_id)),qty=Number(x.quantity)||0;return `<tr><td>${esc(p?.name_ar||p?.name_en||'منتج')}</td><td>${esc(x.color||'—')}</td><td>${esc(x.size||'—')}</td><td><strong>${qty}</strong></td><td><span class="badge ${qty<=5?'red':qty<=20?'':'green'}">${qty<=0?'نفد':qty<=5?'حرج':qty<=20?'منخفض':'متاح'}</span></td></tr>`;}).join('')||'<tr><td colspan="5" class="empty">لا توجد نتائج.</td></tr>';
 }
 const movementTypeLabels={
  sale:'بيع',
@@ -1322,13 +1229,42 @@ $('selectedSizeList').addEventListener('click',e=>{const b=e.target.closest('[da
 $('addCustomSize').onclick=()=>{const name=$('customSizeName').value.trim();if(!name)return notice('productMsg','اكتب المقاس المخصص أولًا.','error');const values=splitOptionValues($('variantSizes').value);if(!values.includes(name))values.push(name);setOptionValues('variantSizes',values);$('customSizeName').value='';};
 $('addVariantOption').onclick=()=>notice('productMsg','خيارات المنتج المتاحة حاليًا: اللون والمقاس.','');
 function renderProducts(){const q=$('productSearch').value.trim().toLowerCase();const list=products.filter(p=>(p.name_en||'').toLowerCase().includes(q)||(p.name_ar||'').toLowerCase().includes(q));$('productsTable').innerHTML=list.map(p=>`<tr><td><div class="product-cell">${p.image_url?`<img class="thumb" src="${esc(p.image_url)}" alt="">`:'<div class="thumb"></div>'}<div><strong>${esc(p.name_en)}</strong><div class="sub">${esc(p.name_ar||'')}</div></div></div></td><td>${esc(p.category||'—')}</td><td>${money(p.price)} ج.م</td><td>${esc(p.stock)}</td><td>${p.is_active?'<span class="badge green">ظاهر</span>':'<span class="badge">مخفي</span>'}</td><td><div class="actions-cell">${can('products.edit')?`<button onclick="editProduct('${esc(p.id)}')">تعديل</button>`:''}${can('products.delete')?`<button onclick="deleteProduct('${esc(p.id)}')">حذف</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات مطابقة.</td></tr>';}
-function clearProduct(){['productId','nameEn','nameAr','price','stock','category','imageUrl','variantColors','variantSizes','productImageFile','productVideoFile'].forEach(id=>$(id).value='');$('productImagePreviewWrap').style.display='none';$('productVideoPreviewWrap').style.display='none';$('productImagePreview').src='';$('productVideoPreview').pause();$('productVideoPreview').removeAttribute('src');$('productVideoPreview').load();$('isActive').value='true';$('productFormTitle').textContent='إضافة منتج جديد';$('saveProduct').textContent='حفظ المنتج';variantDraftRows=[];renderVariantEditor();}
+function clearProduct(){['productId','nameEn','nameAr','price','stock','category','imageUrl','variantColors','variantSizes','productImageFile','productGalleryFiles','productVideoFiles'].forEach(id=>$(id).value='');$('productImagePreviewWrap').style.display='none';$('productGalleryPreview').innerHTML='';$('productVideoPreviewWrap').style.display='none';$('productVideoPreviewList').innerHTML='';$('productImagePreview').src='';$('isActive').value='true';$('productFormTitle').textContent='إضافة منتج جديد';$('saveProduct').textContent='حفظ المنتج';variantDraftRows=[];renderVariantEditor();}
 $('clearProduct').onclick=clearProduct;
-window.editProduct=id=>{const p=products.find(x=>String(x.id)===String(id));if(!p)return;$('productId').value=p.id;$('nameEn').value=p.name_en||'';$('nameAr').value=p.name_ar||'';$('price').value=p.price??'';$('stock').value=p.stock??'';$('category').value=p.category||'';$('variantColors').value=Array.isArray(p.colors)?p.colors.join(', '):'';$('variantSizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):(typeof p.sizes==='string'?p.sizes:'');$('imageUrl').value=p.image_url||'';$('productImageFile').value='';$('productVideoFile').value='';$('productImagePreviewWrap').style.display='none';$('productVideoPreviewWrap').style.display='none';$('isActive').value=String(p.is_active!==false);variantDraftRows=inventoryRows.filter(x=>String(x.product_id)===String(id));renderVariantEditor();$('productFormTitle').textContent='تعديل المنتج';$('saveProduct').textContent='حفظ التعديلات';switchView('products');window.scrollTo({top:0,behavior:'smooth'});};
+window.editProduct=id=>{const p=products.find(x=>String(x.id)===String(id));if(!p)return;$('productId').value=p.id;$('nameEn').value=p.name_en||'';$('nameAr').value=p.name_ar||'';$('price').value=p.price??'';$('stock').value=p.stock??'';$('category').value=p.category||'';$('variantColors').value=Array.isArray(p.colors)?p.colors.join(', '):'';$('variantSizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):(typeof p.sizes==='string'?p.sizes:'');$('imageUrl').value=p.image_url||'';$('productImageFile').value='';$('productGalleryFiles').value='';$('productVideoFiles').value='';$('productImagePreviewWrap').style.display='none';$('productGalleryPreview').innerHTML=(Array.isArray(p.gallery_urls)?p.gallery_urls:[]).map(u=>`<img src="${esc(u)}" alt="صورة محفوظة">`).join('');const savedVideos=Array.isArray(p.video_urls)?p.video_urls:(p.video_url?[p.video_url]:[]);$('productVideoPreviewList').innerHTML=savedVideos.map(u=>`<video src="${esc(u)}" controls playsinline></video>`).join('');$('productVideoPreviewWrap').style.display=savedVideos.length?'block':'none';$('isActive').value=String(p.is_active!==false);variantDraftRows=inventoryRows.filter(x=>String(x.product_id)===String(id));renderVariantEditor();$('productFormTitle').textContent='تعديل المنتج';$('saveProduct').textContent='حفظ التعديلات';switchView('products');window.scrollTo({top:0,behavior:'smooth'});};
 $('productImageFile').onchange=()=>{const f=$('productImageFile').files[0];if(!f){$('productImagePreviewWrap').style.display='none';return;}if(!f.type.startsWith('image/')){notice('productMsg','اختار ملف صورة صحيح.','error');$('productImageFile').value='';return;}if(f.size>15*1024*1024){notice('productMsg','حجم الصورة يجب ألا يتجاوز 15MB.','error');$('productImageFile').value='';return;}const u=URL.createObjectURL(f);$('productImagePreview').src=u;$('productImagePreviewWrap').style.display='block';};
-$('productVideoFile').onchange=()=>{const f=$('productVideoFile').files[0];if(!f){$('productVideoPreviewWrap').style.display='none';return;}if(!f.type.startsWith('video/')){notice('productMsg','اختار ملف فيديو صحيح.','error');$('productVideoFile').value='';return;}if(f.size>150*1024*1024){notice('productMsg','حجم الفيديو يجب ألا يتجاوز 150MB.','error');$('productVideoFile').value='';return;}const v=$('productVideoPreview');v.src=URL.createObjectURL(f);$('productVideoPreviewWrap').style.display='block';};
+$('productGalleryFiles').onchange=()=>{const files=Array.from($('productGalleryFiles').files||[]);if(files.some(f=>!f.type.startsWith('image/'))){notice('productMsg','معرض المنتج يقبل الصور فقط.','error');$('productGalleryFiles').value='';return;}if(files.some(f=>f.size>15*1024*1024)){notice('productMsg','حجم كل صورة يجب ألا يتجاوز 15MB.','error');$('productGalleryFiles').value='';return;}const id=$('productId').value,p=products.find(x=>String(x.id)===String(id)),existing=(Array.isArray(p?.gallery_urls)?p.gallery_urls:[]).length+(p?.image_url?1:0);if(existing+files.length+(( $('productImageFile').files.length&&!p?.image_url)?1:0)>10){notice('productMsg','الحد الأقصى 10 صور للمنتج.','error');$('productGalleryFiles').value='';return;}$('productGalleryPreview').innerHTML=files.map(f=>`<img src="${URL.createObjectURL(f)}" alt="معاينة صورة إضافية">`).join('');};
+$('productVideoFiles').onchange=()=>{const files=Array.from($('productVideoFiles').files||[]);if(files.some(f=>!f.type.startsWith('video/'))){notice('productMsg','اختار ملفات فيديو صحيحة.','error');$('productVideoFiles').value='';return;}if(files.some(f=>f.size>150*1024*1024)){notice('productMsg','حجم كل فيديو يجب ألا يتجاوز 150MB.','error');$('productVideoFiles').value='';return;}$('productVideoPreviewList').innerHTML=files.map(f=>`<video src="${URL.createObjectURL(f)}" controls playsinline></video>`).join('');$('productVideoPreviewWrap').style.display=files.length?'block':'none';};
 async function uploadProductMedia(file,folder){const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const path=`products/${folder}/${Date.now()}-${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('deyalo-media').upload(path,file,{upsert:false,contentType:file.type||undefined});if(error)throw error;return db.storage.from('deyalo-media').getPublicUrl(path).data.publicUrl;}
-$('saveProduct').onclick=async()=>{const editing=!!$('productId').value;if(editing?!can('products.edit'):!can('products.create')){notice('productMsg','ليس لديك صلاحية لتنفيذ هذا الإجراء.','error');return;}const colors=splitOptionValues($('variantColors').value),sizes=splitOptionValues($('variantSizes').value),variants=readVariantEditor(),hasVariants=colors.length>0||sizes.length>0;const totalVariantStock=variants.reduce((n,v)=>n+v.quantity,0);const imageFile=$('productImageFile').files[0],videoFile=$('productVideoFile').files[0];let imageUrl=$('imageUrl').value.trim();if(imageFile&&imageFile.size>15*1024*1024){notice('productMsg','حجم الصورة يجب ألا يتجاوز 15MB.','error');return;}if(videoFile&&videoFile.size>150*1024*1024){notice('productMsg','حجم الفيديو يجب ألا يتجاوز 150MB.','error');return;}const row={name_en:$('nameEn').value.trim(),name_ar:$('nameAr').value.trim()||null,price:Number($('price').value),stock:hasVariants?totalVariantStock:Number($('stock').value),category:$('category').value.trim()||null,sizes,image_url:imageUrl||null,is_active:$('isActive').value==='true',updated_at:new Date().toISOString()};if(hasVariants){row.colors=colors;if(!colors.length||!sizes.length){notice('productMsg','لازم تضيف لونًا واحدًا ومقاسًا واحدًا على الأقل.','error');return;}if(variants.some(v=>!Number.isInteger(v.quantity)||v.quantity<0)){notice('productMsg','راجع كميات المتغيرات؛ لازم تكون أرقامًا صحيحة غير سالبة.','error');return;}if(!can('inventory.edit')){notice('productMsg','تحتاج صلاحية تعديل المخزون لحفظ كميات المتغيرات.','error');return;}}if(!row.name_en||$('price').value===''||!Number.isFinite(row.price)||row.price<0||(!hasVariants&&($('stock').value===''||!Number.isInteger(row.stock)||row.stock<0))){notice('productMsg','راجع الاسم والسعر والكمية.','error');return;}const id=$('productId').value;$('saveProduct').disabled=true;try{if(imageFile){imageUrl=await uploadProductMedia(imageFile,'images');row.image_url=imageUrl;}if(videoFile){row.video_url=await uploadProductMedia(videoFile,'videos');}let productId=id;if(id){const {error}=await db.from('products').update(row).eq('id',id);if(error)throw error;}else{const {data,error}=await db.from('products').insert(row).select('id').single();if(error)throw error;productId=data.id;}if(hasVariants){const {data:existing,error:readError}=await db.from('product_variant_inventory').select('id,color,size,quantity').eq('product_id',productId);if(readError)throw readError;const byKey=new Map((existing||[]).map(v=>[String(v.color)+'||'+String(v.size),v]));for(const v of variants){const old=byKey.get(v.color+'||'+v.size);if(old){const {error}=await db.from('product_variant_inventory').update({quantity:v.quantity,updated_at:new Date().toISOString()}).eq('id',old.id);if(error)throw error;}else{const {error}=await db.from('product_variant_inventory').insert({product_id:productId,color:v.color,size:v.size,quantity:v.quantity});if(error)throw error;}}}notice('productMsg',id?'تم تحديث المنتج والمتغيرات.':'تمت إضافة المنتج والمتغيرات بنجاح.','success');clearProduct();await loadProducts();await loadInventory();renderDashboard();}catch(e){notice('productMsg','تعذر الحفظ: '+e.message,'error');}finally{$('saveProduct').disabled=false;}};
+$('saveProduct').onclick=async()=>{
+ const editing=!!$('productId').value;if(editing?!can('products.edit'):!can('products.create')){notice('productMsg','ليس لديك صلاحية لتنفيذ هذا الإجراء.','error');return;}
+ const colors=splitOptionValues($('variantColors').value),sizes=splitOptionValues($('variantSizes').value),variants=readVariantEditor(),hasVariants=colors.length>0||sizes.length>0,totalVariantStock=variants.reduce((n,v)=>n+v.quantity,0);
+ const imageFile=$('productImageFile').files[0],galleryFiles=Array.from($('productGalleryFiles').files||[]),videoFiles=Array.from($('productVideoFiles').files||[]);let imageUrl=$('imageUrl').value.trim();
+ const existingProduct=products.find(x=>String(x.id)===String($('productId').value));
+ const existingGallery=[...new Set([existingProduct?.image_url,...(Array.isArray(existingProduct?.gallery_urls)?existingProduct.gallery_urls:[])].filter(Boolean))];
+ if(existingGallery.length+(imageFile?1:0)+galleryFiles.length>10){notice('productMsg','الحد الأقصى 10 صور للمنتج بما فيها الصورة الرئيسية.','error');return;}
+ if(imageFile&&imageFile.size>15*1024*1024||galleryFiles.some(f=>f.size>15*1024*1024)){notice('productMsg','حجم كل صورة يجب ألا يتجاوز 15MB.','error');return;}
+ if(videoFiles.some(f=>f.size>150*1024*1024)){notice('productMsg','حجم كل فيديو يجب ألا يتجاوز 150MB.','error');return;}
+ const row={name_en:$('nameEn').value.trim(),name_ar:$('nameAr').value.trim()||null,price:Number($('price').value),stock:hasVariants?totalVariantStock:Number($('stock').value),category:$('category').value.trim()||null,sizes,image_url:imageUrl||existingProduct?.image_url||null,is_active:$('isActive').value==='true',updated_at:new Date().toISOString()};
+ if(hasVariants){row.colors=colors;if(!colors.length||!sizes.length){notice('productMsg','لازم تضيف لونًا واحدًا ومقاسًا واحدًا على الأقل.','error');return;}if(variants.some(v=>!Number.isInteger(v.quantity)||v.quantity<0)){notice('productMsg','راجع كميات المتغيرات؛ لازم تكون أرقامًا صحيحة غير سالبة.','error');return;}if(!can('inventory.edit')){notice('productMsg','تحتاج صلاحية تعديل المخزون لحفظ كميات المتغيرات.','error');return;}}
+ if(!row.name_en||$('price').value===''||!Number.isFinite(row.price)||row.price<0||(!hasVariants&&($('stock').value===''||!Number.isInteger(row.stock)||row.stock<0))){notice('productMsg','راجع الاسم والسعر والكمية.','error');return;}
+ const id=$('productId').value;$('saveProduct').disabled=true;
+ try{
+  if(imageFile)imageUrl=await uploadProductMedia(imageFile,'images');
+  else imageUrl=imageUrl||existingProduct?.image_url||null;
+  row.image_url=imageUrl;
+  const gallery=[...(existingGallery.filter(u=>u!==existingProduct?.image_url))];
+  if(imageUrl)gallery.unshift(imageUrl);
+  for(const file of galleryFiles)gallery.push(await uploadProductMedia(file,'images'));
+  row.gallery_urls=[...new Set(gallery)].slice(0,10);
+  const videos=[...(Array.isArray(existingProduct?.video_urls)?existingProduct.video_urls:(existingProduct?.video_url?[existingProduct.video_url]:[]))];
+  for(const file of videoFiles)videos.push(await uploadProductMedia(file,'videos'));
+  row.video_urls=[...new Set(videos)];row.video_url=row.video_urls[0]||null;
+  let productId=id;if(id){const {error}=await db.from('products').update(row).eq('id',id);if(error)throw error;}else{const {data,error}=await db.from('products').insert(row).select('id').single();if(error)throw error;productId=data.id;}
+  if(hasVariants){const {data:existing,error:readError}=await db.from('product_variant_inventory').select('id,color,size,quantity').eq('product_id',productId);if(readError)throw readError;const byKey=new Map((existing||[]).map(v=>[String(v.color)+'||'+String(v.size),v]));for(const v of variants){const old=byKey.get(v.color+'||'+v.size);if(old){const {error}=await db.from('product_variant_inventory').update({quantity:v.quantity,updated_at:new Date().toISOString()}).eq('id',old.id);if(error)throw error;}else{const {error}=await db.from('product_variant_inventory').insert({product_id:productId,color:v.color,size:v.size,quantity:v.quantity});if(error)throw error;}}}
+  notice('productMsg',id?'تم تحديث المنتج ومعرض الصور والفيديوهات والمتغيرات.':'تمت إضافة المنتج ومعرض الوسائط والمتغيرات بنجاح.','success');clearProduct();await loadProducts();await loadInventory();renderDashboard();
+ }catch(e){notice('productMsg','تعذر الحفظ: '+e.message,'error');}finally{$('saveProduct').disabled=false;}
+};
 window.deleteProduct=async id=>{if(!can('products.delete'))return alert('ليس لديك صلاحية حذف المنتجات.');if(!confirm('هل تريد حذف هذا المنتج؟'))return;try{const {error}=await db.from('products').delete().eq('id',id);if(error)throw error;await loadProducts();renderDashboard();}catch(e){alert('تعذر الحذف: '+e.message);}};
 $('productSearch').oninput=renderProducts;
 function renderOrders(){const q=$('orderSearch').value.trim().toLowerCase(),f=$('orderFilter').value;const list=orders.filter(o=>(!f||o.status===f)&&(`${o.customer_name||''} ${o.phone||''}`).toLowerCase().includes(q));$('ordersTable').innerHTML=list.map(o=>`<tr><td>${esc(o.customer_name)}</td><td>${formatRecordDate(o.created_at)}</td><td>${esc(o.phone)}</td><td>${esc(o.address||'—')}</td><td>${money(o.subtotal)} ج.م</td><td><select class="order-status" id="status-${esc(o.id)}">${['new','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${statusLabel(s)}</option>`).join('')}</select></td><td><button class="btn small" onclick="saveOrder('${esc(o.id)}')">حفظ</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد طلبات مطابقة.</td></tr>';}
