@@ -1211,5 +1211,113 @@ loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();
   </div>
  </section>
 </div>
+
+<!-- DeYalo Guest Customer Care Chat -->
+<style id="deyalo-guest-chat-style">
+#deyaloChatLauncher{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border:0;border-radius:50%;background:#171715;color:#fff;box-shadow:0 8px 28px #0003;font-size:23px;display:grid;place-items:center}
+#deyaloGuestChat{position:fixed;right:22px;bottom:92px;z-index:91;width:min(380px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));background:#fff;border:1px solid #e8e6e1;box-shadow:0 16px 55px #0003;display:none;grid-template-rows:auto 1fr auto;color:#171715;font-family:Arial,Helvetica,sans-serif}
+#deyaloGuestChat.open{display:grid}
+#deyaloGuestChat .dgc-head{background:#171715;color:#fff;padding:17px 18px;display:flex;align-items:center;justify-content:space-between}
+#deyaloGuestChat .dgc-head strong{font:21px Georgia,serif;letter-spacing:.13em}
+#deyaloGuestChat .dgc-head small{display:block;color:#c8c6c0;font-size:9px;letter-spacing:.13em;margin-top:5px;text-transform:uppercase}
+#deyaloGuestChat .dgc-close{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 4px}
+#deyaloGuestChat .dgc-body{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+#deyaloGuestChat .dgc-intro{font:14px/1.8 Georgia,serif;color:#68665f;margin:0 0 7px}
+#deyaloGuestChat .dgc-field{width:100%;padding:13px;border:1px solid #dedbd5;border-radius:0;font-size:13px;background:#fff;color:#171715;outline:none}
+#deyaloGuestChat .dgc-field:focus{border-color:#171715}
+#deyaloGuestChat .dgc-msg{max-width:88%;padding:11px 13px;background:#f2f1ee;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+#deyaloGuestChat .dgc-msg.customer{align-self:flex-end;background:#171715;color:#fff}
+#deyaloGuestChat .dgc-time{display:block;font-size:9px;opacity:.62;margin-top:5px}
+#deyaloGuestChat .dgc-footer{border-top:1px solid #eeece8;padding:11px;display:grid;grid-template-columns:1fr auto;gap:8px}
+#deyaloGuestChat .dgc-primary{background:#171715;color:#fff;border:1px solid #171715;padding:13px 15px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+#deyaloGuestChat .dgc-primary:disabled{opacity:.45}
+#deyaloGuestChat .dgc-status{font-size:11px;color:#8b2525;min-height:16px;line-height:1.5}
+#deyaloGuestChat .dgc-start{display:grid;gap:10px}
+#deyaloGuestChat .dgc-start .dgc-primary{width:100%}
+#deyaloGuestChat .dgc-reset{border:0;background:none;text-decoration:underline;color:#777;font-size:10px;align-self:center;padding:8px}
+@media(max-width:520px){#deyaloChatLauncher{right:15px;bottom:15px}#deyaloGuestChat{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 105px))}}
+</style>
+<button id="deyaloChatLauncher" type="button" aria-label="Chat with DeYalo" aria-expanded="false">✉</button>
+<section id="deyaloGuestChat" aria-label="DeYalo customer care">
+ <div class="dgc-head"><div><strong>DeYalo</strong><small>Customer Care · We’re here to help</small></div><button class="dgc-close" id="dgcClose" type="button" aria-label="Close chat">×</button></div>
+ <div class="dgc-body" id="dgcBody"><p class="dgc-intro">Hello. How can we help you today?</p></div>
+ <div class="dgc-footer" id="dgcFooter"><input class="dgc-field" id="dgcMessage" maxlength="10000" placeholder="Write your message…" aria-label="Your message"><button class="dgc-primary" id="dgcSend" type="button">Send</button></div>
+</section>
+<script id="deyalo-guest-chat-script">
+(()=>{
+ 'use strict';
+ const endpoint=STORE_URL+'/functions/v1/customer-chat';
+ const tokenKey='deyalo_customer_care_token_v1';
+ const launcher=document.getElementById('deyaloChatLauncher');
+ const panel=document.getElementById('deyaloGuestChat');
+ const body=document.getElementById('dgcBody');
+ const footer=document.getElementById('dgcFooter');
+ const byId=id=>document.getElementById(id);
+ let token=localStorage.getItem(tokenKey)||'';
+ let busy=false,pollTimer=null;
+ const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const timeLabel=value=>{try{return new Date(value).toLocaleTimeString(document.documentElement.lang==='ar'?'ar-EG':'en-US',{hour:'2-digit',minute:'2-digit'});}catch(_){return ''}};
+ async function request(payload){
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':STORE_KEY},body:JSON.stringify(payload)});
+  let result={};try{result=await response.json()}catch(_){}
+  if(!response.ok)throw new Error(result.error||'The chat is temporarily unavailable. Please try again.');
+  return result;
+ }
+ function setStatus(message){let el=byId('dgcStatus');if(!el){el=document.createElement('div');el.id='dgcStatus';el.className='dgc-status';body.appendChild(el)}el.textContent=message||''}
+ function showStart(){
+  body.innerHTML='<p class="dgc-intro">Leave your details and message. No account or verification code is needed.</p><form class="dgc-start" id="dgcStart"><input class="dgc-field" id="dgcName" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"><input class="dgc-field" id="dgcPhone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="Mobile phone"><textarea class="dgc-field" id="dgcFirstMessage" required maxlength="10000" rows="3" placeholder="How can we help?"></textarea><div class="dgc-status" id="dgcStatus" role="status"></div><button class="dgc-primary" id="dgcStartBtn" type="submit">Start conversation</button></form>';
+  footer.style.display='none';
+  byId('dgcStart').addEventListener('submit',startConversation);
+ }
+ function renderMessages(messages){
+  body.innerHTML='';
+  if(!messages.length){body.innerHTML='<p class="dgc-intro">Your conversation is ready. Send us a message.</p>';return}
+  body.innerHTML=messages.map(message=>'<div class="dgc-msg '+(message.sender_type==='customer'?'customer':'')+'">'+escapeHTML(message.body)+'<span class="dgc-time">'+(message.sender_type==='agent'?'DeYalo team':message.sender_type==='system'?'DeYalo':'You')+' · '+escapeHTML(timeLabel(message.created_at))+'</span></div>').join('');
+  body.scrollTop=body.scrollHeight;
+ }
+ async function loadHistory(){
+  if(!token){showStart();return}
+  try{const result=await request({action:'history',token});renderMessages(result.messages||[]);footer.style.display='grid'}
+  catch(error){if(/credentials|not found/i.test(error.message)){localStorage.removeItem(tokenKey);token='';showStart()}else setStatus(error.message)}
+ }
+ async function startConversation(event){
+  event.preventDefault();if(busy)return;
+  const customer_name=byId('dgcName').value.trim();
+  const customer_phone=byId('dgcPhone').value.trim();
+  const message=byId('dgcFirstMessage').value.trim();
+  if(customer_name.length<2||!customer_phone||!message)return;
+  busy=true;byId('dgcStartBtn').disabled=true;setStatus('Connecting…');
+  try{
+   const result=await request({action:'start',customer_name,customer_phone,message});
+   if(!result.token)throw new Error('The chat did not return a conversation token. Please try again.');
+   token=result.token;localStorage.setItem(tokenKey,token);
+   footer.style.display='grid';byId('dgcMessage').value='';await loadHistory();
+  }catch(error){setStatus(error.message)}
+  finally{busy=false;const button=byId('dgcStartBtn');if(button)button.disabled=false}
+ }
+ async function sendMessage(){
+  const input=byId('dgcMessage');const message=input.value.trim();
+  if(!message||!token||busy)return;
+  busy=true;byId('dgcSend').disabled=true;
+  try{await request({action:'send',token,message});input.value='';await loadHistory()}
+  catch(error){setStatus(error.message)}
+  finally{busy=false;byId('dgcSend').disabled=false}
+ }
+ function openChat(){
+  panel.classList.add('open');launcher.setAttribute('aria-expanded','true');
+  if(token)loadHistory();else showStart();
+  clearInterval(pollTimer);pollTimer=setInterval(()=>{if(panel.classList.contains('open')&&token&&!busy)loadHistory()},8000);
+ }
+ function closeChat(){panel.classList.remove('open');launcher.setAttribute('aria-expanded','false');clearInterval(pollTimer)}
+ launcher.addEventListener('click',()=>panel.classList.contains('open')?closeChat():openChat());
+ byId('dgcClose').addEventListener('click',closeChat);
+ byId('dgcSend').addEventListener('click',sendMessage);
+ byId('dgcMessage').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel.classList.contains('open'))closeChat()});
+ if(token)footer.style.display='grid';
+})();
+</script>
+<!-- End DeYalo Guest Customer Care Chat -->
+
 </body>
 </html>
