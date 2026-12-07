@@ -831,6 +831,7 @@ body.menu-open{overflow:hidden!important}
 <a class="brand" href="#">DeYalo</a>
 <nav><a data-ar="المجموعة" data-en="Collection" href="#collection">Collection</a><a data-ar="عن ديالو" data-en="About DeYalo" href="#story">About DeYalo</a><a data-ar="تواصل معنا" data-en="Contact" href="#footer">Contact</a></nav>
 <div class="actions"><button aria-label="Open menu" class="menu-btn" id="menuToggle" onclick="toggleMenu()">☰</button><button class="textbtn lang-toggle" onclick="setLang()">EN / AR</button><button class="textbtn old-bag" onclick="openCart()">BAG (<span id="countLegacy">0</span>)</button></div>
+</header>
 <div aria-hidden="true" class="mobile-nav" id="mobileNav">
 <div class="menu-topbar">
 <a class="menu-bag" data-ar="الحقيبة (0)" data-en="BAG (0)" href="#collection" onclick="toggleMenu(false)">BAG (0)</a>
@@ -866,7 +867,6 @@ body.menu-open{overflow:hidden!important}
 </div>
 <div class="menu-social"><a href="https://www.instagram.com/deeyyallo/" target="_blank">INSTAGRAM</a><a href="https://wa.me/201273156654" target="_blank">WHATSAPP</a><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
 </div>
-</header>
 <main>
 <div id="siteSlot-hero"></div><section class="hero">
 <div class="hero-inner">
@@ -1321,6 +1321,7 @@ async function submitOrder(event){
  }
 }
 function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A considered wardrobe. Defined by detail.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
+$('menuToggle')?.addEventListener('click',()=>toggleMenu());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeOrderSuccess();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 
 // Store-wide customer experience reviews (separate from product-specific reviews).
