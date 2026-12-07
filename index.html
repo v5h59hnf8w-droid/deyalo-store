@@ -803,6 +803,22 @@ footer{background:#000000!important;color:#FFFFFF!important}
  .editorial-image{aspect-ratio:4/5!important;min-height:0!important}
 }
 
+/* FIX: mobile menu was positioned below the viewport by a later top:100% rule */
+.mobile-nav{
+  position:fixed!important;
+  inset:0!important;
+  top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100%!important;height:100dvh!important;min-height:100vh!important;
+  overflow-y:auto!important;z-index:9999!important;
+  padding:0 5.5vw 34px!important;
+  background:#FFFFFF!important;color:#000000!important;
+  border:0!important;box-shadow:none!important;
+}
+.mobile-nav.open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.menu-open{overflow:hidden!important}
+.menu-topbar{position:sticky;top:0;z-index:2;background:#FFFFFF;height:72px}
+@media(max-width:720px){.mobile-nav{padding:0 5vw 28px!important}.menu-topbar{height:66px}}
+
 </style>
 </head>
 <body>
