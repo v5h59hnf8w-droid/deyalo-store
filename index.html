@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+
+<html dir="ltr" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<title>DeYalo — The Art of Everyday Elegance</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="#F3F0E9" name="theme-color"/>
+<meta content="Discover DeYalo men's contemporary luxury fashion. Considered essentials, refined silhouettes and understated elegance." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="DeYalo — A Quiet Kind of Luxury" property="og:title"/>
+<meta content="Contemporary men's fashion, defined by refined details and understated elegance." property="og:description"/>
+<meta content="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" property="og:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<title>DeYalo — A Quiet Kind of Luxury</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#080808;--paper:#fff;--muted:#777;--line:#e8e8e8;--soft:#f6f6f4}
@@ -18,7 +24,7 @@ header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content
 .brand{font:29px Georgia,serif;letter-spacing:.11em}.brand small{display:block;font:8px Arial;letter-spacing:.35em;text-align:center;margin-top:3px}
 nav{display:flex;gap:28px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.actions{display:flex;align-items:center;gap:16px;font-size:11px}.textbtn,.menu-btn{border:0;background:none;padding:8px}.menu-btn{display:none;font-size:21px}
 .mobile-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:20px 5vw;z-index:10}.mobile-nav.open{display:grid;gap:18px}.mobile-nav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.hero{min-height:610px;background:#000;position:relative;color:#fff;display:flex;align-items:flex-end;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85') center 38%/cover}.hero-copy{position:relative;padding:0 8vw 82px;max-width:700px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase}.hero h1{font:clamp(48px,8vw,94px)/.98 Georgia,serif;font-weight:400;margin:22px 0}.hero p{font:15px/1.8 Georgia,serif;color:#e2ded7;max-width:390px}.cta{display:inline-block;margin-top:24px;padding:17px 27px;background:#fff;color:#111;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.hero{min-height:610px;background:#000;position:relative;color:#fff;display:flex;align-items:flex-end;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=2200&q=90') center 38%/cover}.hero-copy{position:relative;padding:0 8vw 82px;max-width:700px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase}.hero h1{font:clamp(48px,8vw,94px)/.98 Georgia,serif;font-weight:400;margin:22px 0}.hero p{font:15px/1.8 Georgia,serif;color:#e2ded7;max-width:390px}.cta{display:inline-block;margin-top:24px;padding:17px 27px;background:#fff;color:#111;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .section{padding:78px 6vw}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.section h2{font:clamp(32px,5vw,54px) Georgia,serif;font-weight:400;margin:10px 0}.sub{font:13px Georgia,serif;color:var(--muted)}
 .catalog-tools{display:grid;grid-template-columns:minmax(180px,1fr) 190px 190px;gap:10px;margin:0 0 24px}.catalog-tools input,.catalog-tools select{width:100%;padding:14px 13px;border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-size:12px;outline:none}.catalog-tools input:focus,.catalog-tools select:focus{border-color:#111}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product{min-width:0;cursor:pointer}.photo{position:relative;background:var(--soft);aspect-ratio:3/4;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.product:hover img{transform:scale(1.035)}.quick{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(255,255,255,.96);border:0;padding:14px;text-transform:uppercase;font-size:9px;letter-spacing:.16em}.details{display:flex;justify-content:space-between;gap:10px;padding:14px 2px}.details h3{font:16px Georgia,serif;font-weight:400;margin:0 0 7px}.price{font-size:12px;letter-spacing:.06em}.tag{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.store-message{font-size:12px;color:#777;margin-top:15px;grid-column:1/-1}
@@ -444,108 +450,418 @@ header > .brand small{display:none}
  .guest-checkout-block h3{font-size:24px;margin-bottom:10px}
 }
 @media(max-height:680px){.account-panel{max-height:94dvh;padding-top:14px;padding-bottom:14px}.account-content{padding-top:9px}.account-panel h2{font-size:30px;margin:4px 0 7px}.account-promise{margin-bottom:7px}.account-intro{margin-bottom:9px}.guest-divider{margin:9px 0}.guest-checkout-block h3{font-size:22px;margin-bottom:8px}}
+
+/* DEYALO PARISIAN LUXURY — storefront design layer */
+:root{--ink:#242321;--paper:#F3F0E9;--muted:#77716A;--line:#DED8CE;--soft:#E9E4DB;--champagne:#A48B70;--ivory:#F3F0E9}
+html{background:var(--paper);scroll-padding-top:90px}
+body{background:var(--paper);color:var(--ink);font-family:Inter,"IBM Plex Sans Arabic",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.announcement{background:#242321;color:#F3F0E9;padding:10px 14px;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+header{height:82px;padding:0 6vw;background:rgba(243,240,233,.97);border-bottom:1px solid rgba(36,35,33,.12);backdrop-filter:blur(14px)}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:35px;font-weight:500;letter-spacing:.075em;color:#242321}
+.brand small{font-family:Inter,Arial,sans-serif;font-size:7px;letter-spacing:.38em;color:#82796E}
+nav{gap:34px;font-size:9px;letter-spacing:.2em;color:#393631}
+.actions{gap:13px;font-size:10px;letter-spacing:.12em}
+.textbtn,.menu-btn{color:#242321;font-size:10px;letter-spacing:.12em}
+.mobile-nav{background:#F3F0E9;border-color:var(--line)}
+.hero{min-height:min(760px,calc(100svh - 112px));background:#38332D;align-items:flex-end}
+.hero:before{background:linear-gradient(90deg,rgba(22,20,18,.68) 0%,rgba(22,20,18,.32) 44%,rgba(22,20,18,.04) 100%),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=2200&q=90') center 34%/cover}
+.hero-copy{padding:0 9vw 92px;max-width:780px}
+.eyebrow{font-family:Inter,Arial,sans-serif;font-size:9px;letter-spacing:.27em;font-weight:500;text-transform:uppercase}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(64px,9vw,122px);line-height:.82;letter-spacing:-.035em;font-weight:400;margin:27px 0 24px}
+.hero p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:#E9E2D8;max-width:410px}
+.cta{margin-top:27px;padding:17px 26px;background:#F3F0E9;color:#242321;font-size:9px;letter-spacing:.2em;transition:background .2s,color .2s}
+.cta:hover{background:#A48B70;color:#fff}
+.section{padding:100px 7vw;background:#F3F0E9}
+.section-head{margin-bottom:35px}
+.section h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,5vw,66px);color:#242321;letter-spacing:-.025em}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;color:#77716A}
+.catalog-tools{grid-template-columns:minmax(180px,1fr) 190px 190px;gap:12px;margin-bottom:28px}
+.catalog-tools input,.catalog-tools select{background:transparent;border:0;border-bottom:1px solid #BEB6AA;padding:13px 4px;font-family:Inter,Arial,sans-serif;font-size:11px;color:#242321}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 17px}
+.photo{background:#E7E1D7;aspect-ratio:3/4}
+.photo img{transition:transform .8s cubic-bezier(.2,.65,.2,1)}
+.product:hover img{transform:scale(1.045)}
+.quick{bottom:0;left:0;right:0;background:rgba(243,240,233,.96);padding:16px 10px;font-size:9px;letter-spacing:.18em;color:#242321;opacity:0;transform:translateY(8px);transition:.25s}
+.product:hover .quick,.quick:focus{opacity:1;transform:translateY(0)}
+.details{padding:14px 1px 5px;align-items:start}
+.details h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#242321}
+.price{font-size:11px;color:#393631;letter-spacing:.04em}
+.tag{font-size:8px;letter-spacing:.18em;color:#898176}
+.editorial-campaign{display:grid;grid-template-columns:1.15fr .85fr;min-height:590px;background:#DED6C9;color:#242321}
+.editorial-image{min-height:590px;background:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&q=85') center 35%/cover no-repeat}
+.editorial-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:70px clamp(35px,7vw,110px)}
+.editorial-copy h2{font:400 clamp(54px,6.5vw,88px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;margin:28px 0 18px}
+.editorial-copy p{font:italic 17px "Cormorant Garamond",Georgia,serif;color:#655E55}
+.editorial-link{margin-top:34px;padding-bottom:9px;border-bottom:1px solid #82796E;font-size:9px;letter-spacing:.2em}
+.editorial-link span{padding-left:15px}
+.manifesto{background:#E9E4DB;text-align:center;padding:110px 20px}
+.manifesto h2{font:400 clamp(43px,6vw,76px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.025em;color:#242321}
+.manifesto p{font:17px/1.9 "Cormorant Garamond",Georgia,serif;color:#655E55}
+footer{background:#242321;color:#F3F0E9;padding:70px 7vw 28px}
+.footbrand{font:500 42px "Cormorant Garamond",Georgia,serif;letter-spacing:.08em}
+.footnote{font:14px/1.9 "Cormorant Garamond",Georgia,serif;color:#C4BDB2}
+.foothead{font-size:9px;letter-spacing:.23em;color:#D7C8B4}
+.footlinks{color:#D2CBC0;font-size:11px}
+.copyright{border-color:rgba(243,240,233,.2);color:#AFA69A;letter-spacing:.12em}
+.product-detail{background:#F3F0E9}
+.detail-top{background:#F3F0E9;border-color:var(--line)}
+.detail-back{font-size:10px;letter-spacing:.12em;color:#242321}
+.detail-layout{gap:7vw;padding-top:50px;padding-bottom:70px}
+.detail-image{background:#E7E1D7}
+.detail-info h2{font:400 clamp(38px,5vw,58px) "Cormorant Garamond",Georgia,serif;color:#242321}
+.detail-price{font-size:14px;letter-spacing:.08em}
+.detail-description{font:17px/1.8 "Cormorant Garamond",Georgia,serif;color:#77716A}
+.detail-add,.checkout,.checkout-submit{background:#242321;color:#F3F0E9;letter-spacing:.2em;font-size:9px}
+.detail-add:hover,.checkout:hover,.checkout-submit:hover{background:#A48B70}
+.detail-size{background:transparent;border-color:#CFC7BB}
+.detail-size.selected{background:#242321;border-color:#242321}
+.drawer,.modalbox,.order-success-box{background:#F3F0E9;color:#242321}
+.checkout-field input,.checkout-field select,.checkout-field textarea{background:transparent;border-color:#D8D0C3}
+.checkout-summary{background:#E9E4DB}
+.store-message{color:#77716A}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.editorial-campaign{min-height:480px}.editorial-image{min-height:480px}}
+@media(max-width:720px){
+ .announcement{font-size:8px;letter-spacing:.16em;padding:9px 8px}
+ header{height:68px;padding:0 5vw}
+ .brand{font-size:31px}
+ nav{display:none}
+ .hero{min-height:690px;min-height:calc(88svh - 68px)}
+ .hero:before{background:linear-gradient(0deg,rgba(20,18,16,.72) 0%,rgba(20,18,16,.24) 62%,rgba(20,18,16,.05) 100%),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1100&q=85') 55% center/cover}
+ .hero-copy{padding:0 7vw 55px}
+ .hero h1{font-size:clamp(58px,15vw,88px);line-height:.86;margin:20px 0}
+ .hero p{font-size:18px;max-width:320px}
+ .section{padding:66px 5vw}
+ .section-head{display:block}
+ .section-head>.tag{display:block;margin-top:14px}
+ .section h2{font-size:46px}
+ .sub{font-size:16px}
+ .catalog-tools{grid-template-columns:1fr 1fr}
+ .catalog-tools input{grid-column:1/-1}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 11px}
+ .quick{opacity:1;transform:none;left:0;right:0;bottom:0;padding:12px 7px;font-size:8px}
+ .details{display:block;padding:11px 1px}
+ .details h3{font-size:18px;margin-bottom:5px}
+ .price{font-size:10px}
+ .editorial-campaign{grid-template-columns:1fr;min-height:0}
+ .editorial-image{min-height:470px;background-position:center 28%}
+ .editorial-copy{padding:58px 8vw 65px;min-height:330px}
+ .editorial-copy h2{font-size:66px}
+ .manifesto{padding:80px 7vw}
+ .footgrid{grid-template-columns:1fr 1fr;gap:25px}
+ .footgrid>div:first-child{grid-column:1/-1}
+ footer{padding:55px 6vw 25px}
+ .copyright{gap:12px;flex-direction:column;font-size:8px}
+ .detail-layout{grid-template-columns:1fr;gap:22px;padding:22px 5vw 50px}
+ .detail-info{padding-top:0}
+ .detail-info h2{font-size:39px;margin:15px 0 8px}
+}
+@media(max-width:380px){.hero h1{font-size:56px}.catalog-tools{grid-template-columns:1fr}.catalog-tools input{grid-column:auto}.editorial-image{min-height:390px}}
+
+
+/* FINAL PARISIAN LUXURY SYSTEM — shared across storefront pages */
+:root{--ink:#242321;--paper:#f3f0e9;--muted:#777168;--line:#d9d3c8;--soft:#e8e1d6;--champagne:#a48b70}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+.announcement{background:#242321;color:#f3f0e9}
+header{background:#f3f0e9;border-bottom:1px solid #d9d3c8;grid-template-columns:1fr auto 1fr}
+.brand{justify-self:center;color:#242321;font-family:Georgia,serif;font-size:35px;letter-spacing:.025em;font-weight:400}
+.brand small{display:none}
+header>nav{display:none}
+.actions{justify-self:end}
+.menu-btn{display:inline-block;color:#242321;font-size:22px}
+.hero{min-height:0;background:var(--paper);color:var(--ink);display:block;overflow:visible;padding:0 3.5vw 46px}
+.hero:before{display:none}
+.hero-inner{max-width:1100px;margin:auto}
+.hero-eyebrow{text-align:center;padding:30px 10px 22px;font-size:11px;letter-spacing:.12em;font-weight:500}
+.hero-media{width:100%;height:min(108vw,790px);max-height:790px;overflow:hidden;border-radius:7px;background:#ddd}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.hero-copy{position:static;max-width:none;padding:30px 12px 0;text-align:center}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,58px);line-height:1.12;letter-spacing:-.025em;color:#242321;margin:0 0 12px;font-weight:400}
+.hero p{font-family:Arial,sans-serif;color:#666157;font-size:clamp(15px,2vw,19px);line-height:1.6;max-width:none;margin:0 auto}
+.cta{margin-top:24px;padding:15px 28px;background:transparent;color:#242321;border:1px solid #242321;font-size:12px;letter-spacing:.04em}
+.section{background:#fff;padding:70px 5vw}
+.section h2,.manifesto h2{font-family:Georgia,serif;color:#242321}
+.section-head{margin-bottom:30px}
+.sub{font-family:Arial,sans-serif}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.photo{background:#e8e1d6}
+.details h3{font-family:Georgia,serif;color:#242321}
+.quick{background:rgba(243,240,233,.97);color:#242321;border:1px solid #d9d3c8}
+.manifesto{background:#e8e1d6;color:#242321}
+.manifesto p{font-family:Arial,sans-serif}
+footer{background:#242321;color:#f3f0e9}
+.product-detail{background:#f3f0e9}
+.detail-top{background:#f3f0e9;border-color:#d9d3c8}
+.detail-layout{max-width:1500px}
+.detail-image{background:#e8e1d6}
+.detail-info h2,.drawer h2,.modalbox h2,.order-success-box h2,.tracking-box h2{font-family:Georgia,serif;color:#242321}
+.detail-size{background:#f3f0e9;border-color:#d9d3c8;color:#242321}
+.detail-size.selected{background:#242321;color:#f3f0e9;border-color:#242321}
+.detail-color.selected{border-color:#242321}
+.detail-add,.checkout,.checkout-submit,.tracking-close,.order-success-close{background:#242321;color:#f3f0e9}
+.overlay{background:rgba(36,35,33,.48)}
+.drawer,.modalbox,.order-success-box,.tracking-box{background:#f3f0e9;color:#242321}
+.drawer-top{border-color:#d9d3c8}
+.checkout-field input,.checkout-field select,.checkout-field textarea{background:#fff;border-color:#d9d3c8;color:#242321}
+.checkout-summary,.notice,.tracking-result{background:#e8e1d6}
+.tracking-step.done .tracking-step-icon{background:#242321;border-color:#242321}
+.tracking-step.current .tracking-step-icon{border-color:#a48b70;color:#242321}
+.order-success-number{background:#e8e1d6}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ header{height:76px;padding:0 5vw;grid-template-columns:1fr auto 1fr}
+ .brand{font-size:29px}
+ .actions{gap:5px}
+ .hero{padding:0 3.8vw 38px}
+ .hero-eyebrow{padding:27px 4px 20px;font-size:10px;letter-spacing:.09em}
+ .hero-media{height:calc(100vw * 1.16);max-height:none}
+ .hero-copy{padding:26px 8px 0}
+ .hero h1{font-size:clamp(34px,8vw,46px)}
+ .hero p{font-size:16px}
+ .section{padding:52px 4vw}
+ .grid{gap:12px}
+ .detail-layout{padding:18px 4vw}
+}
+@media(max-width:520px){
+ .hero-media{height:calc(100vw * 1.16)}
+ .section{padding:46px 4vw}
+ .modalbox{background:#f3f0e9}
+ .drawer{padding:23px 19px}
+}
+
+/* FINAL REFERENCE MATCH — Parisian editorial storefront */
+:root{--ink:#242321;--paper:#f3f0e9;--muted:#777168;--line:#d9d3c8;--soft:#e8e1d6;--champagne:#a48b70}
+html,body{background:var(--paper);color:var(--ink)}
+.announcement{display:none}
+header{height:78px;padding:0 6.5vw;background:#f3f0e9;border:0;border-bottom:1px solid #d9d3c8;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative}
+.header-tools{grid-column:1;grid-row:1;display:flex;align-items:center;gap:18px;justify-self:start}
+.header-icon{position:relative;display:grid;place-items:center;width:26px;height:32px;border:0;padding:0;background:transparent;color:#242321}
+.header-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bag-count{position:absolute;right:-8px;top:-4px;font-size:9px;min-width:13px;text-align:center}
+.brand{grid-column:2;grid-row:1;justify-self:center;font:400 36px/1 Georgia,serif;letter-spacing:-.045em;color:#242321}
+header>nav{display:none}
+.actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:0}
+.menu-btn{display:block;border:0;background:none;color:#242321;font-size:0;width:27px;height:30px;padding:0;position:relative}
+.menu-btn:before{content:"";position:absolute;left:2px;top:9px;width:21px;height:1.5px;background:#242321;box-shadow:0 7px 0 #242321}
+.lang-toggle,.old-bag{display:none}
+.mobile-nav{top:100%;background:#f3f0e9;border-color:#d9d3c8;padding:26px 6vw}
+.mobile-nav a{color:#242321}
+.hero{background:#f3f0e9;color:#242321;min-height:0;display:block;padding:0 3.8vw 38px}
+.hero:before{display:none}
+.hero-inner{max-width:1100px;margin:0 auto}
+.hero-eyebrow{text-align:center;padding:28px 5px 22px;color:#242321;font:500 11px/1.5 Arial,sans-serif;letter-spacing:.08em}
+.hero-media{height:min(116vw,850px);max-height:850px;border-radius:7px;overflow:hidden;background:#d8d0c3}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.hero-copy{position:static;max-width:none;padding:28px 10px 0;text-align:center}
+.hero h1{font:400 clamp(35px,7vw,58px)/1.12 Georgia,serif;letter-spacing:-.025em;color:#242321;margin:0 0 12px}
+.hero p{font:16px/1.65 Arial,sans-serif;color:#5f5a52;margin:0 auto;max-width:none}
+.cta{display:inline-block;margin-top:24px;padding:15px 27px;border:1px solid #242321;background:transparent;color:#242321;font:500 12px Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+.section{background:#fff;padding:52px 3vw 65px}
+.section-head{display:block;text-align:center;margin:0 0 24px}
+.section-head>div:first-child{display:grid;gap:7px}
+.section-head .eyebrow,.section-head .tag{display:none}
+.section h2{font:400 clamp(30px,5vw,42px)/1.2 Georgia,serif;letter-spacing:-.025em;margin:0;color:#242321}
+.sub{font:15px/1.6 Arial,sans-serif;color:#777168}
+.collection-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 42px}
+.category-tile{display:block;min-width:0;text-align:center;color:#242321}
+.category-tile img{display:block;width:100%;aspect-ratio:1/1.18;object-fit:cover;border-radius:22px;background:#e8e1d6}
+.category-tile span{display:block;font:500 17px/1.3 Arial,sans-serif;margin:13px 0 3px}
+.category-tile small{display:block;font:14px/1.4 Arial,sans-serif;color:#777168}
+.catalog-tools{grid-template-columns:minmax(180px,1fr) 170px 170px;gap:10px;margin:0 0 22px}
+.catalog-tools input,.catalog-tools select{background:#f8f6f1;border:1px solid #ded8ce;color:#242321;padding:13px 12px;font-size:11px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.photo{aspect-ratio:3/4;background:#e8e1d6;border-radius:3px}
+.photo img{object-fit:cover}
+.quick{opacity:1;transform:none;left:0;right:0;bottom:0;padding:12px;background:rgba(243,240,233,.96);color:#242321;font-size:9px;letter-spacing:.08em}
+.details{padding:12px 1px;display:block}
+.details h3{font:400 16px/1.35 Georgia,serif;color:#242321}
+.details .price{display:block;margin-top:7px;color:#242321;font:12px Arial,sans-serif}
+.details .tag{margin-top:5px}
+.editorial-campaign{background:#e8e1d6;padding:20px 3vw 30px;display:grid;grid-template-columns:1fr;gap:18px}
+.editorial-image{min-height:0;aspect-ratio:16/9;border-radius:6px;background-position:center;background-size:cover}
+.editorial-copy{text-align:center;padding:0 12px}
+.editorial-copy h2{font:400 clamp(32px,6vw,46px)/1.15 Georgia,serif;color:#242321;margin:10px 0}
+.editorial-copy p{font:15px/1.6 Arial,sans-serif;color:#6c665d}
+.editorial-link{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #242321;padding-bottom:7px}
+.manifesto{background:#f3f0e9;padding:75px 7vw;text-align:center}
+.manifesto h2{font:400 clamp(34px,6vw,54px)/1.15 Georgia,serif}
+.manifesto p{font:15px/1.9 Arial,sans-serif;color:#686158}
+footer{background:#242321;color:#f3f0e9;padding:55px 6vw 25px}
+.footbrand{font:400 34px Georgia,serif;letter-spacing:-.03em}
+.footnote{color:#c5beb3;font:13px/1.8 Arial,sans-serif}
+.foothead,.footlinks{color:#e4ded4}
+.copyright{border-color:#5d5850;color:#b8b0a4}
+.product-detail{background:#f3f0e9}
+.detail-top{background:#f3f0e9;border-color:#d9d3c8;position:sticky;top:0;z-index:2}
+.detail-back{font:10px Arial,sans-serif;letter-spacing:.1em}
+.detail-top .brand{font-size:27px}
+.detail-layout{padding:28px 5vw;gap:5vw}
+.detail-image{border-radius:4px;background:#e8e1d6}
+.detail-info h2{font:400 clamp(30px,4vw,45px) Georgia,serif}
+.detail-price{font:15px Arial,sans-serif}
+.detail-description{font:14px/1.8 Arial,sans-serif;color:#70695f}
+.detail-add,.checkout,.checkout-submit,.tracking-close,.order-success-close{background:#242321;color:#f3f0e9;letter-spacing:.12em}
+.detail-size{background:#f3f0e9;border-color:#d9d3c8}
+.detail-size.selected{background:#242321;color:#f3f0e9}
+.drawer,.modalbox,.order-success-box,.tracking-box{background:#f3f0e9;color:#242321}
+.drawer-top{border-color:#d9d3c8}
+.checkout-field input,.checkout-field select,.checkout-field textarea{background:#fff;border-color:#d9d3c8}
+.checkout-summary,.notice,.tracking-result{background:#e8e1d6}
+@media(min-width:900px){
+ .hero{padding-left:6vw;padding-right:6vw}
+ .hero-media{height:min(68vw,760px)}
+ .section{padding:65px 6vw}
+ .collection-categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+ .editorial-campaign{grid-template-columns:1.15fr .85fr;align-items:center;padding:45px 6vw;gap:5vw}
+ .editorial-copy{text-align:left;padding:20px}
+}
+@media(max-width:720px){
+ header{height:76px;padding:0 6vw;grid-template-columns:1fr auto 1fr}
+ .brand{font-size:34px}
+ .header-tools{gap:14px}
+ .header-icon svg{width:21px;height:21px}
+ .hero{padding:0 3.8vw 36px}
+ .hero-eyebrow{padding:27px 4px 20px;font-size:10px}
+ .hero-media{height:calc(100vw * 1.16);max-height:none}
+ .hero-copy{padding:27px 7px 0}
+ .hero h1{font-size:clamp(35px,8vw,46px)}
+ .hero p{font-size:16px}
+ .section{padding:48px 4vw 56px}
+ .collection-categories{gap:14px 12px;margin-bottom:38px}
+ .category-tile img{border-radius:21px}
+ .category-tile span{font-size:16px}
+ .category-tile small{font-size:13px}
+ .catalog-tools{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .editorial-campaign{padding:16px 4vw 26px}
+ .detail-layout{grid-template-columns:1fr;padding:18px 4vw;gap:12px}
+ .detail-info{padding-top:8px}
+}
 </style>
 </head>
 <body>
 <div class="announcement" id="announcement">Delivery across Egypt — Cash on Delivery available</div>
 <header>
- <a class="brand" href="#">DeYalo<small>EST. 2026</small></a>
- <nav><a href="#collection" data-en="Collection" data-ar="المجموعة">Collection</a><a href="#story" data-en="About DeYalo" data-ar="عن ديالو">About DeYalo</a><a href="#footer" data-en="Contact" data-ar="تواصل معنا">Contact</a></nav>
- <div class="actions"><button class="menu-btn" id="menuToggle" aria-label="Open menu" onclick="toggleMenu()">☰</button><button class="textbtn" onclick="setLang()">EN / AR</button><button class="textbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div>
- <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <div class="menu-topbar">
-    <a href="#collection" onclick="toggleMenu(false)" class="menu-bag" data-en="BAG (0)" data-ar="الحقيبة (0)">BAG (0)</a>
-    <button class="menu-icon" aria-label="Search" onclick="toggleMenu(false);document.getElementById('productSearch').focus()">⌕</button>
-    <button class="menu-icon" aria-label="Account" onclick="toggleMenu(false)">♙</button>
-    <button class="menu-close" aria-label="Close menu" onclick="toggleMenu(false)">×</button>
-  </div>
-  <div class="menu-categories">
-    <a href="#collection" onclick="toggleMenu(false)" data-en="MEN" data-ar="رجالي">MEN</a>
-    <a href="#collection" onclick="toggleMenu(false)" data-en="NEW IN" data-ar="وصل حديثاً">NEW IN</a>
-    <a href="#collection" onclick="toggleMenu(false)" data-en="COLLECTION" data-ar="المجموعة">COLLECTION</a>
-    <a href="#story" onclick="toggleMenu(false)" data-en="OUR WORLD" data-ar="عالم ديالو">OUR WORLD</a>
-  </div>
-  <div class="menu-featured">
-    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=850&q=85" alt="DeYalo menswear">
-      <span data-en="THE NEW EDIT" data-ar="التشكيلة الجديدة">THE NEW EDIT</span>
-    </a>
-    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
-      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=850&q=85" alt="DeYalo collection">
-      <span data-en="THE COLLECTION" data-ar="المجموعة">THE COLLECTION</span>
-    </a>
-    <a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
-      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=850&q=85" alt="DeYalo essentials">
-      <span data-en="EVERYDAY ESSENTIALS" data-ar="أساسيات يومية">EVERYDAY ESSENTIALS</span>
-    </a>
-  </div>
-  <div class="menu-editorial">
-    <a href="#collection" onclick="toggleMenu(false)"><span>01</span><b data-en="LATEST ARRIVALS" data-ar="أحدث القطع">LATEST ARRIVALS</b><i>↗</i></a>
-    <a href="#collection" onclick="toggleMenu(false)"><span>02</span><b data-en="BESTSELLERS" data-ar="الأكثر طلباً">BESTSELLERS</b><i>↗</i></a>
-    <a href="#story" onclick="toggleMenu(false)"><span>03</span><b data-en="THE DEYALO PHILOSOPHY" data-ar="فلسفة ديالو">THE DEYALO PHILOSOPHY</b><i>↗</i></a>
-    <a href="#footer" onclick="toggleMenu(false)"><span>04</span><b data-en="CONTACT & SUPPORT" data-ar="التواصل والدعم">CONTACT & SUPPORT</b><i>↗</i></a>
-  </div>
-  <div class="menu-social"><a href="https://www.instagram.com/deeyyallo/" target="_blank">INSTAGRAM</a><a href="https://wa.me/201273156654" target="_blank">WHATSAPP</a><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
+<div class="header-tools">
+<button class="header-icon bag-icon" aria-label="Open shopping bag" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="count" class="bag-count">0</span></button>
+<button class="header-icon search-icon" aria-label="Search products" onclick="document.getElementById('productSearch').focus();document.getElementById('collection').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+</div>
+<a class="brand" href="#">DeYalo</a>
+<nav><a data-ar="المجموعة" data-en="Collection" href="#collection">Collection</a><a data-ar="عن ديالو" data-en="About DeYalo" href="#story">About DeYalo</a><a data-ar="تواصل معنا" data-en="Contact" href="#footer">Contact</a></nav>
+<div class="actions"><button aria-label="Open menu" class="menu-btn" id="menuToggle" onclick="toggleMenu()">☰</button><button class="textbtn lang-toggle" onclick="setLang()">EN / AR</button><button class="textbtn old-bag" onclick="openCart()">BAG (<span id="countLegacy">0</span>)</button></div>
+<div aria-hidden="true" class="mobile-nav" id="mobileNav">
+<div class="menu-topbar">
+<a class="menu-bag" data-ar="الحقيبة (0)" data-en="BAG (0)" href="#collection" onclick="toggleMenu(false)">BAG (0)</a>
+<button aria-label="Search" class="menu-icon" onclick="toggleMenu(false);document.getElementById('productSearch').focus()">⌕</button>
+<button aria-label="Account" class="menu-icon" onclick="toggleMenu(false)">♙</button>
+<button aria-label="Close menu" class="menu-close" onclick="toggleMenu(false)">×</button>
+</div>
+<div class="menu-categories">
+<a data-ar="رجالي" data-en="MEN" href="#collection" onclick="toggleMenu(false)">MEN</a>
+<a data-ar="وصل حديثاً" data-en="NEW IN" href="#collection" onclick="toggleMenu(false)">NEW IN</a>
+<a data-ar="المجموعة" data-en="COLLECTION" href="#collection" onclick="toggleMenu(false)">COLLECTION</a>
+<a data-ar="عالم ديالو" data-en="OUR WORLD" href="#story" onclick="toggleMenu(false)">OUR WORLD</a>
+</div>
+<div class="menu-featured">
+<a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+<img alt="DeYalo menswear" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&amp;fit=crop&amp;w=850&amp;q=85"/>
+<span data-ar="التشكيلة الجديدة" data-en="THE NEW EDIT">THE NEW EDIT</span>
+</a>
+<a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+<img alt="DeYalo collection" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=850&amp;q=85"/>
+<span data-ar="المجموعة" data-en="THE COLLECTION">THE COLLECTION</span>
+</a>
+<a class="menu-tile" href="#collection" onclick="toggleMenu(false)">
+<img alt="DeYalo essentials" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&amp;fit=crop&amp;w=850&amp;q=85"/>
+<span data-ar="أساسيات يومية" data-en="EVERYDAY ESSENTIALS">EVERYDAY ESSENTIALS</span>
+</a>
+</div>
+<div class="menu-editorial">
+<a href="#collection" onclick="toggleMenu(false)"><span>01</span><b data-ar="أحدث القطع" data-en="LATEST ARRIVALS">LATEST ARRIVALS</b><i>↗</i></a>
+<a href="#collection" onclick="toggleMenu(false)"><span>02</span><b data-ar="الأكثر طلباً" data-en="BESTSELLERS">BESTSELLERS</b><i>↗</i></a>
+<a href="#story" onclick="toggleMenu(false)"><span>03</span><b data-ar="فلسفة ديالو" data-en="THE DEYALO PHILOSOPHY">THE DEYALO PHILOSOPHY</b><i>↗</i></a>
+<a href="#footer" onclick="toggleMenu(false)"><span>04</span><b data-ar="التواصل والدعم" data-en="CONTACT &amp; SUPPORT">CONTACT &amp; SUPPORT</b><i>↗</i></a>
+</div>
+<div class="menu-social"><a href="https://www.instagram.com/deeyyallo/" target="_blank">INSTAGRAM</a><a href="https://wa.me/201273156654" target="_blank">WHATSAPP</a><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
 </div>
 </header>
 <main>
-<div id="siteSlot-hero"></div><section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroEyebrow">DeYalo — Collection 01</div><h1 id="heroTitle">The art of<br>less.</h1><p id="heroText">Considered essentials. Refined silhouettes. A quieter expression of confidence.</p><a class="cta" href="#collection" id="heroButton">Discover the collection</a></div></section>
+<div id="siteSlot-hero"></div><section class="hero">
+<div class="hero-inner">
+<div class="hero-eyebrow" id="heroEyebrow">NEW COLLECTION · DISCOVER THE COLLECTION</div>
+<div class="hero-media"><img alt="DeYalo Parisian menswear editorial campaign" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/></div>
+<div class="hero-copy">
+<h1 id="heroTitle">A Quiet Kind<br/>of Luxury.</h1>
+<p id="heroText">Elegance is found in every detail.</p>
+<a class="cta" href="#collection" id="heroButton">Explore collection</a>
+</div>
+</div>
+</section>
 <div id="siteSlot-after-hero"></div><section class="section" id="collection">
- <div class="section-head"><div><div class="eyebrow" id="collectionEyebrow">Selected pieces</div><h2 id="collectionTitle">The Collection</h2><div class="sub" id="collectionSub">A study in form, fabric and everyday elegance.</div></div><div class="tag">Collection 01 / 2026</div></div>
- <div class="catalog-tools"><input id="productSearch" type="search" placeholder="Search products..." aria-label="Search products"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select><select id="sortProducts" aria-label="Sort products"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
- <div class="grid" id="products"><p class="store-message">Loading collection...</p></div><div class="store-message" id="storeMessage"></div>
+<div class="section-head"><div><div class="eyebrow" id="collectionEyebrow">Selected pieces</div><h2 id="collectionTitle">The Collection</h2><div class="sub" id="collectionSub">A considered wardrobe. Defined by detail.</div></div><div class="tag">Collection 01 / 2026</div></div>
+<div class="collection-categories" aria-label="Shop by collection">
+<a class="category-tile" href="#products"><img loading="lazy" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85" alt="Essential knitwear"><span>Essential Knitwear</span><small>Refined everyday pieces</small></a>
+<a class="category-tile" href="#products"><img loading="lazy" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85" alt="Modern tailoring"><span>Modern Tailoring</span><small>A timeless silhouette</small></a>
+<a class="category-tile" href="#products"><img loading="lazy" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="The essentials"><span>The Essentials</span><small>Less, but better</small></a>
+<a class="category-tile" href="#products"><img loading="lazy" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Outerwear"><span>Outerwear</span><small>Designed for distinction</small></a>
+</div>
+<div class="catalog-tools"><input aria-label="Search products" id="productSearch" placeholder="Search products..." type="search"/><select aria-label="Filter by category" id="categoryFilter"><option value="">All categories</option></select><select aria-label="Sort products" id="sortProducts"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+<div class="grid" id="products"><p class="store-message">Loading collection...</p></div><div class="store-message" id="storeMessage"></div>
 </section>
-<div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">An Egyptian-Turkish fashion brand.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is an Egyptian-Turkish fashion brand bringing together creative vision and refined craftsmanship. We design premium clothing defined by clean aesthetics, understated elegance, and meticulous attention to detail.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px">Quietly Refined. Naturally Distinct.</p></section>
+<section aria-label="DeYalo editorial campaign" class="editorial-campaign">
+<div aria-label="DeYalo men's fashion editorial campaign" class="editorial-image" role="img"></div>
+<div class="editorial-copy"><div class="eyebrow">THE DEYALO POINT OF VIEW</div><h2>Less, but<br/>considered.</h2><p>Modern essentials. A lasting point of view.</p><a class="editorial-link" href="#collection">DISCOVER DEYALO <span>↗</span></a></div>
+</section>
+<div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">A New Perspective on Menswear.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is a contemporary Egyptian menswear label shaped by a Parisian point of view. We create considered pieces through refined silhouettes, thoughtful details and an enduring sense of understated elegance.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px">Quietly Refined. Naturally Distinct.</p></section>
 <div id="siteSlot-before-footer"></div></main>
-<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">An Egyptian-Turkish fashion brand creating premium clothing through clean aesthetics, understated elegance and refined craftsmanship.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a></div></div></div>
-
-<section class="store-experience" id="customer-experiences" aria-live="polite">
- <div class="store-experience-head">
-  <div>
-   <div class="eyebrow">THE DEYALO EXPERIENCE</div>
-   <h3>Customer Experiences</h3>
-   <p>Real impressions from the people who choose DeYalo.</p>
-  </div>
-  <div class="store-rating-summary">
-   <strong id="storeReviewAverage">—</strong>
-   <span class="store-rating-stars" id="storeReviewAverageStars">☆☆☆☆☆</span>
-   <small id="storeReviewCount">No reviews yet</small>
-  </div>
- </div>
- <div class="store-review-list" id="storeReviewList">
-  <p class="store-review-empty">Be the first to share your DeYalo experience.</p>
- </div>
- <div class="store-review-form-wrap">
-  <div class="eyebrow">YOUR EXPERIENCE MATTERS</div>
-  <h4>Share your experience</h4>
-  <p>Tell us about your overall experience — from product quality and packaging to delivery and customer care.</p>
-  <form id="storeReviewForm" class="store-review-form">
-   <div class="store-review-fields">
-    <input id="storeReviewerName" name="reviewer_name" type="text" minlength="2" maxlength="60" autocomplete="name" required placeholder="Your name" aria-label="Your name">
-    <input id="storeReviewerEmail" name="reviewer_email" type="email" maxlength="254" autocomplete="email" required placeholder="Email address" aria-label="Email address">
-   </div>
-   <label for="storeReviewRating">YOUR OVERALL RATING</label>
-   <select id="storeReviewRating" name="rating" required>
-    <option value="">Choose a rating</option>
-    <option value="5">★★★★★ — Excellent</option>
-    <option value="4">★★★★ — Very good</option>
-    <option value="3">★★★ — Good</option>
-    <option value="2">★★ — Fair</option>
-    <option value="1">★ — Poor</option>
-   </select>
-   <textarea id="storeReviewText" name="review_text" minlength="10" maxlength="1500" rows="4" required placeholder="Tell us about your experience with DeYalo as a whole (10–1500 characters)"></textarea>
-   <button id="submitStoreReviewBtn" type="submit">SUBMIT YOUR REVIEW</button>
-   <p id="storeReviewFormMessage" role="status" aria-live="polite"></p>
-  </form>
- </div>
+<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">Contemporary menswear, shaped by considered design, refined details and understated elegance.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a></div></div></div>
+<section aria-live="polite" class="store-experience" id="customer-experiences">
+<div class="store-experience-head">
+<div>
+<div class="eyebrow">THE DEYALO EXPERIENCE</div>
+<h3>Customer Experiences</h3>
+<p>Real impressions from the people who choose DeYalo.</p>
+</div>
+<div class="store-rating-summary">
+<strong id="storeReviewAverage">—</strong>
+<span class="store-rating-stars" id="storeReviewAverageStars">☆☆☆☆☆</span>
+<small id="storeReviewCount">No reviews yet</small>
+</div>
+</div>
+<div class="store-review-list" id="storeReviewList">
+<p class="store-review-empty">Be the first to share your DeYalo experience.</p>
+</div>
+<div class="store-review-form-wrap">
+<div class="eyebrow">YOUR EXPERIENCE MATTERS</div>
+<h4>Share your experience</h4>
+<p>Tell us about your overall experience — from product quality and packaging to delivery and customer care.</p>
+<form class="store-review-form" id="storeReviewForm">
+<div class="store-review-fields">
+<input aria-label="Your name" autocomplete="name" id="storeReviewerName" maxlength="60" minlength="2" name="reviewer_name" placeholder="Your name" required="" type="text"/>
+<input aria-label="Email address" autocomplete="email" id="storeReviewerEmail" maxlength="254" name="reviewer_email" placeholder="Email address" required="" type="email"/>
+</div>
+<label for="storeReviewRating">YOUR OVERALL RATING</label>
+<select id="storeReviewRating" name="rating" required="">
+<option value="">Choose a rating</option>
+<option value="5">★★★★★ — Excellent</option>
+<option value="4">★★★★ — Very good</option>
+<option value="3">★★★ — Good</option>
+<option value="2">★★ — Fair</option>
+<option value="1">★ — Poor</option>
+</select>
+<textarea id="storeReviewText" maxlength="1500" minlength="10" name="review_text" placeholder="Tell us about your experience with DeYalo as a whole (10–1500 characters)" required="" rows="4"></textarea>
+<button id="submitStoreReviewBtn" type="submit">SUBMIT YOUR REVIEW</button>
+<p aria-live="polite" id="storeReviewFormMessage" role="status"></p>
+</form>
+</div>
 </section>
-
 <div class="copyright"><span>© 2026 DEYALO. ALL RIGHTS RESERVED.</span><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div></footer>
-<div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img class="detail-image" id="detailImage" src="" alt="Product"><div class="detail-gallery" id="detailGallery"></div><div class="detail-videos" id="detailVideos"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" id="detailAdd" disabled>ADD TO BAG</button></div></div></div>
+<div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img alt="Product" class="detail-image" id="detailImage" src=""/><div class="detail-gallery" id="detailGallery"></div><div class="detail-videos" id="detailVideos"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><div class="variant-note" id="variantAvailability"></div><button class="detail-add" disabled="" id="detailAdd">ADD TO BAG</button></div></div></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
-<div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-box"><div class="order-success-mark" aria-hidden="true">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><div class="order-tracking-link" id="successTrackingActions" hidden><a id="successTrackingLink" href="#">TRACK YOUR ORDER</a><a id="successWhatsAppLink" class="whatsapp-track" href="#" target="_blank" rel="noopener noreferrer">SHARE TRACKING ON WHATSAPP</a><button type="button" onclick="copyTrackingLink()">COPY PRIVATE TRACKING LINK</button></div><button class="order-success-close" type="button" onclick="closeOrderSuccess()">CONTINUE SHOPPING</button></div></div>
-<div class="modal" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingTitle"><div class="tracking-box"><div class="eyebrow">DEYALO — ORDER TRACKING</div><h2 id="trackingTitle">Order status</h2><div class="tracking-result" id="trackingResult" role="status" aria-live="polite">Loading your order…</div><button class="tracking-close" type="button" onclick="closeTrackingModal()">CLOSE</button></div></div>
-<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input id="customerPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div><div class="checkout-field"><label>EMAIL ADDRESS / البريد الإلكتروني</label><input id="customerEmail" name="customer_email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>STREET, BUILDING & APARTMENT / العنوان بالتفصيل</label><textarea id="streetAddress" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input type="radio" checked disabled><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input type="radio" disabled><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
+<div aria-labelledby="orderSuccessTitle" aria-modal="true" class="modal" id="orderSuccessModal" role="dialog"><div class="order-success-box"><div aria-hidden="true" class="order-success-mark">✓</div><div class="eyebrow">DEYALO — ORDER RECEIVED</div><h2 id="orderSuccessTitle">Thank you for your order.</h2><p>تم استلام طلبك بنجاح. فريق DeYalo هيتواصل معاك لتأكيد الطلب.</p><div class="order-success-number" id="successOrderNumber"></div><div class="order-success-total" id="successOrderTotal"></div><div class="order-tracking-link" hidden="" id="successTrackingActions"><a href="#" id="successTrackingLink">TRACK YOUR ORDER</a><a class="whatsapp-track" href="#" id="successWhatsAppLink" rel="noopener noreferrer" target="_blank">SHARE TRACKING ON WHATSAPP</a><button onclick="copyTrackingLink()" type="button">COPY PRIVATE TRACKING LINK</button></div><button class="order-success-close" onclick="closeOrderSuccess()" type="button">CONTINUE SHOPPING</button></div></div>
+<div aria-labelledby="trackingTitle" aria-modal="true" class="modal" id="trackingModal" role="dialog"><div class="tracking-box"><div class="eyebrow">DEYALO — ORDER TRACKING</div><h2 id="trackingTitle">Order status</h2><div aria-live="polite" class="tracking-result" id="trackingResult" role="status">Loading your order…</div><button class="tracking-close" onclick="closeTrackingModal()" type="button">CLOSE</button></div></div>
+<div class="modal" id="checkoutModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">DEYALO — ORDER DETAILS</div><h2 id="checkoutTitle">Complete your order</h2></div><button class="close" onclick="closeCheckout()">×</button></div><p>Enter your delivery details. We will contact you to confirm the order.</p><form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)"><div class="checkout-grid"><div class="checkout-field"><label>FULL NAME / الاسم بالكامل</label><input autocomplete="name" id="customerName" maxlength="100" placeholder="Your full name" required=""/></div><div class="checkout-field"><label>MOBILE NUMBER / رقم الموبايل</label><input autocomplete="tel" id="customerPhone" inputmode="tel" placeholder="01xxxxxxxxx" required="" type="tel"/></div></div><div class="checkout-field"><label>EMAIL ADDRESS / البريد الإلكتروني</label><input autocomplete="email" id="customerEmail" maxlength="254" name="customer_email" placeholder="you@example.com" required="" type="email"/></div><div class="checkout-field"><label>ALTERNATIVE NUMBER / رقم بديل (اختياري)</label><input id="customerPhoneAlt" inputmode="tel" placeholder="01xxxxxxxxx" type="tel"/></div><div class="checkout-field"><label>GOVERNORATE / المحافظة</label><select id="governorate" required=""><option value="">Choose governorate</option></select></div><div class="checkout-field"><label>STREET, BUILDING &amp; APARTMENT / العنوان بالتفصيل</label><textarea autocomplete="street-address" id="streetAddress" placeholder="Street, building, floor, apartment" required=""></textarea></div><div class="checkout-field"><label>DELIVERY NOTES / علامة مميزة (اختياري)</label><input id="deliveryNotes" placeholder="Nearby landmark"/></div><div class="checkout-field"><label>PAYMENT METHOD / طريقة الدفع</label><div class="payment-choice"><input checked="" disabled="" type="radio"/><span>Cash on Delivery — الدفع عند الاستلام <strong>متاح الآن</strong></span></div><div class="payment-choice" style="opacity:.65"><input disabled="" type="radio"/><span>Visa / Card — الدفع بالفيزا <strong>قريبًا</strong></span></div></div><div class="checkout-summary" id="checkoutSummary"></div><div class="checkout-error" id="checkoutError" role="alert"></div><button class="checkout-submit" id="checkoutSubmit" type="submit">CONFIRM ORDER</button><div class="notice">Cash is collected on delivery. No card details are requested.</div></form></div></div>
 <script>
 const STORE_URL='https://dpihntvjvefzxdzvtjmc.supabase.co';
 const STORE_KEY='sb_publishable_G4XsdoGxZ-r3s8vWwGE0lQ_3zySHFQa';
@@ -755,7 +1071,7 @@ function restoreSavedCart(){
  renderCart();
 }
 function addToBag(id,color,size){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const stock=availableFor(id,color,size),old=bag.find(x=>cartKey(x)===String(id)+'||'+color+'||'+size);if((old?old.qty:0)+1>stock){alert('Requested quantity is not available');return;}if(old)old.qty++;else bag.push({...p,color,size,qty:1});renderCart();openCart();}
-function renderCart(){saveCart();$('count').textContent=bag.reduce((s,x)=>s+x.qty,0);$('cartitems').innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${escapeHTML(x.image_url||'')}" alt=""><div><h4>${escapeHTML(currentLang==='ar'?(x.name_ar||x.name_en):x.name_en)}</h4><p>${escapeHTML(x.color)} / ${escapeHTML(x.size)}</p><p>${money(x.price)}</p><div class="qty"><button onclick="changeQty('${escapeHTML(cartKey(x))}',-1)">−</button>${x.qty}<button onclick="changeQty('${escapeHTML(cartKey(x))}',1)">+</button></div></div></div>`).join(''):`<div class="empty">${currentLang==='ar'?arLabels.empty:'Your bag is waiting for something considered.'}</div>`;const subtotal=bag.reduce((s,x)=>s+Number(x.price)*x.qty,0);$('cartbottom').innerHTML=bag.length?`<div class="total"><span>${currentLang==='ar'?arLabels.total:'Subtotal'}</span><strong>${money(subtotal)}</strong></div><button class="checkout" onclick="openCheckout()">${currentLang==='ar'?arLabels.checkout:'Proceed to checkout'}</button>`:'';}
+function renderCart(){saveCart();$('count').textContent=bag.reduce((s,x)=>s+x.qty,0);if($('countLegacy'))$('countLegacy').textContent=$('count').textContent;$('cartitems').innerHTML=bag.length?bag.map(x=>`<div class="cartline"><img src="${escapeHTML(x.image_url||'')}" alt=""><div><h4>${escapeHTML(currentLang==='ar'?(x.name_ar||x.name_en):x.name_en)}</h4><p>${escapeHTML(x.color)} / ${escapeHTML(x.size)}</p><p>${money(x.price)}</p><div class="qty"><button onclick="changeQty('${escapeHTML(cartKey(x))}',-1)">−</button>${x.qty}<button onclick="changeQty('${escapeHTML(cartKey(x))}',1)">+</button></div></div></div>`).join(''):`<div class="empty">${currentLang==='ar'?arLabels.empty:'Your bag is waiting for something considered.'}</div>`;const subtotal=bag.reduce((s,x)=>s+Number(x.price)*x.qty,0);$('cartbottom').innerHTML=bag.length?`<div class="total"><span>${currentLang==='ar'?arLabels.total:'Subtotal'}</span><strong>${money(subtotal)}</strong></div><button class="checkout" onclick="openCheckout()">${currentLang==='ar'?arLabels.checkout:'Proceed to checkout'}</button>`:'';}
 function changeQty(key,amount){const x=bag.find(p=>cartKey(p)===key);if(!x)return;const n=x.qty+amount;if(n>availableFor(x.id,x.color,x.size)){alert('Not enough stock available');return;}x.qty=n;if(n<=0)bag=bag.filter(p=>cartKey(p)!==key);renderCart();}
 function openCart(){$('cart').classList.add('open')}function closeCart(){$('cart').classList.remove('open')}
 function selectedShipping(){
@@ -923,7 +1239,7 @@ async function submitOrder(event){
   button.textContent=currentLang==='ar'?'تأكيد الطلب':'CONFIRM ORDER';
  }
 }
-function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A study in form, fabric and everyday elegance.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
+function setLang(){currentLang=currentLang==='en'?'ar':'en';const ar=currentLang==='ar';document.documentElement.lang=ar?'ar':'en';document.body.dir=ar?'rtl':'ltr';$('announcement').textContent=ar?arLabels.announcement:'Delivery across Egypt — Cash on Delivery available';$('heroEyebrow').textContent=ar?arLabels.heroEyebrow:'DeYalo — Collection 01';$('heroTitle').innerHTML=ar?arLabels.heroTitle:'The art of<br>less.';$('heroText').textContent=ar?arLabels.heroText:'Considered essentials. Refined silhouettes. A quieter expression of confidence.';$('heroButton').textContent=ar?arLabels.heroButton:'Discover the collection';$('collectionEyebrow').textContent=ar?arLabels.collectionEyebrow:'Selected pieces';$('collectionTitle').textContent=ar?arLabels.collectionTitle:'The Collection';$('collectionSub').textContent=ar?arLabels.collectionSub:'A considered wardrobe. Defined by detail.';$('storyEyebrow').textContent=ar?arLabels.storyEyebrow:'Our philosophy';$('storyTitle').textContent=ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.';$('storyText').textContent=ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);document.querySelector('.actions .textbtn').textContent=ar?'AR / EN':'EN / AR';$('productSearch').placeholder=ar?'ابحث عن منتج...':'Search products...';$('drawerTitle');renderCategories();renderProducts();renderCart();if($('checkoutModal').classList.contains('open'))renderCheckoutSummary();loadManagedSiteContent();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);closeOrderSuccess();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
 
 // Store-wide customer experience reviews (separate from product-specific reviews).
@@ -1134,85 +1450,80 @@ storeDB.auth.onAuthStateChange((_event,_session)=>{
 
 loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();bindStoreReviewForm();loadStoreReviews();
 </script>
-<div class="account-modal" id="accountModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
- <div class="account-backdrop" onclick="closeAccountModal()"></div>
- <section class="account-panel">
-  <div class="account-panel-head">
-   <a class="account-brand-word" href="#" onclick="closeAccountModal();return false" aria-label="DeYalo home">DeYalo</a>
-   <button type="button" class="account-close" onclick="closeAccountModal()" aria-label="Close">×</button>
-  </div>
-  <div class="account-content">
-   <div id="accountSignedOut">
-    <h2 id="accountModalTitle">Sign in</h2>
-    <p class="account-promise" id="accountPromise">SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE</p>
-    <p class="account-intro" id="accountJoinCopy">Not a member? <button class="account-join-link" type="button" onclick="showAccountForm('register')">Join Today.</button></p>
-    <div class="account-tabs">
-     <button type="button" class="active" id="accountSignInTab" onclick="showAccountForm('signin')">SIGN IN</button>
-     <button type="button" id="accountRegisterTab" onclick="showAccountForm('register')">REGISTER</button>
-    </div>
-    <form id="accountSignInForm" class="account-form">
-     <label class="sr-only" for="accountSignInEmail">Email address</label>
-     <input id="accountSignInEmail" type="email" autocomplete="email" placeholder="* EMAIL" required>
-     <div id="accountSignInCodeWrap" hidden>
-      <label class="sr-only" for="accountSignInCode">6-digit email code</label>
-      <input id="accountSignInCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="* 6-DIGIT CODE">
-     </div>
-     <div class="account-remember-row"><span>Secure sign in with your email</span><span>* Required</span></div>
-     <button class="account-submit" type="submit" id="accountSignInSubmit">SEND SIGN-IN CODE</button>
-     <button class="account-text-action" type="button" onclick="resendDeYaloCode('signin')">RESEND CODE</button>
-    </form>
-    <form id="accountRegisterForm" class="account-form" hidden>
-     <label class="sr-only" for="accountFullName">Full name</label>
-     <input id="accountFullName" type="text" autocomplete="name" placeholder="* FULL NAME" required minlength="2" maxlength="80">
-     <label class="sr-only" for="accountRegisterEmail">Email address</label>
-     <input id="accountRegisterEmail" type="email" autocomplete="email" placeholder="* EMAIL ADDRESS" required>
-     <label class="sr-only" for="accountRegisterPhone">Mobile phone</label>
-     <input id="accountRegisterPhone" type="tel" autocomplete="tel" placeholder="* MOBILE PHONE" required minlength="7" maxlength="25">
-     <div id="accountRegisterCodeWrap" hidden>
-      <label class="sr-only" for="accountRegisterCode">6-digit email code</label>
-      <input id="accountRegisterCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="* 6-DIGIT CODE">
-     </div>
-     <div class="account-remember-row"><span>We’ll verify your email with a one-time code</span><span>* Required</span></div>
-     <button class="account-submit" type="submit" id="accountRegisterSubmit">CREATE ACCOUNT</button>
-    </form>
-
-    <button type="button" class="google-auth-btn" onclick="signInWithGoogle()">
-     <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/>
-      <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/>
-      <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/>
-      <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/>
-     </svg>
-     <span>CONTINUE WITH GOOGLE</span>
-    </button>
-
-    <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
-   </div>
-   <div id="accountSignedIn" hidden>
-    <h2 id="accountWelcomeTitle">Welcome back.</h2>
-    <p class="account-intro" id="accountUserEmail"></p>
-    <div class="account-member-links">
-     <button type="button" onclick="showAccountProfile()">ACCOUNT DETAILS <span>→</span></button>
-     <button type="button" onclick="showAccountOrders()">YOUR ORDERS <span>→</span></button>
-    </div>
-    <div id="accountProfileView" class="account-profile-view" hidden></div>
-    <div id="accountOrdersView" class="account-profile-view" hidden>
-     <p>Your DeYalo orders will appear here when your orders are linked to your customer account.</p>
-    </div>
-    <button class="account-submit" type="button" onclick="continueAsAccountCheckout()">CONTINUE TO CHECKOUT</button>
-    <button class="account-text-action" type="button" onclick="signOutDeYalo()">SIGN OUT</button>
-    <p class="account-status" id="accountStatusSignedIn" role="status" aria-live="polite"></p>
-   </div>
-   <div class="guest-checkout-block">
-    <div class="guest-divider"></div>
-    <h3>Guest Checkout</h3>
-    <button class="account-submit guest-submit" type="button" onclick="continueAsGuest()">CONTINUE AS GUEST</button>
-   </div>
-  </div>
- </section>
+<div aria-hidden="true" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal" id="accountModal" role="dialog">
+<div class="account-backdrop" onclick="closeAccountModal()"></div>
+<section class="account-panel">
+<div class="account-panel-head">
+<a aria-label="DeYalo home" class="account-brand-word" href="#" onclick="closeAccountModal();return false">DeYalo</a>
+<button aria-label="Close" class="account-close" onclick="closeAccountModal()" type="button">×</button>
 </div>
-
-
-
+<div class="account-content">
+<div id="accountSignedOut">
+<h2 id="accountModalTitle">Sign in</h2>
+<p class="account-promise" id="accountPromise">SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE</p>
+<p class="account-intro" id="accountJoinCopy">Not a member? <button class="account-join-link" onclick="showAccountForm('register')" type="button">Join Today.</button></p>
+<div class="account-tabs">
+<button class="active" id="accountSignInTab" onclick="showAccountForm('signin')" type="button">SIGN IN</button>
+<button id="accountRegisterTab" onclick="showAccountForm('register')" type="button">REGISTER</button>
+</div>
+<form class="account-form" id="accountSignInForm">
+<label class="sr-only" for="accountSignInEmail">Email address</label>
+<input autocomplete="email" id="accountSignInEmail" placeholder="* EMAIL" required="" type="email"/>
+<div hidden="" id="accountSignInCodeWrap">
+<label class="sr-only" for="accountSignInCode">6-digit email code</label>
+<input autocomplete="one-time-code" id="accountSignInCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="* 6-DIGIT CODE" type="text"/>
+</div>
+<div class="account-remember-row"><span>Secure sign in with your email</span><span>* Required</span></div>
+<button class="account-submit" id="accountSignInSubmit" type="submit">SEND SIGN-IN CODE</button>
+<button class="account-text-action" onclick="resendDeYaloCode('signin')" type="button">RESEND CODE</button>
+</form>
+<form class="account-form" hidden="" id="accountRegisterForm">
+<label class="sr-only" for="accountFullName">Full name</label>
+<input autocomplete="name" id="accountFullName" maxlength="80" minlength="2" placeholder="* FULL NAME" required="" type="text"/>
+<label class="sr-only" for="accountRegisterEmail">Email address</label>
+<input autocomplete="email" id="accountRegisterEmail" placeholder="* EMAIL ADDRESS" required="" type="email"/>
+<label class="sr-only" for="accountRegisterPhone">Mobile phone</label>
+<input autocomplete="tel" id="accountRegisterPhone" maxlength="25" minlength="7" placeholder="* MOBILE PHONE" required="" type="tel"/>
+<div hidden="" id="accountRegisterCodeWrap">
+<label class="sr-only" for="accountRegisterCode">6-digit email code</label>
+<input autocomplete="one-time-code" id="accountRegisterCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="* 6-DIGIT CODE" type="text"/>
+</div>
+<div class="account-remember-row"><span>We’ll verify your email with a one-time code</span><span>* Required</span></div>
+<button class="account-submit" id="accountRegisterSubmit" type="submit">CREATE ACCOUNT</button>
+</form>
+<button class="google-auth-btn" onclick="signInWithGoogle()" type="button">
+<svg aria-hidden="true" viewbox="0 0 48 48">
+<path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z" fill="#4285F4"></path>
+<path d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z" fill="#34A853"></path>
+<path d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z" fill="#FBBC05"></path>
+<path d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z" fill="#EA4335"></path>
+</svg>
+<span>CONTINUE WITH GOOGLE</span>
+</button>
+<p aria-live="polite" class="account-status" id="accountStatus" role="status"></p>
+</div>
+<div hidden="" id="accountSignedIn">
+<h2 id="accountWelcomeTitle">Welcome back.</h2>
+<p class="account-intro" id="accountUserEmail"></p>
+<div class="account-member-links">
+<button onclick="showAccountProfile()" type="button">ACCOUNT DETAILS <span>→</span></button>
+<button onclick="showAccountOrders()" type="button">YOUR ORDERS <span>→</span></button>
+</div>
+<div class="account-profile-view" hidden="" id="accountProfileView"></div>
+<div class="account-profile-view" hidden="" id="accountOrdersView">
+<p>Your DeYalo orders will appear here when your orders are linked to your customer account.</p>
+</div>
+<button class="account-submit" onclick="continueAsAccountCheckout()" type="button">CONTINUE TO CHECKOUT</button>
+<button class="account-text-action" onclick="signOutDeYalo()" type="button">SIGN OUT</button>
+<p aria-live="polite" class="account-status" id="accountStatusSignedIn" role="status"></p>
+</div>
+<div class="guest-checkout-block">
+<div class="guest-divider"></div>
+<h3>Guest Checkout</h3>
+<button class="account-submit guest-submit" onclick="continueAsGuest()" type="button">CONTINUE AS GUEST</button>
+</div>
+</div>
+</section>
+</div>
 </body>
 </html>
