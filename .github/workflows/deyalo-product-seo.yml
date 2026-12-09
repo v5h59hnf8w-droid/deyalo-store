@@ -1,3 +1,4 @@
+
 name: DeYalo Product SEO Sync
 
 on:
@@ -10,6 +11,7 @@ on:
     paths:
       - ".github/workflows/deyalo-product-seo.yml"
       - "index.html"
+      - "admin.html"
 
 permissions:
   actions: read
