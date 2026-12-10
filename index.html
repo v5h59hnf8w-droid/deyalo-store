@@ -863,6 +863,28 @@ body.menu-open{overflow:hidden!important;touch-action:none}
 .size-guide-table-wrap{overflow-x:auto;border:1px solid #eee}.size-guide-table{width:100%;border-collapse:collapse;min-width:480px}.size-guide-table th,.size-guide-table td{padding:11px 12px;border-bottom:1px solid #eee;text-align:left;font-size:11px;white-space:nowrap}.size-guide-table th{background:#f7f6f3;font-weight:500;color:#555}.size-guide-table tr:last-child td{border-bottom:0}
 .size-guide-empty{padding:20px;background:#f7f6f3;color:#777;font-size:12px;line-height:1.8}.size-guide-foot{font-size:10px;color:#888;line-height:1.8;margin-top:15px}
 @media(max-width:520px){.size-guide-box{padding:19px 14px}.size-guide-head h2{font-size:27px}.size-guide-table th,.size-guide-table td{padding:9px;font-size:10px}}
+
+/* Premium account refinements */
+.account-form[hidden]{display:none!important}
+.account-panel{border:1px solid rgba(164,139,112,.28);box-shadow:0 24px 80px rgba(25,22,18,.24)}
+.account-panel-head{border-bottom-color:#e4ded4}
+.account-brand-word{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;letter-spacing:.08em;font-weight:500}
+.account-panel h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,5vw,48px);letter-spacing:-.02em}
+.account-promise{font-size:8px;letter-spacing:.2em;color:#8b755d}
+.account-form input{border-color:#d9d2c8;background:#fcfbf9;transition:border-color .2s,box-shadow .2s}
+.account-form input:focus{border-color:#9a8062;box-shadow:0 0 0 1px #9a8062}
+.account-submit{background:#242321!important;border-color:#242321!important;letter-spacing:.19em;min-height:49px}
+.account-submit:hover{background:#51483e!important}
+.account-inline-link,.account-join-link{border:0;background:none;color:#80694f;text-decoration:underline;text-underline-offset:3px;padding:0;font:inherit;cursor:pointer}
+.account-remember-row{font-size:10px}
+.account-text-action{color:#80694f;letter-spacing:.13em}
+.legacy-email-signin{text-align:center}
+.legacy-email-signin>button{margin:3px auto 0}
+#legacyCodeWrap{display:grid;gap:9px;margin-top:8px}
+#legacyCodeWrap input{width:100%;height:44px;border:1px solid #d2c9bc;padding:0 12px}
+.google-auth-btn{border-color:#d9d2c8;letter-spacing:.14em}
+.guest-checkout-block h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px}
+@media(max-width:600px){.account-brand-word{font-size:27px}.account-panel h2{font-size:38px}}
 </style>
 </head>
 <body>
@@ -1444,156 +1466,180 @@ function bindStoreReviewForm(){
  });
 }
 
-// DeYalo customer accounts — Supabase Auth
+// DeYalo Premium Customer Accounts — Supabase Auth
 let deyaloAccountView='signin';
+const deyaloOtpState={signin:false};
+function accountEl(id){return document.getElementById(id);}
 function openAccountModal(){
- const modal=document.getElementById('accountModal');
- if(!modal)return;
+ const modal=accountEl('accountModal');if(!modal)return;
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
- refreshDeYaloAccount();
+ document.body.style.overflow='hidden';refreshDeYaloAccount();
 }
 function closeAccountModal(cancelCheckout=true){
- const modal=document.getElementById('accountModal');
- if(!modal)return;
+ const modal=accountEl('accountModal');if(!modal)return;
  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
  document.body.style.overflow='';
  if(cancelCheckout)checkoutGatePending=false;
 }
+function accountMessage(message,isError=false){
+ const el=accountEl('accountStatus');
+ if(el){el.textContent=message;el.style.color=isError?'#9b2c2c':'#5b503f';}
+}
 function showAccountForm(view){
  deyaloAccountView=view;
- const signIn=document.getElementById('accountSignInForm');
- const register=document.getElementById('accountRegisterForm');
- signIn.hidden=view!=='signin';register.hidden=view!=='register';
- document.getElementById('accountSignInTab').classList.toggle('active',view==='signin');
- document.getElementById('accountRegisterTab').classList.toggle('active',view==='register');
- const title=document.getElementById('accountModalTitle');
- const promise=document.getElementById('accountPromise');
- const joinCopy=document.getElementById('accountJoinCopy');
- if(title)title.textContent=view==='register'?'Join DeYalo':'Sign in';
- if(promise)promise.textContent=view==='register'?'CREATE YOUR DEYALO CUSTOMER ACCOUNT':'SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE';
- if(joinCopy)joinCopy.innerHTML=view==='register'?'Already a member? <button class="account-join-link" type="button" onclick="showAccountForm(\'signin\')">Sign in.</button>':'Not a member? <button class="account-join-link" type="button" onclick="showAccountForm(\'register\')">Join Today.</button>';
- document.getElementById('accountStatus').textContent='';
-}
-function accountMessage(message,isError=false){
- const el=document.getElementById('accountStatus');
- if(el){el.textContent=message;el.style.color=isError?'#9b2c2c':'#041E3A';}
+ const ids=['accountSignInForm','accountRegisterForm','accountRecoveryForm','accountResetForm'];
+ ids.forEach(id=>{const el=accountEl(id);if(el)el.hidden=true;});
+ const target=accountEl(({signin:'accountSignInForm',register:'accountRegisterForm',recovery:'accountRecoveryForm',reset:'accountResetForm'})[view]||'accountSignInForm');
+ if(target)target.hidden=false;
+ const title=accountEl('accountModalTitle'),promise=accountEl('accountPromise'),join=accountEl('accountJoinCopy');
+ const copy={
+  signin:['Sign in','YOUR DEYALO ACCOUNT, YOUR PERSONAL EDIT'],
+  register:['Create your account','JOIN DEYALO — A MORE PERSONAL EXPERIENCE'],
+  recovery:['Reset your password','WE’LL EMAIL YOU A SECURE RESET LINK'],
+  reset:['Choose a new password','SET A NEW PASSWORD FOR YOUR DEYALO ACCOUNT']
+ };
+ if(title)title.textContent=copy[view]?.[0]||'Your DeYalo account';
+ if(promise)promise.textContent=copy[view]?.[1]||'';
+ if(join)join.innerHTML=view==='register'?`Already a member? <button class="account-join-link" type="button" onclick="showAccountForm('signin')">Sign in.</button>`:view==='signin'?`Not a member? <button class="account-join-link" type="button" onclick="showAccountForm('register')">Join DeYalo.</button>`:`<button class="account-join-link" type="button" onclick="showAccountForm('signin')">Back to sign in.</button>`;
+ const status=accountEl('accountStatus');if(status)status.textContent='';
+ const google=accountEl('googleAuthButton');if(google)google.hidden=!(view==='signin'||view==='register');
+ const legacy=accountEl('legacyEmailSignIn');if(legacy)legacy.hidden=view!=='signin';
+ const guest=accountEl('guestCheckoutBlock');if(guest)guest.hidden=!(view==='signin'||view==='register');
 }
 async function refreshDeYaloAccount(){
  try{
-  const {data:{session},error}=await storeDB.auth.getSession();
-  if(error)throw error;
-  document.getElementById('accountSignedOut').hidden=!!session;
-  document.getElementById('accountSignedIn').hidden=!session;
+  const {data:{session},error}=await storeDB.auth.getSession();if(error)throw error;
+  accountEl('accountSignedOut').hidden=!!session;
+  accountEl('accountSignedIn').hidden=!session;
   if(session){
-   const user=session.user;
-   const name=user.user_metadata?.full_name||'Welcome back.';
-   document.getElementById('accountWelcomeTitle').textContent=name==='Welcome back.'?name:'Welcome, '+name.split(' ')[0]+'.';
-   document.getElementById('accountUserEmail').textContent=user.email||'';
+   const user=session.user,meta=user.user_metadata||{},name=meta.full_name||'Welcome back.';
+   accountEl('accountWelcomeTitle').textContent=name==='Welcome back.'?name:'Welcome, '+name.split(' ')[0]+'.';
+   accountEl('accountUserEmail').textContent=user.email||'';
+   if(accountEl('guestCheckoutBlock'))accountEl('guestCheckoutBlock').hidden=true;
   }else{showAccountForm('signin');}
  }catch(error){accountMessage(error.message||'Unable to load your account.',true);}
 }
-const deyaloOtpState={signin:false,register:false};
-async function requestDeYaloCode(mode){
- const isRegister=mode==='register';
- const emailInput=document.getElementById(isRegister?'accountRegisterEmail':'accountSignInEmail');
- const email=emailInput.value.trim();
- if(!email){accountMessage('Enter your email address first.',true);return;}
- let options={shouldCreateUser:isRegister};
- if(isRegister){
-  const fullName=document.getElementById('accountFullName').value.trim();
-  const phone=document.getElementById('accountRegisterPhone').value.trim();
-  if(!fullName||!phone){accountMessage('Please enter your name and mobile number.',true);return;}
-  options.data={full_name:fullName,phone};
- }
- accountMessage('Sending your secure 6-digit code…');
+function accountRedirectUrl(){return window.location.origin+window.location.pathname;}
+async function registerDeYaloAccount(event){
+ event.preventDefault();
+ const name=accountEl('accountFullName').value.trim(),email=accountEl('accountRegisterEmail').value.trim(),phone=accountEl('accountRegisterPhone').value.trim();
+ const password=accountEl('accountRegisterPassword').value,confirm=accountEl('accountRegisterPasswordConfirm').value;
+ if(name.length<2||phone.length<7){accountMessage('Please enter your full name and a valid mobile number.',true);return;}
+ if(password.length<8){accountMessage('Your password must be at least 8 characters.',true);return;}
+ if(password!==confirm){accountMessage('The passwords do not match.',true);return;}
+ const button=accountEl('accountRegisterSubmit');button.disabled=true;accountMessage('Creating your secure DeYalo account…');
  try{
-  const {error}=await storeDB.auth.signInWithOtp({email,options});
+  const {data,error}=await storeDB.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:accountRedirectUrl()}});
   if(error)throw error;
-  deyaloOtpState[mode]=true;
-  const wrap=document.getElementById(isRegister?'accountRegisterCodeWrap':'accountSignInCodeWrap');
-  const code=document.getElementById(isRegister?'accountRegisterCode':'accountSignInCode');
-  wrap.hidden=false;code.required=true;
-  document.getElementById(isRegister?'accountRegisterSubmit':'accountSignInSubmit').textContent='VERIFY CODE & CONTINUE';
-  accountMessage('A 6-digit code has been sent to '+email+'. Enter it here to continue.');
-  code.focus();
- }catch(error){
-  accountMessage(error.message||'We could not send the code. Please check your email and try again.',true);
- } 
+  if(data.session){
+   accountMessage('Your account is ready. Welcome to DeYalo.');
+   await refreshDeYaloAccount();
+   if(checkoutGatePending){checkoutGatePending=false;closeAccountModal(false);openCheckoutForm(data.user||null);}
+  }else{
+   accountMessage('Almost there. We sent a verification link to '+email+'. Open it to activate your account, then sign in.');
+   showAccountForm('signin');
+   accountEl('accountSignInEmail').value=email;
+  }
+ }catch(error){accountMessage(error.message||'We could not create your account. Please try again.',true);}
+ finally{button.disabled=false;}
 }
-async function verifyDeYaloCode(mode){
- const isRegister=mode==='register';
- const email=document.getElementById(isRegister?'accountRegisterEmail':'accountSignInEmail').value.trim();
- const token=document.getElementById(isRegister?'accountRegisterCode':'accountSignInCode').value.trim();
- if(!/^\\d{6}$/.test(token)){accountMessage('Enter the 6-digit code from your email.',true);return;}
- accountMessage('Verifying your code…');
+async function signInDeYalo(event){
+ event.preventDefault();
+ const email=accountEl('accountSignInEmail').value.trim(),password=accountEl('accountSignInPassword').value;
+ const button=accountEl('accountSignInSubmit');button.disabled=true;accountMessage('Signing in securely…');
  try{
-  const {error}=await storeDB.auth.verifyOtp({email,token,type:'email'});
+  const {data,error}=await storeDB.auth.signInWithPassword({email,password});
   if(error)throw error;
-  accountMessage('Your email is verified. Welcome to DeYalo.');
+  accountMessage('Welcome back to DeYalo.');
+  await refreshDeYaloAccount();
+  if(checkoutGatePending){checkoutGatePending=false;closeAccountModal(false);openCheckoutForm(data.user||null);}
+ }catch(error){
+  const msg=String(error.message||'');
+  accountMessage(/invalid login credentials/i.test(msg)?'Email or password is incorrect. If you created your account with the previous email-code system, use “Sign in with email code” below or reset your password.':(msg||'Sign in failed.'),true);
+ }finally{button.disabled=false;}
+}
+async function requestLegacyDeYaloCode(){
+ const email=accountEl('accountSignInEmail').value.trim();
+ if(!email){accountMessage('Enter your email address first.',true);return;}
+ accountMessage('Sending a secure sign-in code…');
+ try{
+  const {error}=await storeDB.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  if(error)throw error;
+  deyaloOtpState.signin=true;
+  accountEl('legacyCodeWrap').hidden=false;
+  accountEl('legacyEmailCode').required=true;
+  accountMessage('A sign-in code was sent to '+email+'. Enter it below.');
+ }catch(error){accountMessage(error.message||'Could not send the code.',true);}
+}
+async function verifyLegacyDeYaloCode(event){
+ if(event)event.preventDefault();
+ const email=accountEl('accountSignInEmail').value.trim(),token=accountEl('legacyEmailCode').value.trim();
+ if(!/^\d{6}$/.test(token)){accountMessage('Enter the 6-digit code from your email.',true);return;}
+ accountMessage('Verifying your email code…');
+ try{
+  const {data,error}=await storeDB.auth.verifyOtp({email,token,type:'email'});if(error)throw error;
+  await refreshDeYaloAccount();
+  if(checkoutGatePending){checkoutGatePending=false;closeAccountModal(false);openCheckoutForm(data.user||null);}
+ }catch(error){accountMessage(error.message||'The code is invalid or expired. Request a new one.',true);}
+}
+async function sendDeYaloPasswordReset(event){
+ event.preventDefault();
+ const email=accountEl('accountRecoveryEmail').value.trim();
+ if(!email){accountMessage('Enter the email address registered to your account.',true);return;}
+ const button=accountEl('accountRecoverySubmit');button.disabled=true;accountMessage('Sending your password reset link…');
+ try{
+  const {error}=await storeDB.auth.resetPasswordForEmail(email,{redirectTo:accountRedirectUrl()});
+  if(error)throw error;
+  accountMessage('If an account exists for this email, a secure password reset link has been sent.');
+ }catch(error){accountMessage(error.message||'Could not send the reset link. Please try again.',true);}
+ finally{button.disabled=false;}
+}
+async function saveNewDeYaloPassword(event){
+ event.preventDefault();
+ const password=accountEl('accountNewPassword').value,confirm=accountEl('accountNewPasswordConfirm').value;
+ if(password.length<8){accountMessage('Your new password must be at least 8 characters.',true);return;}
+ if(password!==confirm){accountMessage('The passwords do not match.',true);return;}
+ const button=accountEl('accountResetSubmit');button.disabled=true;accountMessage('Updating your password…');
+ try{
+  const {error}=await storeDB.auth.updateUser({password});if(error)throw error;
+  accountMessage('Your password has been updated. You are now signed in.');
   await refreshDeYaloAccount();
   if(checkoutGatePending){checkoutGatePending=false;closeAccountModal(false);const {data:{user}}=await storeDB.auth.getUser();openCheckoutForm(user||null);}
- }catch(error){accountMessage(error.message||'The code is invalid or expired. Request a new code.',true);}
+  else showAccountForm('signin');
+ }catch(error){accountMessage(error.message||'The password could not be updated. Reopen the reset link and try again.',true);}
+ finally{button.disabled=false;}
 }
-document.getElementById('accountSignInForm')?.addEventListener('submit',async event=>{
- event.preventDefault();
- const mode='signin';
- const button=document.getElementById('accountSignInSubmit');button.disabled=true;
- try{
-  if(deyaloOtpState[mode])await verifyDeYaloCode(mode);
-  else await requestDeYaloCode(mode);
- }finally{button.disabled=false;}
-});
-document.getElementById('accountRegisterForm')?.addEventListener('submit',async event=>{
- event.preventDefault();
- const mode='register';
- const button=document.getElementById('accountRegisterSubmit');button.disabled=true;
- try{
-  if(deyaloOtpState[mode])await verifyDeYaloCode(mode);
-  else await requestDeYaloCode(mode);
- }finally{button.disabled=false;}
-});
-async function resendDeYaloCode(mode){
- if(!deyaloOtpState[mode]){await requestDeYaloCode(mode);return;}
- await requestDeYaloCode(mode);
-}
-
 async function signInWithGoogle(){
  accountMessage('Connecting securely with Google…');
  try{
-  const {error}=await storeDB.auth.signInWithOAuth({
-   provider:'google',
-   options:{redirectTo:window.location.origin+window.location.pathname+'?account=google'}
-  });
+  const {error}=await storeDB.auth.signInWithOAuth({provider:'google',options:{redirectTo:accountRedirectUrl()+'?account=google'}});
   if(error)throw error;
- }catch(error){
-  accountMessage(error.message||'Google sign-in is not available yet. Please use email verification.',true);
- }
+ }catch(error){accountMessage(error.message||'Google sign-in is not available. Please use email and password.',true);}
 }
-
 async function signOutDeYalo(){
- try{const {error}=await storeDB.auth.signOut();if(error)throw error;accountMessage('You have signed out.');await refreshDeYaloAccount();}
+ try{const {error}=await storeDB.auth.signOut();if(error)throw error;await refreshDeYaloAccount();accountMessage('You have signed out.');}
  catch(error){accountMessage(error.message||'Sign out failed.',true);}
 }
 function showAccountProfile(){
- const box=document.getElementById('accountProfileView');
- document.getElementById('accountOrdersView').hidden=true;
- box.hidden=false;
+ const box=accountEl('accountProfileView');accountEl('accountOrdersView').hidden=true;box.hidden=false;
  storeDB.auth.getUser().then(({data})=>{
-  const user=data?.user;
-  const meta=user?.user_metadata||{};
-  box.innerHTML='<strong>NAME</strong><br>'+escapeHTML(meta.full_name||'—')+
-   '<br><br><strong>EMAIL</strong><br>'+escapeHTML(user?.email||'—')+
-   '<br><br><strong>MOBILE</strong><br>'+escapeHTML(meta.phone||'—');
+  const user=data?.user,meta=user?.user_metadata||{};
+  box.innerHTML='<strong>NAME</strong><br>'+escapeHTML(meta.full_name||'—')+'<br><br><strong>EMAIL</strong><br>'+escapeHTML(user?.email||'—')+'<br><br><strong>MOBILE</strong><br>'+escapeHTML(meta.phone||'—');
  });
 }
-function showAccountOrders(){
- document.getElementById('accountProfileView').hidden=true;
- document.getElementById('accountOrdersView').hidden=false;
-}
-storeDB.auth.onAuthStateChange((_event,_session)=>{
- const modal=document.getElementById('accountModal');
- if(modal?.classList.contains('open'))refreshDeYaloAccount();
+function showAccountOrders(){accountEl('accountProfileView').hidden=true;accountEl('accountOrdersView').hidden=false;}
+document.addEventListener('DOMContentLoaded',()=>{
+ accountEl('accountSignInForm')?.addEventListener('submit',signInDeYalo);
+ accountEl('accountRegisterForm')?.addEventListener('submit',registerDeYaloAccount);
+ accountEl('accountRecoveryForm')?.addEventListener('submit',sendDeYaloPasswordReset);
+ accountEl('accountResetForm')?.addEventListener('submit',saveNewDeYaloPassword);
+});
+storeDB.auth.onAuthStateChange((event,session)=>{
+ const modal=accountEl('accountModal');
+ if(event==='PASSWORD_RECOVERY'){
+  if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  accountEl('accountSignedOut').hidden=false;accountEl('accountSignedIn').hidden=true;showAccountForm('reset');
+ }else if(modal?.classList.contains('open'))refreshDeYaloAccount();
 });
 
 loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();bindStoreReviewForm();loadStoreReviews();
@@ -1608,39 +1654,52 @@ loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();
 <div class="account-content">
 <div id="accountSignedOut">
 <h2 id="accountModalTitle">Sign in</h2>
-<p class="account-promise" id="accountPromise">SIGN IN FOR A MORE PERSONAL DEYALO EXPERIENCE</p>
-<p class="account-intro" id="accountJoinCopy">Not a member? <button class="account-join-link" onclick="showAccountForm('register')" type="button">Join Today.</button></p>
-<div class="account-tabs">
-<button class="active" id="accountSignInTab" onclick="showAccountForm('signin')" type="button">SIGN IN</button>
-<button id="accountRegisterTab" onclick="showAccountForm('register')" type="button">REGISTER</button>
-</div>
+<p class="account-promise" id="accountPromise">YOUR DEYALO ACCOUNT, YOUR PERSONAL EDIT</p>
+<p class="account-intro" id="accountJoinCopy">Not a member? <button class="account-join-link" onclick="showAccountForm('register')" type="button">Join DeYalo.</button></p>
 <form class="account-form" id="accountSignInForm">
 <label class="sr-only" for="accountSignInEmail">Email address</label>
-<input autocomplete="email" id="accountSignInEmail" placeholder="* EMAIL" required="" type="email"/>
-<div hidden="" id="accountSignInCodeWrap">
-<label class="sr-only" for="accountSignInCode">6-digit email code</label>
-<input autocomplete="one-time-code" id="accountSignInCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="* 6-DIGIT CODE" type="text"/>
-</div>
-<div class="account-remember-row"><span>Secure sign in with your email</span><span>* Required</span></div>
-<button class="account-submit" id="accountSignInSubmit" type="submit">SEND SIGN-IN CODE</button>
-<button class="account-text-action" onclick="resendDeYaloCode('signin')" type="button">RESEND CODE</button>
+<input autocomplete="email" id="accountSignInEmail" placeholder="* EMAIL ADDRESS" required type="email"/>
+<label class="sr-only" for="accountSignInPassword">Password</label>
+<input autocomplete="current-password" id="accountSignInPassword" minlength="8" placeholder="* PASSWORD" required type="password"/>
+<div class="account-remember-row"><span>Secure access to your account</span><button class="account-inline-link" onclick="showAccountForm('recovery')" type="button">Forgot password?</button></div>
+<button class="account-submit" id="accountSignInSubmit" type="submit">SIGN IN</button>
 </form>
-<form class="account-form" hidden="" id="accountRegisterForm">
-<label class="sr-only" for="accountFullName">Full name</label>
-<input autocomplete="name" id="accountFullName" maxlength="80" minlength="2" placeholder="* FULL NAME" required="" type="text"/>
-<label class="sr-only" for="accountRegisterEmail">Email address</label>
-<input autocomplete="email" id="accountRegisterEmail" placeholder="* EMAIL ADDRESS" required="" type="email"/>
-<label class="sr-only" for="accountRegisterPhone">Mobile phone</label>
-<input autocomplete="tel" id="accountRegisterPhone" maxlength="25" minlength="7" placeholder="* MOBILE PHONE" required="" type="tel"/>
-<div hidden="" id="accountRegisterCodeWrap">
-<label class="sr-only" for="accountRegisterCode">6-digit email code</label>
-<input autocomplete="one-time-code" id="accountRegisterCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="* 6-DIGIT CODE" type="text"/>
+<div class="legacy-email-signin" id="legacyEmailSignIn">
+<button class="account-text-action" onclick="requestLegacyDeYaloCode()" type="button">SIGN IN WITH EMAIL CODE</button>
+<div hidden id="legacyCodeWrap">
+<label class="sr-only" for="legacyEmailCode">Email verification code</label>
+<input autocomplete="one-time-code" id="legacyEmailCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="* 6-DIGIT EMAIL CODE" type="text"/>
+<button class="account-submit" onclick="verifyLegacyDeYaloCode(event)" type="button">VERIFY EMAIL CODE</button>
 </div>
-<div class="account-remember-row"><span>We’ll verify your email with a one-time code</span><span>* Required</span></div>
+</div>
+<form class="account-form" hidden id="accountRegisterForm">
+<label class="sr-only" for="accountFullName">Full name</label>
+<input autocomplete="name" id="accountFullName" maxlength="80" minlength="2" placeholder="* FULL NAME" required type="text"/>
+<label class="sr-only" for="accountRegisterEmail">Email address</label>
+<input autocomplete="email" id="accountRegisterEmail" placeholder="* EMAIL ADDRESS" required type="email"/>
+<label class="sr-only" for="accountRegisterPhone">Mobile phone</label>
+<input autocomplete="tel" id="accountRegisterPhone" maxlength="25" minlength="7" placeholder="* MOBILE PHONE" required type="tel"/>
+<label class="sr-only" for="accountRegisterPassword">Create password</label>
+<input autocomplete="new-password" id="accountRegisterPassword" minlength="8" placeholder="* CREATE PASSWORD (8+ CHARACTERS)" required type="password"/>
+<label class="sr-only" for="accountRegisterPasswordConfirm">Confirm password</label>
+<input autocomplete="new-password" id="accountRegisterPasswordConfirm" minlength="8" placeholder="* CONFIRM PASSWORD" required type="password"/>
+<div class="account-remember-row"><span>We’ll send you an email verification link.</span><span>* Required</span></div>
 <button class="account-submit" id="accountRegisterSubmit" type="submit">CREATE ACCOUNT</button>
 </form>
-<button class="google-auth-btn" onclick="signInWithGoogle()" type="button">
-<svg aria-hidden="true" viewbox="0 0 48 48">
+<form class="account-form" hidden id="accountRecoveryForm">
+<label class="sr-only" for="accountRecoveryEmail">Account email</label>
+<input autocomplete="email" id="accountRecoveryEmail" placeholder="* ACCOUNT EMAIL ADDRESS" required type="email"/>
+<button class="account-submit" id="accountRecoverySubmit" type="submit">SEND RESET LINK</button>
+</form>
+<form class="account-form" hidden id="accountResetForm">
+<label class="sr-only" for="accountNewPassword">New password</label>
+<input autocomplete="new-password" id="accountNewPassword" minlength="8" placeholder="* NEW PASSWORD (8+ CHARACTERS)" required type="password"/>
+<label class="sr-only" for="accountNewPasswordConfirm">Confirm new password</label>
+<input autocomplete="new-password" id="accountNewPasswordConfirm" minlength="8" placeholder="* CONFIRM NEW PASSWORD" required type="password"/>
+<button class="account-submit" id="accountResetSubmit" type="submit">UPDATE PASSWORD</button>
+</form>
+<button class="google-auth-btn" id="googleAuthButton" onclick="signInWithGoogle()" type="button">
+<svg aria-hidden="true" viewBox="0 0 48 48">
 <path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z" fill="#4285F4"></path>
 <path d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z" fill="#34A853"></path>
 <path d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z" fill="#FBBC05"></path>
@@ -1665,7 +1724,7 @@ loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();
 <button class="account-text-action" onclick="signOutDeYalo()" type="button">SIGN OUT</button>
 <p aria-live="polite" class="account-status" id="accountStatusSignedIn" role="status"></p>
 </div>
-<div class="guest-checkout-block">
+<div class="guest-checkout-block" id="guestCheckoutBlock">
 <div class="guest-divider"></div>
 <h3>Guest Checkout</h3>
 <button class="account-submit guest-submit" onclick="continueAsGuest()" type="button">CONTINUE AS GUEST</button>
