@@ -126,12 +126,13 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // Verify the caller's active team access and exact permission.
     const { data: access, error: accessError } =
       await callerClient.rpc("get_my_team_access");
 
     if (accessError) {
       console.error(
-        "Owner access check failed",
+        "Team access check failed",
         accessError.code,
       );
 
@@ -142,17 +143,22 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    const isOwner = access?.is_owner === true;
+    const hasCustomersPermission =
+      access?.permissions?.["customers.view_accounts"] === true;
+
     if (
       access?.allowed !== true ||
-      access?.is_owner !== true
+      (!isOwner && !hasCustomersPermission)
     ) {
       return response(
-        { error: "Owner access required" },
+        { error: "You do not have permission to view registered customer accounts" },
         403,
         origin,
       );
     }
 
+    // Service-role access is used only after server-side authorization.
     const adminClient = createClient(
       SUPABASE_URL,
       SUPABASE_SERVICE_ROLE_KEY,
