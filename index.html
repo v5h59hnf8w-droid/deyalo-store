@@ -1532,7 +1532,7 @@ async function registerDeYaloAccount(event){
  if(password!==confirm){accountMessage('The passwords do not match.',true);return;}
  const button=accountEl('accountRegisterSubmit');button.disabled=true;accountMessage('Creating your secure DeYalo account…');
  try{
-  const {data,error}=await storeDB.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:accountRedirectUrl()}});
+  const {data,error}=await storeDB.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
   if(error)throw error;
   if(data.session){
    accountMessage('Your account is ready. Welcome to DeYalo.');
@@ -1571,7 +1571,7 @@ async function verifyDeYaloSignupCode(event){
  if(!/^\d{6}$/.test(token)){accountMessage('Enter the 6-digit code from your DeYalo email.',true);return;}
  const button=accountEl('accountSignupVerifySubmit');button.disabled=true;accountMessage('Verifying your DeYalo account…');
  try{
-  const {data,error}=await storeDB.auth.verifyOtp({email,token,type:'email'});if(error)throw error;
+  const {data,error}=await storeDB.auth.verifyOtp({email,token,type:'signup'});if(error)throw error;
   deyaloSignupVerificationEmail='';
   try{const url=new URL(window.location.href);url.searchParams.delete('verify');url.searchParams.delete('email');window.history.replaceState({},document.title,url.pathname+url.search+url.hash);}catch(_e){}
   await refreshDeYaloAccount();
