@@ -1525,7 +1525,7 @@ async function refreshDeYaloAccount(){
 function accountRedirectUrl(){return window.location.origin+window.location.pathname;}
 async function registerDeYaloAccount(event){
  event.preventDefault();
- const name=accountEl('accountFullName').value.trim(),email=accountEl('accountRegisterEmail').value.trim(),phone=accountEl('accountRegisterPhone').value.trim();
+ const name=accountEl('accountFullName').value.trim(),email=accountEl('accountRegisterEmail').value.trim().toLowerCase(),phone=accountEl('accountRegisterPhone').value.trim();
  const password=accountEl('accountRegisterPassword').value,confirm=accountEl('accountRegisterPasswordConfirm').value;
  if(name.length<2||phone.length<7){accountMessage('Please enter your full name and a valid mobile number.',true);return;}
  if(password.length<8){accountMessage('Your password must be at least 8 characters.',true);return;}
@@ -1543,7 +1543,7 @@ async function registerDeYaloAccount(event){
    accountEl('accountSignupVerifyEmail').value=email;
    accountEl('accountSignupVerifyCode').value='';
    showAccountForm('verifySignup');
-   accountMessage('We sent a 6-digit verification code to '+email+'. Open the email link to return here, then enter the code.');
+   accountMessage('We sent a 6-digit verification code to '+email+'. Enter the code here to verify your email and activate your DeYalo account.');
   }
  }catch(error){accountMessage(error.message||'We could not create your account. Please try again.',true);}
  finally{button.disabled=false;}
@@ -1565,7 +1565,7 @@ async function signInDeYalo(event){
 }
 async function verifyDeYaloSignupCode(event){
  if(event)event.preventDefault();
- const email=(accountEl('accountSignupVerifyEmail').value||deyaloSignupVerificationEmail||'').trim();
+ const email=(accountEl('accountSignupVerifyEmail').value||deyaloSignupVerificationEmail||'').trim().toLowerCase();
  const token=accountEl('accountSignupVerifyCode').value.trim();
  if(!email){accountMessage('Enter the email address used to create your account.',true);return;}
  if(!/^\d{6}$/.test(token)){accountMessage('Enter the 6-digit code from your DeYalo email.',true);return;}
@@ -1581,7 +1581,7 @@ async function verifyDeYaloSignupCode(event){
  finally{button.disabled=false;}
 }
 async function resendDeYaloSignupCode(){
- const email=(accountEl('accountSignupVerifyEmail').value||deyaloSignupVerificationEmail||'').trim();
+ const email=(accountEl('accountSignupVerifyEmail').value||deyaloSignupVerificationEmail||'').trim().toLowerCase();
  if(!email){accountMessage('Enter the email address used to create your account.',true);return;}
  accountMessage('Sending a new verification code…');
  try{
@@ -1677,6 +1677,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  accountEl('accountSignInForm')?.addEventListener('submit',signInDeYalo);
   accountEl('accountRegisterForm')?.addEventListener('submit',registerDeYaloAccount);
   accountEl('accountSignupVerifyForm')?.addEventListener('submit',verifyDeYaloSignupCode);
+  accountEl('accountSignupVerifyCode')?.addEventListener('input',event=>{
+   event.target.value=event.target.value.replace(/\\D/g,'').slice(0,6);
+  });
   openDeYaloSignupVerificationFromLink();
  accountEl('accountRecoveryForm')?.addEventListener('submit',sendDeYaloPasswordReset);
  accountEl('accountResetForm')?.addEventListener('submit',saveNewDeYaloPassword);
