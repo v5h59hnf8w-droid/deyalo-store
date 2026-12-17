@@ -2925,9 +2925,9 @@ function applyLanguage(lang){
  setText('collectionEyebrow',ar?arLabels.collectionEyebrow:'Selected pieces');
  setText('collectionTitle',ar?arLabels.collectionTitle:'The Collection');
  setText('collectionSub',ar?arLabels.collectionSub:'A study in design, fabric and the elegance of everyday life.');
- setText('storyEyebrow',ar?arLabels.storyEyebrow:'Our philosophy');
- setText('storyTitle',ar?arLabels.storyTitle:'Luxury is not what you show. It is what you choose.');
- setText('storyText',ar?arLabels.storyText:'Designed with intention. Made to become part of your everyday.');
+ setText('storyEyebrow',ar?arLabels.storyEyebrow:'THE STORY BEHIND DEYALO');
+ setText('storyTitle',ar?arLabels.storyTitle:'Rooted in 1994. Reimagined in 2018.');
+ setText('storyText',ar?arLabels.storyText:'DeYalo is an Egyptian modern luxury casual menswear brand, born from a genuine passion for clothing, style and the craft of fashion.\\n\\nOur story is rooted in 1994, built on a family heritage and more than three decades of experience in the clothing industry. In 2018, that heritage inspired a new chapter: a distinct vision to create an Egyptian menswear label with an international perspective.\\n\\nInspired by the sophistication of Italian design, the timeless elegance of French fashion and the richness of contemporary Arab aesthetics, DeYalo brings together premium materials, thoughtful design and attention to every detail.\\n\\nOur ambition is to redefine everyday luxury through a distinctive Egyptian identity.');
  document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=ar?el.dataset.ar:el.dataset.en;});
  document.querySelectorAll('.lang-toggle').forEach(el=>{el.textContent=ar?'AR / EN':'EN / AR';el.setAttribute('aria-label',ar?'التبديل إلى الإنجليزية':'Switch language to Arabic');});
  applyStaticLanguage();
