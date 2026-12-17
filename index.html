@@ -1447,28 +1447,6 @@ hr,.divider{border-color:#000!important}
   font-size:13px!important;letter-spacing:.04em!important;
 }
 #collection #productSearch::placeholder{color:#777!important;opacity:1!important}
-#collection .catalog-filter{position:relative!important;min-width:160px!important}
-#collection .catalog-filter>summary{
-  list-style:none!important;cursor:pointer!important;height:48px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  padding:0 18px!important;border:1px solid #000!important;background:#fff!important;
-  color:#000!important;font-size:10px!important;letter-spacing:.17em!important;
-  white-space:nowrap!important;
-}
-#collection .catalog-filter>summary::-webkit-details-marker{display:none!important}
-#collection .catalog-filter>summary:after{content:"＋";font-size:13px!important;margin-left:13px!important}
-#collection .catalog-filter[open]>summary:after{content:"−"}
-#collection .catalog-filter-panel{
-  position:absolute!important;z-index:30!important;right:0!important;top:calc(100% + 7px)!important;
-  display:grid!important;gap:8px!important;width:min(280px,80vw)!important;
-  padding:13px!important;background:#fff!important;border:1px solid #000!important;
-  box-shadow:0 12px 30px rgba(0,0,0,.12)!important;
-}
-#collection .catalog-filter-panel select{
-  display:block!important;width:100%!important;height:42px!important;
-  padding:0 10px!important;background:#fff!important;color:#000!important;
-  border:1px solid #d5d5d5!important;border-radius:0!important;font-size:12px!important;
-}
 #collection #products{margin-top:8px!important}
 #collection .grid{gap:24px 16px!important}
 @media(max-width:720px){
@@ -1482,18 +1460,13 @@ hr,.divider{border-color:#000!important}
   #collection .category-tile img{aspect-ratio:4/4.9!important}
   #collection .category-tile span{font-size:15px!important;margin-top:10px!important}
   #collection .catalog-tools{
-    grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;
+    grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
     margin-bottom:22px!important;
   }
   #collection #productSearch{height:44px!important;padding:0 11px!important;font-size:11px!important}
-  #collection .catalog-filter{min-width:112px!important}
-  #collection .catalog-filter>summary{height:44px!important;padding:0 10px!important;font-size:9px!important;letter-spacing:.1em!important}
-  #collection .catalog-filter>summary:after{margin-left:7px!important}
-  #collection .catalog-filter-panel{width:min(245px,86vw)!important}
 }
 @media(max-width:360px){
   #collection .catalog-tools{grid-template-columns:1fr!important}
-  #collection .catalog-filter{width:100%!important}
 }
 
 
@@ -1731,7 +1704,7 @@ h1,h2,h3,h4,
 button,a,input,select,textarea{
   -webkit-font-smoothing:antialiased;
 }
-button,.cta,.editorial-link,.textbtn,.catalog-filter>summary{
+button,.cta,.editorial-link,.textbtn{
   font-family:"Inter","IBM Plex Sans Arabic",Arial,sans-serif!important;
   letter-spacing:.09em!important;
   text-transform:uppercase;
@@ -2293,6 +2266,32 @@ header .menu-btn{order:1!important}
 .account-member-links button .account-link-label{display:inline-block}
 #accountModal[aria-hidden="true"]{visibility:hidden;pointer-events:none}
 #accountModal[aria-hidden="false"]{visibility:visible;pointer-events:auto}
+
+</style>
+<style>
+/* DeYalo dedicated customer reviews view */
+body:not(.reviews-page) #customer-experiences{display:none!important}
+body.reviews-page main{display:none!important}
+body.reviews-page #footer .footgrid{display:none!important}
+body.reviews-page #footer{padding-top:34px}
+body.reviews-page #customer-experiences{display:block!important;max-width:980px;margin:0 auto;padding:42px 6vw 38px;border-top:0;min-height:calc(100vh - 230px)}
+body.reviews-page #footer .copyright{margin-top:20px}
+body.reviews-page .footer-socials{justify-content:center;margin-top:24px}
+#customer-experiences{scroll-margin-top:24px}
+@media(max-width:600px){body.reviews-page #customer-experiences{padding:34px 6vw 30px;min-height:calc(100vh - 190px)}}
+/* DEYALO footer refinement: wordmark with standalone social icons only */
+.manifesto{display:none!important;padding:0!important;margin:0!important;min-height:0!important}
+#siteSlot-before-story{display:none!important}
+footer#footer{background:#000!important;color:#fff!important;padding:30px 6vw 26px!important;margin:0!important}
+.footer-brand-social{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:13px!important;margin:0!important;padding:0!important}
+footer#footer .footbrand{display:block!important;margin:0!important;padding:0!important;color:#fff!important;font-family:Georgia,serif!important;font-size:34px!important;font-weight:400!important;letter-spacing:.02em!important;line-height:1.1!important}
+footer#footer .footer-socials{display:flex!important;align-items:center!important;gap:16px!important;margin:0!important;padding:0!important;border:0!important}
+footer#footer .footer-socials a{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:26px!important;height:26px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#fff!important;text-decoration:none!important;box-shadow:none!important}
+footer#footer .footer-socials a:hover,footer#footer .footer-socials a:focus-visible{color:#9bb8e8!important;outline:0!important}
+footer#footer .footer-socials svg{display:block!important;width:23px!important;height:23px!important}
+footer#footer .footer-socials span{display:none!important}
+footer#footer .copyright,footer#footer .footnote,footer#footer .foothead,footer#footer .footlinks{display:none!important}
+@media(max-width:720px){footer#footer{padding:24px 5vw 22px!important}.footer-brand-social{gap:11px!important}footer#footer .footbrand{font-size:31px!important}}
 </style>
 </head>
 <body>
@@ -2335,11 +2334,9 @@ header .menu-btn{order:1!important}
 <a href="#collection" onclick="toggleMenu(false)"><span>02</span><b data-ar="الأكثر طلباً" data-en="BESTSELLERS">BESTSELLERS</b><i>↗</i></a>
 <a href="#story" onclick="toggleMenu(false)"><span>03</span><b data-ar="فلسفة ديالو" data-en="THE DEYALO PHILOSOPHY">THE DEYALO PHILOSOPHY</b><i>↗</i></a>
 <a href="#footer" onclick="toggleMenu(false)"><span>04</span><b data-ar="التواصل والدعم" data-en="CONTACT &amp; SUPPORT">CONTACT &amp; SUPPORT</b><i>↗</i></a>
+<a href="#reviews" onclick="toggleMenu(false)"><span>05</span><b data-ar="آراء العملاء" data-en="CUSTOMER REVIEWS">CUSTOMER REVIEWS</b><i>↗</i></a>
 </div>
-<div class="menu-social">
-<a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1.1" fill="currentColor"/></svg> INSTAGRAM</a>
-<a href="https://wa.me/201273156654" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1 .6-1.7.5-1-.1-2.2-.7-3.4-1.8-1.3-1.2-2.1-2.6-2.3-3.6-.2-.8.1-1.6.4-2.2Z" fill="currentColor"/></svg> WHATSAPP</a>
-<span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div>
+
 </div>
 <main>
 <div id="siteSlot-hero"></div>
@@ -2372,8 +2369,8 @@ header .menu-btn{order:1!important}
     </span>
   </a>
 </section>
-<section class="section" id="collection"><div class="catalog-tools"><input aria-label="Search products" id="productSearch" placeholder="Search products..." type="search"/><details class="catalog-filter"><summary>FILTER &amp; SORT</summary><div class="catalog-filter-panel"><select aria-label="Filter by category" id="categoryFilter"><option value="">All categories</option></select><select aria-label="Sort products" id="sortProducts"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select></div></details></div>
-<div class="grid" id="products"><p class="store-message">Loading collection...</p></div><div class="store-message" id="storeMessage"></div>
+<section class="section" id="collection"><div class="catalog-tools"><input aria-label="Search products" id="productSearch" placeholder="Search products..." type="search"/></div>
+<div class="grid" id="products"></div><div class="store-message" id="storeMessage"></div>
 </section>
 <section aria-label="DeYalo editorial campaign" class="editorial-campaign">
 <div aria-label="DeYalo men's fashion editorial campaign" class="editorial-image" role="img"></div>
@@ -2381,15 +2378,15 @@ header .menu-btn{order:1!important}
 </section>
 <div id="siteSlot-before-story"></div><section class="manifesto" id="story"><div class="eyebrow" id="storyEyebrow">About DeYalo</div><h2 id="storyTitle">A New Perspective on Menswear.</h2><p id="storyText" style="max-width:760px;margin:22px auto;line-height:1.9">DeYalo is an Egyptian menswear label focused on refined silhouettes, considered details and timeless design.</p><p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:28px"></p></section>
 <div id="siteSlot-before-footer"></div></main>
-<footer id="footer"><div class="footgrid"><div><div class="footbrand">DeYalo</div><p class="footnote">Contemporary menswear, shaped by considered design, refined details and understated elegance.</p></div><div><div class="foothead">Explore</div><div class="footlinks"><a href="#collection">Collection</a><a href="#story">About DeYalo</a><a href="#footer">Contact</a></div></div></div>
-<div class="footer-socials" aria-label="DeYalo social media">
+<footer id="footer"><div class="footer-brand-social"><div class="footbrand">DeYalo</div><div class="footer-socials" aria-label="DeYalo social media">
  <a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1.1" fill="currentColor"/></svg><span>INSTAGRAM</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1.1" fill="currentColor"/></svg>
  </a>
  <a href="https://wa.me/201273156654" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1 .6-1.7.5-1-.1-2.2-.7-3.4-1.8-1.3-1.2-2.1-2.6-2.3-3.6-.2-.8.1-1.6.4-2.2Z" fill="currentColor"/></svg><span>WHATSAPP</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1 .6-1.7.5-1-.1-2.2-.7-3.4-1.8-1.3-1.2-2.1-2.6-2.3-3.6-.2-.8.1-1.6.4-2.2Z" fill="currentColor"/></svg>
  </a>
-</div>
+</div></div>
+
 <section aria-live="polite" class="store-experience" id="customer-experiences">
 <div class="store-experience-head">
 <div>
@@ -2430,7 +2427,7 @@ header .menu-btn{order:1!important}
 </form>
 </div>
 </section>
-<div class="copyright"><span>© 2026 DEYALO. ALL RIGHTS RESERVED.</span><span>QUIETLY REFINED. NATURALLY DISTINCT.</span></div></footer>
+</footer>
 <div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img alt="Product" class="detail-image" id="detailImage" src=""/><div class="detail-gallery" id="detailGallery"></div><div class="detail-videos" id="detailVideos"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><button type="button" class="size-guide-trigger" id="sizeGuideTrigger" onclick="openSizeGuide()">SIZE GUIDE / دليل المقاسات</button><div class="variant-note" id="variantAvailability"></div><button class="detail-add" disabled="" id="detailAdd">ADD TO BAG</button></div></div></div>
 <div class="size-guide-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle" onclick="if(event.target===this)closeSizeGuide()"><div class="size-guide-box"><div class="size-guide-head"><div><div class="size-guide-kicker">DEYALO — FIT GUIDE</div><h2 id="sizeGuideTitle">Size Guide</h2></div><button type="button" class="size-guide-close" aria-label="Close size guide" onclick="closeSizeGuide()">×</button></div><div id="sizeGuideContent" aria-live="polite"><div class="size-guide-empty">Loading size guide…</div></div><p class="size-guide-foot" id="sizeGuideFoot">All measurements are in centimetres (cm). Measurements may vary slightly.</p></div></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
@@ -2494,9 +2491,8 @@ const accountMessageArabic={
 
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toggleMenu(force){const m=$('mobileNav'),button=$('menuToggle');if(!m||!button)return;const bagLabel=m.querySelector('.menu-bag');if(bagLabel)bagLabel.textContent=(currentLang==='ar'?'الحقيبة (':'BAG (')+($('count')?.textContent||'0')+')';const open=typeof force==='boolean'?force:!m.classList.contains('open');m.classList.toggle('open',open);m.setAttribute('aria-hidden',String(!open));button.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);}
-function getFilteredProducts(){let list=[...products],q=$('productSearch').value.trim().toLowerCase(),cat=$('categoryFilter').value,sort=$('sortProducts').value;if(q)list=list.filter(p=>[p.name_en,p.name_ar,p.category].some(v=>String(v||'').toLowerCase().includes(q)));if(cat)list=list.filter(p=>String(p.category||'')===cat);if(sort==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));if(sort==='name')list.sort((a,b)=>String(a.name_en||'').localeCompare(String(b.name_en||'')));return list;}
+function getFilteredProducts(){let list=[...products],q=$('productSearch')?.value.trim().toLowerCase()||'';if(q)list=list.filter(p=>[p.name_en,p.name_ar,p.category].some(v=>String(v||'').toLowerCase().includes(q)));return list;}
 function renderProducts(){const root=$('products'),list=getFilteredProducts();if(!list.length){root.innerHTML='<p class="store-message">'+(products.length?(currentLang==='ar'?'لا توجد منتجات مطابقة للبحث.':'No products match your search.'):(currentLang==='ar'?'لا توجد منتجات منشورة حاليًا.':'No products available yet.'))+'</p>';return;}root.innerHTML=list.map(p=>`<article class="product" onclick="openProduct('${String(p.id)}')"><div class="photo"><img src="${escapeHTML(freshMediaUrl(p.image_url,p.updated_at||p.id))}" alt="${escapeHTML(p.name_en||'DeYalo product')}" onerror="this.style.display='none'"><button class="quick" onclick="event.stopPropagation();openProduct('${String(p.id)}')">${currentLang==='ar'?'اختار اللون والمقاس':'Choose options'}</button></div><div class="details"><div><h3>${escapeHTML(currentLang==='ar'?(p.name_ar||p.name_en):p.name_en)}</h3><div class="tag">${escapeHTML(p.category||'DeYalo')}</div></div><div class="price">${money(p.price)}</div></div></article>`).join('');}
-function renderCategories(){const sel=$('categoryFilter'),old=sel.value,cats=[...new Set(products.map(p=>String(p.category||'').trim()).filter(Boolean))].sort();sel.innerHTML='<option value="">'+(currentLang==='ar'?'كل التصنيفات':'All categories')+'</option>'+cats.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');if(cats.includes(old))sel.value=old;}
 const COLOR_HEX={Black:'#111',White:'#fff',Charcoal:'#444',Grey:'#8b8b87',Navy:'#18243a',Blue:'#315b9a','Light Blue':'#a9c7dc',Beige:'#d8c7a5','Off White':'#f5f5f2',Cream:'#f1e7d0',Brown:'#76513b',Camel:'#b58a61',Olive:'#626b45',Khaki:'#a49a73',Green:'#355b48',Burgundy:'#6e2638',Red:'#a63d40',Pink:'#d8a6a8',Mauve:'#8b789a',Yellow:'#d5b84b'};
 function colorHexFor(v){const s=String(v||'').trim(),a={'أسود':'Black','اسود':'Black','أبيض':'White','ابيض':'White','رمادي':'Grey','كحلي':'Navy','أزرق':'Blue','ازرق':'Blue','بيج':'Beige','بني':'Brown','زيتي':'Olive','أخضر':'Green','اخضر':'Green','أحمر':'Red','احمر':'Red','وردي':'Pink'};return COLOR_HEX[a[s]||s]||'#d8d8d8';}
 function variantRows(id){return variantInventory[String(id)]||[];}function availableFor(id,color,size){const r=variantRows(id).find(x=>x.color===color&&x.size===size);return Number(r?.quantity||0);}
@@ -2575,14 +2571,13 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function escapeAttr(v){return escapeHtml(v);}
 
 async function loadStoreProducts(){
- $('products').innerHTML='<p class="store-message">'+localText('Loading collection...','جارٍ تحميل المجموعة...')+'</p>';
+ $('products').innerHTML='';
  try{
   // Load product records independently so an inventory-read issue cannot hide the catalog.
   const {data,error}=await storeDB.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
   if(error)throw error;
   products=data||[];
   variantInventory={};
-  renderCategories();
   renderProducts();
   $('storeMessage').textContent='';
   const ids=products.map(p=>p.id).filter(Boolean);
@@ -2806,12 +2801,6 @@ const staticLanguageBindings=[
  ['.editorial-campaign h2','Less, but considered.','أقل، ولكن بعناية.'],
  ['.editorial-campaign p','Modern essentials. A lasting point of view.','أساسيات عصرية. ورؤية تدوم.'],
  ['.editorial-link','DISCOVER DEYALO','اكتشف DeYalo'],
- ['.catalog-filter summary','FILTER & SORT','تصفية وترتيب'],
- ['#categoryFilter option[value=""]','All categories','كل التصنيفات'],
- ['#sortProducts option[value="newest"]','Newest first','الأحدث أولاً'],
- ['#sortProducts option[value="price-low"]','Price: low to high','السعر: من الأقل للأعلى'],
- ['#sortProducts option[value="price-high"]','Price: high to low','السعر: من الأعلى للأقل'],
- ['#sortProducts option[value="name"]','Name A–Z','الاسم من أ إلى ي'],
  ['.footnote','Contemporary menswear, shaped by considered design, refined details and understated elegance.','أزياء رجالية معاصرة، بتصميم مدروس وتفاصيل راقية وأناقة هادئة.'],
  ['.foothead','Explore','اكتشف'],
  ['.footlinks a',['Collection','About DeYalo','Contact'],['المجموعة','عن DeYalo','تواصل معنا']],
@@ -2920,9 +2909,7 @@ function applyLanguage(lang){
  if($('accountModal')?.classList.contains('open')&&!$('accountSignedOut')?.hidden)showAccountForm(deyaloAccountView,false);
  if($('accountModal')?.classList.contains('open')&&!$('accountSignedIn')?.hidden&&!$('accountProfileView')?.hidden)renderDeYaloAccountProfile();
  const search=$('productSearch');if(search)search.placeholder=ar?'ابحث عن منتج...':'Search products...';
- const category=$('categoryFilter');if(category)category.setAttribute('aria-label',ar?'تصفية حسب التصنيف':'Filter by category');
- const sort=$('sortProducts');if(sort)sort.setAttribute('aria-label',ar?'ترتيب المنتجات':'Sort products');
- renderCategories();renderProducts();renderCart();
+ renderProducts();renderCart();
  if($('checkoutModal')?.classList.contains('open'))renderCheckoutSummary();
  if(typeof loadManagedSiteContent==='function')loadManagedSiteContent();
  if(typeof loadStoreReviews==='function')loadStoreReviews();
@@ -2932,7 +2919,7 @@ function setLang(){applyLanguage(currentLang==='en'?'ar':'en');}
 
 /* Menu button uses its inline onclick once; do not bind a second toggle listener. */
 const checkoutEmailField=$('customerEmail');if(checkoutEmailField){checkoutEmailField.required=false;checkoutEmailField.removeAttribute('required');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);if($('accountModal')?.classList.contains('open'))closeAccountModal();closeOrderSuccess();if($('trackingModal')?.classList.contains('open'))closeTrackingModal();if($('sizeGuideModal')?.classList.contains('open'))closeSizeGuide();}});$('productSearch').addEventListener('input',renderProducts);$('categoryFilter').addEventListener('change',renderProducts);$('sortProducts').addEventListener('change',renderProducts);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);if($('accountModal')?.classList.contains('open'))closeAccountModal();closeOrderSuccess();if($('trackingModal')?.classList.contains('open'))closeTrackingModal();if($('sizeGuideModal')?.classList.contains('open'))closeSizeGuide();}});$('productSearch').addEventListener('input',renderProducts);
 
 // Store-wide customer experience reviews (separate from product-specific reviews).
 async function loadStoreReviews(){
@@ -3352,6 +3339,22 @@ storeDB.auth.onAuthStateChange((event,session)=>{
 });
 
 loadManagedSiteContent();loadStoreProducts();renderCart();openTrackingFromUrl();bindStoreReviewForm();loadStoreReviews();
+
+// Dedicated Customer Reviews page state (same URL hash, existing review backend retained).
+(function(){
+  function syncReviewsRoute(){
+    const isReviews=window.location.hash==="#reviews";
+    document.body.classList.toggle("reviews-page",isReviews);
+    if(isReviews){
+      const panel=document.getElementById("customer-experiences");
+      if(panel) panel.setAttribute("tabindex","-1");
+      window.scrollTo(0,0);
+    }
+  }
+  window.addEventListener("hashchange",syncReviewsRoute);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",syncReviewsRoute,{once:true});
+  else syncReviewsRoute();
+})();
 </script>
 <div aria-hidden="true" aria-labelledby="accountModalTitle" aria-modal="true" class="account-modal" id="accountModal" role="dialog">
 <div class="account-backdrop" onclick="closeAccountModal()"></div>
