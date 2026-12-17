@@ -2388,18 +2388,7 @@ body[dir="rtl"] .deyalo-origin-story #storyText{font-family:"IBM Plex Sans Arabi
 <div aria-label="DeYalo men's fashion editorial campaign" class="editorial-image" role="img"></div>
 <div class="editorial-copy"><div class="eyebrow">THE DEYALO POINT OF VIEW</div><h2>Less, but<br/>considered.</h2><p>Modern essentials. A lasting point of view.</p><a class="editorial-link" href="#collection">DISCOVER DEYALO <span>↗</span></a></div>
 </section>
-<div id="siteSlot-before-story"></div><section class="manifesto deyalo-origin-story" id="story">
-  <div class="eyebrow" id="storyEyebrow">THE STORY BEHIND DEYALO</div>
-  <h2 id="storyTitle">Rooted in 1994. Reimagined in 2018.</h2>
-  <p id="storyText" style="max-width:780px;margin:28px auto 0;line-height:1.95;white-space:pre-line">DeYalo is an Egyptian modern luxury casual menswear brand, born from a genuine passion for clothing, style and the craft of fashion.
-
-Our story is rooted in 1994, built on a family heritage and more than three decades of experience in the clothing industry. In 2018, that heritage inspired a new chapter: a distinct vision to create an Egyptian menswear label with an international perspective.
-
-Inspired by the sophistication of Italian design, the timeless elegance of French fashion and the richness of contemporary Arab aesthetics, DeYalo brings together premium materials, thoughtful design and attention to every detail.
-
-Our ambition is to redefine everyday luxury through a distinctive Egyptian identity.</p>
-  <p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:30px">Rooted in Heritage. Defined by Vision.</p>
-</section>
+<div id="siteSlot-before-story"></div>
 <div id="siteSlot-before-footer"></div></main>
 <footer id="footer"><div class="footer-brand-social"><div class="footbrand">DeYalo</div><div class="footer-socials" aria-label="DeYalo social media">
  <a href="https://www.instagram.com/deeyyallo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
@@ -2451,6 +2440,19 @@ Our ambition is to redefine everyday luxury through a distinctive Egyptian ident
 </div>
 </section>
 </footer>
+<section class="manifesto deyalo-origin-story" id="story">
+  <div class="eyebrow" id="storyEyebrow">THE STORY BEHIND DEYALO</div>
+  <h2 id="storyTitle">Rooted in 1994. Reimagined in 2018.</h2>
+  <p id="storyText" style="max-width:780px;margin:28px auto 0;line-height:1.95;white-space:pre-line">DeYalo is an Egyptian modern luxury casual menswear brand, born from a genuine passion for clothing, style and the craft of fashion.
+
+Our story is rooted in 1994, built on a family heritage and more than three decades of experience in the clothing industry. In 2018, that heritage inspired a new chapter: a distinct vision to create an Egyptian menswear label with an international perspective.
+
+Inspired by the sophistication of Italian design, the timeless elegance of French fashion and the richness of contemporary Arab aesthetics, DeYalo brings together premium materials, thoughtful design and attention to every detail.
+
+Our ambition is to redefine everyday luxury through a distinctive Egyptian identity.</p>
+  <p style="font:italic 14px Georgia,serif;letter-spacing:.08em;color:#111;margin-top:30px">Rooted in Heritage. Defined by Vision.</p>
+</section>
+
 <div class="product-detail" id="productDetail"><div class="detail-top"><button class="detail-back" onclick="closeProduct()">← BACK TO COLLECTION</button><span class="brand">DeYalo</span></div><div class="detail-layout"><div><img alt="Product" class="detail-image" id="detailImage" src=""/><div class="detail-gallery" id="detailGallery"></div><div class="detail-videos" id="detailVideos"></div></div><div class="detail-info"><div class="eyebrow">DEYALO — COLLECTION 01</div><h2 id="detailName"></h2><div class="detail-price" id="detailPrice"></div><p class="detail-description" id="detailDescription"></p><div class="detail-stock" id="detailStock"></div><p id="colorLabel">COLOUR</p><div class="detail-colors" id="detailColors"></div><p id="sizeLabel">SIZE</p><div class="detail-sizes" id="detailSizes"></div><button type="button" class="size-guide-trigger" id="sizeGuideTrigger" onclick="openSizeGuide()">SIZE GUIDE / دليل المقاسات</button><div class="variant-note" id="variantAvailability"></div><button class="detail-add" disabled="" id="detailAdd">ADD TO BAG</button></div></div></div>
 <div class="size-guide-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle" onclick="if(event.target===this)closeSizeGuide()"><div class="size-guide-box"><div class="size-guide-head"><div><div class="size-guide-kicker">DEYALO — FIT GUIDE</div><h2 id="sizeGuideTitle">Size Guide</h2></div><button type="button" class="size-guide-close" aria-label="Close size guide" onclick="closeSizeGuide()">×</button></div><div id="sizeGuideContent" aria-live="polite"><div class="size-guide-empty">Loading size guide…</div></div><p class="size-guide-foot" id="sizeGuideFoot">All measurements are in centimetres (cm). Measurements may vary slightly.</p></div></div>
 <div class="overlay" id="cart"><div class="drawer"><div class="drawer-top"><h2>Your Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div id="cartbottom"></div></div></div>
@@ -3496,5 +3498,20 @@ document.addEventListener('click',function(event){
 </div>
 </section>
 </div>
+
+<style id="deyalo-story-bottom-placement">
+/* The brand story replaces the small collection prompt below the DeYalo footer. */
+.deyalo-origin-story{display:block!important;visibility:visible!important;min-height:0!important;margin:0!important;padding:clamp(64px,9vw,112px) 8vw!important;background:#F3F0E9!important;color:#242321!important;text-align:center!important}
+.deyalo-origin-story .eyebrow{display:block!important}
+.deyalo-origin-story h2{display:block!important}
+.deyalo-origin-story #storyText{display:block!important;white-space:pre-line!important}
+.deyalo-origin-story>p:last-child{display:block!important}
+@media(max-width:600px){
+ .deyalo-origin-story{padding:58px 7vw 68px!important}
+ .deyalo-origin-story h2{font-size:clamp(39px,10vw,54px)!important}
+ .deyalo-origin-story #storyText{font-size:13px!important;line-height:2!important}
+}
+</style>
+
 </body>
 </html>
